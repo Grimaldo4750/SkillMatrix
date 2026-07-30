@@ -427,3 +427,9 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# SkillMatrix — simulated identity scaffold (temporary, removed by the identity-provider spec).
+# The token values are secrets and must never be committed.
+appsettings.SimulatedIdentity.json
+appsettings.*.SimulatedIdentity.json
+**/appsettings.Local.json

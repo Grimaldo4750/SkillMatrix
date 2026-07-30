@@ -1,0 +1,16 @@
+using SkillMatrix.Domain.Entities.Risk;
+
+namespace SkillMatrix.Domain.Repositories.Risk;
+
+/// <summary>Data access for the impact scale, following the same fixed-size rule as probability.</summary>
+public interface IRiskImpactLevelRepository : IReadRepository<RiskImpactLevel>
+{
+    /// <summary>Stages an existing level for modification of its wording and colour token.</summary>
+    /// <param name="entity">The level to modify.</param>
+    void Update(RiskImpactLevel entity);
+
+    /// <summary>Retrieves all five levels in ascending order of value.</summary>
+    /// <param name="cancellationToken">Token that cancels the operation.</param>
+    /// <returns>The levels of the scale.</returns>
+    Task<IReadOnlyList<RiskImpactLevel>> GetScaleAsync(CancellationToken cancellationToken);
+}

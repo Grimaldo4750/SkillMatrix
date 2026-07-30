@@ -1,0 +1,19 @@
+using SkillMatrix.Domain.Entities.Risk;
+
+namespace SkillMatrix.Domain.Repositories.Risk;
+
+/// <summary>
+/// Data access for the probability scale. The scale is seeded at exactly five levels and no
+/// insertion or removal is exposed, so the matrix can never be left incomplete.
+/// </summary>
+public interface IRiskProbabilityLevelRepository : IReadRepository<RiskProbabilityLevel>
+{
+    /// <summary>Stages an existing level for modification of its wording and colour token.</summary>
+    /// <param name="entity">The level to modify.</param>
+    void Update(RiskProbabilityLevel entity);
+
+    /// <summary>Retrieves all five levels in ascending order of value.</summary>
+    /// <param name="cancellationToken">Token that cancels the operation.</param>
+    /// <returns>The levels of the scale.</returns>
+    Task<IReadOnlyList<RiskProbabilityLevel>> GetScaleAsync(CancellationToken cancellationToken);
+}
