@@ -1,0 +1,722 @@
+{
+  "page": {
+    "common": {
+      "reload": "Reload",
+      "save": "Save",
+      "cancel": "Cancel",
+      "create": "Create",
+      "edit": "Edit",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "delete": "Delete",
+      "close": "Close",
+      "searchPlaceholder": "Search",
+      "filterAll": "All",
+      "filterActive": "Active",
+      "filterInactive": "Inactive",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "emptyList": "No records to show.",
+      "reasonLabel": "Reason",
+      "confirm": "Confirm",
+      "loading": "Loading…",
+      "signedInAs": "Signed in as {{name}}",
+      "home": "Home",
+      "homeWelcome": "Use the sidebar to reach the sections your role can access.",
+      "deleteConfirmTitle": "Permanently delete",
+      "deleteConfirmMessage": "This cannot be undone. Delete this record permanently?",
+      "blockingReferenceCount": "{{count}} active {{entityType}}"
+    },
+    "signIn": {
+      "appName": "SkillMatrix",
+      "title": "Sign in",
+      "subtitle": "Choose a role to sign in with the simulated identity scaffold.",
+      "roleEmployee": "Employee",
+      "roleSupervisor": "Supervisor",
+      "roleEvaluator": "Evaluator",
+      "roleTrainingAdmin": "Training Administrator",
+      "roleSystemAdmin": "System Administrator",
+      "signInButton": "Sign in",
+      "signingIn": "Signing in…",
+      "signOutButton": "Sign out",
+      "missingToken": "This role has no token configured. Check frontend/.env.local.",
+      "error": "This role could not be signed in. Check the backend is running and the token is valid."
+    },
+    "organization": {
+      "sectionLabel": "Organization",
+      "plants": {
+        "navLabel": "Plants",
+        "listTitle": "Plants",
+        "detailTitle": "Plant",
+        "createTitle": "New plant",
+        "editTitle": "Edit plant",
+        "code": "Code",
+        "name": "Name",
+        "legalName": "Legal name",
+        "rfc": "RFC",
+        "address": "Address",
+        "timeZone": "Time zone",
+        "obligationsTitle": "Legal obligations",
+        "activeHeadcount": "Active headcount",
+        "mixedCommissionRequired": "Mixed Commission required",
+        "nom035ObligationSet": "NOM-035 obligation level",
+        "yes": "Yes",
+        "no": "No"
+      },
+      "areas": {
+        "navLabel": "Areas",
+        "listTitle": "Areas",
+        "detailTitle": "Area",
+        "createTitle": "New area",
+        "editTitle": "Edit area",
+        "plant": "Plant",
+        "code": "Code",
+        "name": "Name",
+        "description": "Description"
+      },
+      "departments": {
+        "navLabel": "Departments",
+        "listTitle": "Departments",
+        "detailTitle": "Department",
+        "createTitle": "New department",
+        "editTitle": "Edit department",
+        "area": "Area",
+        "code": "Code",
+        "name": "Name",
+        "description": "Description"
+      },
+      "productionLines": {
+        "navLabel": "Production Lines",
+        "listTitle": "Production Lines",
+        "detailTitle": "Production Line",
+        "createTitle": "New production line",
+        "editTitle": "Edit production line",
+        "department": "Department",
+        "code": "Code",
+        "name": "Name",
+        "description": "Description"
+      },
+      "shifts": {
+        "navLabel": "Shifts",
+        "listTitle": "Shifts",
+        "detailTitle": "Shift",
+        "createTitle": "New shift",
+        "editTitle": "Edit shift",
+        "plant": "Plant",
+        "code": "Code",
+        "name": "Name",
+        "startTime": "Start time",
+        "endTime": "End time",
+        "crossesMidnight": "Crosses midnight"
+      },
+      "jobPositions": {
+        "navLabel": "Job Positions",
+        "listTitle": "Job Positions",
+        "detailTitle": "Job Position",
+        "createTitle": "New job position",
+        "editTitle": "Edit job position",
+        "department": "Department",
+        "code": "Code",
+        "name": "Name",
+        "description": "Description",
+        "levelsTitle": "Levels"
+      },
+      "jobPositionLevels": {
+        "createTitle": "New level",
+        "editTitle": "Edit level",
+        "code": "Code",
+        "name": "Name",
+        "ordinal": "Ordinal"
+      }
+    },
+    "people": {
+      "sectionLabel": "People",
+      "employees": {
+        "navLabel": "Employees",
+        "listTitle": "Employees",
+        "createTitle": "New employee",
+        "editTitle": "Edit employee",
+        "employeeNumber": "Employee number",
+        "firstName": "First name",
+        "paternalSurname": "Paternal surname",
+        "maternalSurname": "Maternal surname",
+        "curp": "CURP",
+        "rfc": "RFC",
+        "socialSecurityNumber": "Social security number",
+        "birthDate": "Birth date",
+        "hireDate": "Hire date",
+        "terminationDate": "Termination date",
+        "corporateEmail": "Corporate email",
+        "jobPositionLevel": "Job position level",
+        "productionLine": "Production line",
+        "shift": "Shift",
+        "assignmentChangeReason": "Reason for the assignment change",
+        "assignmentHistoryTitle": "Assignment history",
+        "effectiveFrom": "Effective from",
+        "effectiveTo": "Effective to",
+        "current": "Current",
+        "terminate": "Terminate",
+        "terminated": "Terminated"
+      },
+      "profile": {
+        "title": "My profile",
+        "assignmentHistoryTitle": "My assignment history"
+      }
+    },
+    "competency": {
+      "sectionLabel": "Competency",
+      "skillCategories": {
+        "navLabel": "Skill Categories",
+        "listTitle": "Skill Categories",
+        "createTitle": "New skill category",
+        "editTitle": "Edit skill category",
+        "code": "Code",
+        "name": "Name",
+        "description": "Description"
+      }
+    }
+  },
+  "error": {
+    "catalog": {
+      "hasActiveDependents": "This record cannot be removed because other active records depend on it.",
+      "notFound": "The requested record does not exist.",
+      "parentIsInactive": "The chosen parent record is inactive.",
+      "recordAlreadyActive": "This record is already active.",
+      "recordAlreadyInactive": "This record is already inactive.",
+      "regulatedRecordCannotBeHardDeleted": "This record is legally regulated and can never be permanently deleted.",
+      "rowVersionMismatch": "This record changed elsewhere since it was last read. Reload it and try again."
+    },
+    "employee": {
+      "terminationDateBeforeHireDate": "The termination date cannot be earlier than the hire date."
+    },
+    "identity": {
+      "forbidden": "Your current role does not have permission to perform this action.",
+      "unauthenticated": "Your session is no longer valid. Please sign in again."
+    },
+    "mixedCommission": {
+      "anotherCommissionAlreadyActive": "This plant already has another Mixed Commission formally active.",
+      "notDraft": "Only a Mixed Commission still in draft can be formally activated.",
+      "presidentAndSecretaryRequired": "The Mixed Commission needs both a president and a secretary before it can be formally activated.",
+      "representationNotBalanced": "The Mixed Commission needs an equal number of worker and employer representatives before it can be formally activated."
+    },
+    "officialCatalog": {
+      "officialFieldsAreImmutable": "The official text of this catalog entry is fixed by law and cannot be edited; only its internal display label can change."
+    },
+    "riskThreshold": {
+      "overlappingScoreRange": "The submitted threshold set has two ranges that overlap the same score.",
+      "uncoveredScoreRange": "The submitted threshold set leaves at least one possible score uncovered."
+    },
+    "skill": {
+      "criticalRequiresCoverageRequirement": "A critical skill needs at least one coverage requirement."
+    },
+    "skillCoverageRequirement": {
+      "lastRequirementOnCriticalSkill": "This is the only coverage requirement left on a critical skill and cannot be removed."
+    },
+    "unexpected": "Something went wrong. Please try again."
+  },
+  "response": {
+    "created": "Created.",
+    "noContent": "Done.",
+    "success": "Success.",
+    "validationFailed": "Some fields need attention."
+  },
+  "validation": {
+    "area": {
+      "code": {
+        "maxLength": "Code exceeds the maximum length allowed.",
+        "notUnique": "Code is already in use.",
+        "required": "Code is required."
+      },
+      "description": {
+        "maxLength": "Description exceeds the maximum length allowed."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      },
+      "plantId": {
+        "notFound": "Plant does not reference an existing record.",
+        "required": "Plant is required."
+      }
+    },
+    "awarenessTopic": {
+      "code": {
+        "maxLength": "Code exceeds the maximum length allowed.",
+        "notUnique": "Code is already in use.",
+        "required": "Code is required."
+      },
+      "description": {
+        "maxLength": "Description exceeds the maximum length allowed."
+      },
+      "jobPositionIds": {
+        "notFound": "One or more required job positions do not exist or are inactive.",
+        "requiredWhenNotAppliesToAll": "At least one job position is required unless this topic applies to every job position."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      }
+    },
+    "catalog": {
+      "id": {
+        "required": "Identifier is required."
+      },
+      "ifMatch": {
+        "malformed": "The version header is not in a valid format.",
+        "required": "The version header is required."
+      },
+      "pageIndex": {
+        "invalid": "Page index is not valid."
+      },
+      "pageSize": {
+        "invalid": "Page size is not valid."
+      },
+      "parentId": {
+        "required": "Parent record is required."
+      },
+      "reason": {
+        "invalidLength": "The reason must be between the allowed minimum and maximum length.",
+        "required": "Reason is required."
+      },
+      "rowVersion": {
+        "required": "Version is required."
+      },
+      "sortBy": {
+        "unknown": "The sort field is not one of the supported fields."
+      }
+    },
+    "certificationType": {
+      "code": {
+        "maxLength": "Code exceeds the maximum length allowed.",
+        "notUnique": "Code is already in use.",
+        "required": "Code is required."
+      },
+      "issuerCategory": {
+        "unknown": "Issuer category is not a recognized value."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      },
+      "validityMonths": {
+        "mustBePositive": "Validity in months must be greater than zero."
+      }
+    },
+    "course": {
+      "code": {
+        "maxLength": "Code exceeds the maximum length allowed.",
+        "notUnique": "Code is already in use.",
+        "required": "Code is required."
+      },
+      "description": {
+        "maxLength": "Description exceeds the maximum length allowed."
+      },
+      "durationHours": {
+        "mustBePositive": "Duration in hours must be greater than zero."
+      },
+      "modality": {
+        "unknown": "Modality is not a recognized value."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      },
+      "specificOccupationId": {
+        "notFoundOrInactive": "The specific occupation does not exist or is inactive.",
+        "required": "Specific occupation is required."
+      },
+      "thematicAreaId": {
+        "notFoundOrInactive": "The thematic area does not exist or is inactive.",
+        "required": "Thematic area is required."
+      },
+      "validityMonths": {
+        "mustBePositive": "Validity in months must be greater than zero."
+      }
+    },
+    "courseSkill": {
+      "courseId": {
+        "notFound": "Course does not reference an existing record.",
+        "required": "Course is required."
+      },
+      "grantedProficiency": {
+        "unknown": "The granted proficiency is not one of the supported levels."
+      },
+      "skillId": {
+        "notFound": "Skill does not reference an existing record.",
+        "notUnique": "This skill is already linked to the course.",
+        "required": "Skill is required."
+      }
+    },
+    "department": {
+      "areaId": {
+        "notFound": "Area does not reference an existing record.",
+        "required": "Area is required."
+      },
+      "code": {
+        "maxLength": "Code exceeds the maximum length allowed.",
+        "notUnique": "Code is already in use.",
+        "required": "Code is required."
+      },
+      "description": {
+        "maxLength": "Description exceeds the maximum length allowed."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      }
+    },
+    "documentType": {
+      "code": {
+        "maxLength": "Code exceeds the maximum length allowed.",
+        "notUnique": "Code is already in use.",
+        "required": "Code is required."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      }
+    },
+    "employee": {
+      "birthDate": {
+        "mustBePast": "The birth date must be in the past."
+      },
+      "corporateEmail": {
+        "invalidFormat": "The corporate email is not a valid email address.",
+        "maxLength": "Corporate email exceeds the maximum length allowed."
+      },
+      "curp": {
+        "invalidStructure": "CURP is not in a valid format.",
+        "notUnique": "CURP is already in use.",
+        "required": "CURP is required."
+      },
+      "employeeNumber": {
+        "maxLength": "Employee number exceeds the maximum length allowed.",
+        "notUnique": "Employee number is already in use.",
+        "required": "Employee number is required."
+      },
+      "firstName": {
+        "maxLength": "First name exceeds the maximum length allowed.",
+        "required": "First name is required."
+      },
+      "hireDate": {
+        "belowMinimumWorkingAge": "The employee would be below the minimum working age as of the hire date."
+      },
+      "jobPositionLevelId": {
+        "notFound": "Job position level does not reference an existing record.",
+        "required": "Job position level is required."
+      },
+      "maternalSurname": {
+        "maxLength": "Maternal surname exceeds the maximum length allowed."
+      },
+      "paternalSurname": {
+        "maxLength": "Paternal surname exceeds the maximum length allowed.",
+        "required": "Paternal surname is required."
+      },
+      "productionLineId": {
+        "notFound": "Production line does not reference an existing record.",
+        "required": "Production line is required."
+      },
+      "rfc": {
+        "invalidStructure": "RFC is not in a valid format.",
+        "required": "RFC is required."
+      },
+      "shiftId": {
+        "notFound": "Shift does not reference an existing record.",
+        "required": "Shift is required."
+      },
+      "socialSecurityNumber": {
+        "invalidStructure": "Social security number is not in a valid format.",
+        "required": "Social security number is required."
+      },
+      "terminationDate": {
+        "required": "Termination date is required."
+      }
+    },
+    "jobPosition": {
+      "code": {
+        "maxLength": "Code exceeds the maximum length allowed.",
+        "notUnique": "Code is already in use.",
+        "required": "Code is required."
+      },
+      "departmentId": {
+        "notFound": "Department does not reference an existing record.",
+        "required": "Department is required."
+      },
+      "description": {
+        "maxLength": "Description exceeds the maximum length allowed."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      }
+    },
+    "jobPositionLevel": {
+      "code": {
+        "maxLength": "Code exceeds the maximum length allowed.",
+        "notUnique": "Code is already in use.",
+        "required": "Code is required."
+      },
+      "jobPositionId": {
+        "notFound": "Job position does not reference an existing record.",
+        "required": "Job position is required."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      },
+      "ordinal": {
+        "mustBePositive": "Ordinal must be greater than zero.",
+        "notUnique": "This ordinal is already used by another level of the same job position."
+      }
+    },
+    "jobPositionRequirement": {
+      "jobPositionLevelId": {
+        "notFound": "Job position level does not reference an existing record.",
+        "required": "Job position level is required."
+      },
+      "minimumProficiency": {
+        "unknown": "The minimum proficiency is not one of the supported levels."
+      },
+      "skillId": {
+        "notFoundOrInactive": "The skill does not exist or is inactive.",
+        "notUnique": "This skill is already a requirement of the job position.",
+        "required": "Skill is required."
+      }
+    },
+    "mixedCommission": {
+      "establishedOn": {
+        "required": "Established-on date is required."
+      },
+      "plantId": {
+        "notFound": "Plant does not reference an existing record.",
+        "required": "Plant is required."
+      },
+      "registrationIdentifier": {
+        "maxLength": "Registration identifier exceeds the maximum length allowed."
+      },
+      "validFrom": {
+        "required": "Valid-from date is required."
+      },
+      "validTo": {
+        "beforeValidFrom": "The valid-to date cannot be earlier than the valid-from date.",
+        "required": "Valid-to date is required."
+      }
+    },
+    "mixedCommissionMember": {
+      "employeeId": {
+        "notFound": "Employee does not reference an existing record.",
+        "overlappingMembership": "This employee already holds an overlapping membership on this commission.",
+        "required": "Employee is required."
+      },
+      "memberFrom": {
+        "required": "Membership start date is required."
+      },
+      "memberTo": {
+        "beforeMemberFrom": "The membership end date cannot be earlier than the start date."
+      },
+      "mixedCommissionId": {
+        "notFound": "Mixed Commission does not reference an existing record.",
+        "required": "Mixed Commission is required."
+      },
+      "position": {
+        "unknown": "The officer position is not one of the supported values."
+      },
+      "representedSide": {
+        "unknown": "The represented side is not one of the supported values."
+      }
+    },
+    "plant": {
+      "address": {
+        "maxLength": "Address exceeds the maximum length allowed.",
+        "required": "Address is required."
+      },
+      "code": {
+        "maxLength": "Code exceeds the maximum length allowed.",
+        "notUnique": "Code is already in use.",
+        "required": "Code is required."
+      },
+      "legalName": {
+        "maxLength": "Legal name exceeds the maximum length allowed.",
+        "required": "Legal name is required."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      },
+      "rfc": {
+        "invalidStructure": "RFC is not in a valid format.",
+        "required": "RFC is required."
+      },
+      "timeZoneId": {
+        "required": "Time zone is required.",
+        "unknown": "The time zone is not a recognized IANA time zone."
+      }
+    },
+    "productionLine": {
+      "code": {
+        "maxLength": "Code exceeds the maximum length allowed.",
+        "notUnique": "Code is already in use.",
+        "required": "Code is required."
+      },
+      "departmentId": {
+        "notFound": "Department does not reference an existing record.",
+        "required": "Department is required."
+      },
+      "description": {
+        "maxLength": "Description exceeds the maximum length allowed."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      }
+    },
+    "riskImpactLevel": {
+      "colorToken": {
+        "maxLength": "Color token exceeds the maximum length allowed.",
+        "required": "Color token is required."
+      },
+      "description": {
+        "maxLength": "Description exceeds the maximum length allowed."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      }
+    },
+    "riskProbabilityLevel": {
+      "colorToken": {
+        "maxLength": "Color token exceeds the maximum length allowed.",
+        "required": "Color token is required."
+      },
+      "description": {
+        "maxLength": "Description exceeds the maximum length allowed."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      }
+    },
+    "riskThreshold": {
+      "thresholds": {
+        "invalidRange": "The threshold set is not a complete, contiguous, non-overlapping cover of the score range.",
+        "required": "Threshold set is required."
+      }
+    },
+    "shift": {
+      "code": {
+        "maxLength": "Code exceeds the maximum length allowed.",
+        "notUnique": "Code is already in use.",
+        "required": "Code is required."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      },
+      "plantId": {
+        "notFound": "Plant does not reference an existing record.",
+        "required": "Plant is required."
+      }
+    },
+    "skill": {
+      "code": {
+        "maxLength": "Code exceeds the maximum length allowed.",
+        "notUnique": "Code is already in use.",
+        "required": "Code is required."
+      },
+      "coverageRequirements": {
+        "duplicateLineAndShift": "Two coverage requirements name the same production line and shift.",
+        "requiredWhenCritical": "At least one coverage requirement is required because this skill is marked critical."
+      },
+      "description": {
+        "maxLength": "Description exceeds the maximum length allowed."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      },
+      "skillCategoryId": {
+        "notFound": "Skill category does not reference an existing record.",
+        "required": "Skill category is required."
+      },
+      "validityMonths": {
+        "mustBeNullWhenNotExpiring": "The validity in months must be left empty when the skill does not expire.",
+        "requiredWhenExpires": "The validity in months is required because this skill expires."
+      }
+    },
+    "skillCategory": {
+      "code": {
+        "maxLength": "Code exceeds the maximum length allowed.",
+        "notUnique": "Code is already in use.",
+        "required": "Code is required."
+      },
+      "description": {
+        "maxLength": "Description exceeds the maximum length allowed."
+      },
+      "name": {
+        "maxLength": "Name exceeds the maximum length allowed.",
+        "required": "Name is required."
+      }
+    },
+    "skillCoverageRequirement": {
+      "lineAndShift": {
+        "notUnique": "This production line and shift combination is already covered by another requirement on this skill."
+      },
+      "minimumProficiency": {
+        "unknown": "Minimum proficiency is not a recognized value."
+      },
+      "minimumQualifiedHeadcount": {
+        "mustBePositive": "Minimum qualified headcount must be greater than zero."
+      },
+      "productionLineId": {
+        "notFound": "Production line does not reference an existing record.",
+        "required": "Production line is required."
+      },
+      "shiftId": {
+        "notFound": "Shift does not reference an existing record.",
+        "required": "Shift is required."
+      },
+      "skillId": {
+        "notFound": "Skill does not reference an existing record.",
+        "required": "Skill is required."
+      }
+    },
+    "specificOccupation": {
+      "englishLabel": {
+        "maxLength": "Internal display label exceeds the maximum length allowed."
+      }
+    },
+    "thematicArea": {
+      "englishLabel": {
+        "maxLength": "Internal display label exceeds the maximum length allowed."
+      }
+    },
+    "trainingAgent": {
+      "employeeId": {
+        "forbiddenWhenExternal": "The linked employee must be left empty for an external training agent.",
+        "notFound": "Employee does not reference an existing record.",
+        "requiredWhenInternal": "The linked employee is required for an internal training agent."
+      },
+      "kind": {
+        "unknown": "The kind is not one of the supported values."
+      },
+      "legalName": {
+        "forbiddenWhenInternal": "The legal name must be left empty for an internal training agent.",
+        "maxLength": "Legal name exceeds the maximum length allowed.",
+        "requiredWhenExternal": "The legal name is required for an external training agent."
+      },
+      "registrationValidUntil": {
+        "forbiddenWhenInternal": "The registration valid-until date must be left empty for an internal training agent.",
+        "requiredWhenExternal": "The registration valid-until date is required for an external training agent."
+      },
+      "rfc": {
+        "forbiddenWhenInternal": "The RFC must be left empty for an internal training agent.",
+        "requiredWhenExternal": "The RFC is required for an external training agent."
+      },
+      "stpsRegistrationNumber": {
+        "forbiddenWhenInternal": "The STPS registration number must be left empty for an internal training agent.",
+        "maxLength": "STPS registration number exceeds the maximum length allowed.",
+        "requiredWhenExternal": "The STPS registration number is required for an external training agent."
+      }
+    }
+  }
+}

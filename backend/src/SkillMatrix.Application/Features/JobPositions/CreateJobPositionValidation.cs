@@ -1,0 +1,22 @@
+using FluentValidation;
+using SkillMatrix.Domain.Repositories.Organization;
+
+namespace SkillMatrix.Application.Features.JobPositions;
+
+/// <summary>Validates the structure of a <see cref="CreateJobPositionCommand" />.</summary>
+public sealed class CreateJobPositionValidation : AbstractValidator<CreateJobPositionCommand>
+{
+    /// <summary>Creates the structural rules for a new job position.</summary>
+    /// <param name="departments">Used to confirm the referenced department exists.</param>
+    public CreateJobPositionValidation(IDepartmentRepository departments)
+    {
+        RuleFor(command => command.Code).NotEmpty().WithMessage("validation.jobPosition.code.required").MaximumLength(32).WithMessage("validation.jobPosition.code.maxLength");
+        RuleFor(command => command.Name).NotEmpty().WithMessage("validation.jobPosition.name.required").MaximumLength(200).WithMessage("validation.jobPosition.name.maxLength");
+        RuleFor(command => command.Description).MaximumLength(1000).WithMessage("validation.jobPosition.description.maxLength");
+
+        RuleFor(command => command.DepartmentId)
+            .NotEmpty().WithMessage("validation.jobPosition.departmentId.required")
+            .MustAsync((departmentId, cancellationToken) => departments.ExistsAsync(departmentId, cancellationToken))
+            .WithMessage("validation.jobPosition.departmentId.notFound");
+    }
+}

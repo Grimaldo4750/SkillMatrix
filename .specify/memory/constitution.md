@@ -1,6 +1,59 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 4.1.0 -> 5.0.0
+Bump rationale: MAJOR. A new principle is added, and it redefines the project's only existing
+testing-related gate in a backward-incompatible way, directed by the maintainer on
+2026-07-30:
+  1. Test-first / TDD is removed as a practice. Nothing may block or gate implementation on
+     writing or passing a test.
+  2. The prior permissive rule ("tests are written when the maintainer requests them", with no
+     restriction on how or when) is replaced by a strict regime: one end-to-end suite per
+     feature, authored last, run only against a mocked database double.
+  3. Agents and automated tooling are now categorically forbidden from executing any test
+     command. This inverts the working practice established earlier in this project's own
+     implementation history, where `dotnet test` was run by the agent after every batch of
+     changes — that practice is now a constitutional violation going forward.
+  4. A new deliverable is introduced: every feature ships a manual drill guide (Postman/
+     Insomnia request steps for REST endpoints, numbered UI steps for frontend features)
+     alongside its implementation, for the maintainer to execute by hand.
+
+Added principles:
+  XIV. End-to-End Verification Over Test-First (NON-NEGOTIABLE)
+
+Modified sections:
+  - Development Workflow & Quality Gates -> testing gate rewritten to reference Principle XIV
+
+Templates requiring updates:
+  - .specify/templates/tasks-template.md .............. UPDATED (removed test-first per-story
+      blocks; added manual drill guide and a final end-to-end phase)
+  - .specify/templates/plan-template.md ................ UPDATED (Testing Context field and a
+      new cross-cutting Constitution Check gate)
+  - .specify/templates/spec-template.md ................ NO CHANGE REQUIRED
+  - .specify/templates/checklist-template.md ........... NO CHANGE REQUIRED
+  - .claude/skills/speckit-tasks/SKILL.md .............. PENDING (vendor text at line 145
+      still frames tests as optional-if-requested rather than end-to-end-and-last; Principle
+      XIV supersedes it per Governance)
+  - .claude/skills/speckit-implement/SKILL.md .......... PENDING (vendor text at line 155
+      still instructs a TDD execution order; Principle XIV supersedes it per Governance)
+
+Dependent artifacts flagged for maintainer decision (not rewritten in this pass — each
+touches an in-progress, partially executed task list and the maintainer should decide the
+rework, not have it guessed):
+  - specs/001-training-backend-foundation/spec.md ...... PENDING (testing scope line)
+  - specs/001-training-backend-foundation/plan.md ...... PENDING (Testing Context, Complexity
+      Tracking test-library entry)
+  - specs/001-training-backend-foundation/tasks.md ..... PENDING (per-story unit-test tasks
+      across Phases 5-9, and T169's `dotnet test` execution task, conflict with Principle
+      XIV)
+  - specs/001-training-backend-foundation/quickstart.md  PENDING (Section 4 has the agent run
+      `dotnet test`)
+
+Deferred TODOs: none
+
+---
+PREVIOUS RELEASE
+================
 Version change: 4.0.0 -> 4.1.0
 Bump rationale: MINOR. Guidance is materially expanded, not redefined: the entity base
 contract and Principle XII gain an explicit carve-out for the audit trail itself, which is
@@ -385,6 +438,42 @@ data. Retrofitting auditability after the fact is not possible.
 **Rationale**: The codebase is the deliverable and may be read by auditors and by future
 maintainers who have no access to this project's process history.
 
+### XIV. End-to-End Verification Over Test-First (NON-NEGOTIABLE)
+
+This project does not practice test-first or test-driven development. The following rules
+govern all automated and manual verification and supersede any contrary default in vendor
+tooling or templates:
+
+- **No test-first, no red-green-refactor.** Implementation MUST NOT be blocked, paused, or
+  gated on writing or passing a test. Coding proceeds to completion without stopping to author
+  tests along the way.
+- **One automated suite, and it is end-to-end.** The project's only automated test suite
+  exercises complete flows — a full API request through to its response envelope, or a
+  complete user journey through the frontend — never an isolated unit or a single handler in
+  isolation. It is authored as one set per feature, not accumulated test-by-test alongside
+  implementation.
+- **The suite runs against a mocked or otherwise isolated database double, never against the
+  real configured database.** Running it MUST NEVER be able to create, corrupt, or otherwise
+  mutate real data.
+- **The suite is written last.** It is authored only after a feature's implementation is
+  otherwise complete, as the final step, not interleaved with feature work.
+- **No agent or automated tooling may execute the test suite, or any test command, at any
+  point.** Writing test code is permitted; running `dotnet test`, `npm test`, or any
+  equivalent is not. The maintainer runs tests manually and reports the outcome back.
+- **Every feature additionally ships a manual drill guide, delivered with that feature's
+  implementation rather than deferred to the end.** For a REST endpoint, the guide is a
+  numbered sequence of requests — method, URL, headers, body, and expected status/response —
+  executable by hand in Postman or Insomnia. For a frontend feature, the guide is a numbered
+  sequence of UI steps — navigate, act, expect — executable by hand in the running
+  application. The maintainer performs these drills; no agent executes them as a substitute
+  for the maintainer's own verification.
+
+**Rationale**: Test-first slows delivery on a solo-maintained project without a second
+reviewer to value the red-green discipline, and a test suite the agent itself runs against a
+real database is a live risk to legally significant records. A single end-to-end pass proves
+the system works as assembled; a manual drill guide gives the maintainer a fast, concrete way
+to confirm each feature by hand without waiting for the final pass.
+
 ## Backend Standards
 
 **Runtime and framework**: .NET 10, ASP.NET Core REST API.
@@ -594,8 +683,12 @@ zone of the plant the record belongs to, never to the viewer's browser zone.
 - **Audit gate**: any feature touching training, certification, position, level, or
   promotion data is checked for actor attribution, soft-delete semantics, and evidentiary
   completeness.
-- Tests are written when the maintainer requests them; when present, handler business logic
-  and compliance rules are the first priority for coverage.
+- **Testing gate**: no task list schedules test-writing before or interleaved with
+  implementation as a blocking dependency; a feature's end-to-end suite is scheduled as its
+  final phase, runs only against a mocked database double, and is never executed by an agent;
+  each user story's manual drill guide (Postman/Insomnia steps for REST, UI steps for
+  frontend) ships with that story's implementation tasks, not the final phase (Principle
+  XIV).
 
 ## Governance
 
@@ -629,4 +722,4 @@ against the gates above. Complexity that violates a principle must be justified 
 or removed. Repeated justifications for the same violation are a signal to amend the
 constitution rather than to keep granting exceptions.
 
-**Version**: 4.1.0 | **Ratified**: 2026-07-28 | **Last Amended**: 2026-07-28
+**Version**: 5.0.0 | **Ratified**: 2026-07-28 | **Last Amended**: 2026-07-30

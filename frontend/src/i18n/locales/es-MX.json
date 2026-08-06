@@ -1,0 +1,722 @@
+{
+  "page": {
+    "common": {
+      "reload": "Recargar",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "create": "Crear",
+      "edit": "Editar",
+      "deactivate": "Desactivar",
+      "activate": "Activar",
+      "delete": "Eliminar",
+      "close": "Cerrar",
+      "searchPlaceholder": "Buscar",
+      "filterAll": "Todos",
+      "filterActive": "Activos",
+      "filterInactive": "Inactivos",
+      "previousPage": "Página anterior",
+      "nextPage": "Página siguiente",
+      "emptyList": "No hay registros para mostrar.",
+      "reasonLabel": "Motivo",
+      "confirm": "Confirmar",
+      "loading": "Cargando…",
+      "signedInAs": "Sesión iniciada como {{name}}",
+      "home": "Inicio",
+      "homeWelcome": "Use la barra lateral para llegar a las secciones que su rol puede acceder.",
+      "deleteConfirmTitle": "Eliminar permanentemente",
+      "deleteConfirmMessage": "Esto no se puede deshacer. ¿Eliminar este registro de forma permanente?",
+      "blockingReferenceCount": "{{count}} {{entityType}} activos"
+    },
+    "signIn": {
+      "appName": "SkillMatrix",
+      "title": "Iniciar sesión",
+      "subtitle": "Elija un rol para iniciar sesión con el esquema de identidad simulada.",
+      "roleEmployee": "Empleado",
+      "roleSupervisor": "Supervisor",
+      "roleEvaluator": "Evaluador",
+      "roleTrainingAdmin": "Administrador de Capacitación",
+      "roleSystemAdmin": "Administrador del Sistema",
+      "signInButton": "Iniciar sesión",
+      "signingIn": "Iniciando sesión…",
+      "signOutButton": "Cerrar sesión",
+      "missingToken": "Este rol no tiene un token configurado. Revise frontend/.env.local.",
+      "error": "No se pudo iniciar sesión con este rol. Verifique que el backend esté activo y el token sea válido."
+    },
+    "organization": {
+      "sectionLabel": "Organización",
+      "plants": {
+        "navLabel": "Plantas",
+        "listTitle": "Plantas",
+        "detailTitle": "Planta",
+        "createTitle": "Nueva planta",
+        "editTitle": "Editar planta",
+        "code": "Código",
+        "name": "Nombre",
+        "legalName": "Razón social",
+        "rfc": "RFC",
+        "address": "Dirección",
+        "timeZone": "Zona horaria",
+        "obligationsTitle": "Obligaciones legales",
+        "activeHeadcount": "Plantilla activa",
+        "mixedCommissionRequired": "Comisión Mixta requerida",
+        "nom035ObligationSet": "Nivel de obligación NOM-035",
+        "yes": "Sí",
+        "no": "No"
+      },
+      "areas": {
+        "navLabel": "Áreas",
+        "listTitle": "Áreas",
+        "detailTitle": "Área",
+        "createTitle": "Nueva área",
+        "editTitle": "Editar área",
+        "plant": "Planta",
+        "code": "Código",
+        "name": "Nombre",
+        "description": "Descripción"
+      },
+      "departments": {
+        "navLabel": "Departamentos",
+        "listTitle": "Departamentos",
+        "detailTitle": "Departamento",
+        "createTitle": "Nuevo departamento",
+        "editTitle": "Editar departamento",
+        "area": "Área",
+        "code": "Código",
+        "name": "Nombre",
+        "description": "Descripción"
+      },
+      "productionLines": {
+        "navLabel": "Líneas de Producción",
+        "listTitle": "Líneas de Producción",
+        "detailTitle": "Línea de Producción",
+        "createTitle": "Nueva línea de producción",
+        "editTitle": "Editar línea de producción",
+        "department": "Departamento",
+        "code": "Código",
+        "name": "Nombre",
+        "description": "Descripción"
+      },
+      "shifts": {
+        "navLabel": "Turnos",
+        "listTitle": "Turnos",
+        "detailTitle": "Turno",
+        "createTitle": "Nuevo turno",
+        "editTitle": "Editar turno",
+        "plant": "Planta",
+        "code": "Código",
+        "name": "Nombre",
+        "startTime": "Hora de inicio",
+        "endTime": "Hora de fin",
+        "crossesMidnight": "Cruza medianoche"
+      },
+      "jobPositions": {
+        "navLabel": "Puestos",
+        "listTitle": "Puestos",
+        "detailTitle": "Puesto",
+        "createTitle": "Nuevo puesto",
+        "editTitle": "Editar puesto",
+        "department": "Departamento",
+        "code": "Código",
+        "name": "Nombre",
+        "description": "Descripción",
+        "levelsTitle": "Niveles"
+      },
+      "jobPositionLevels": {
+        "createTitle": "Nuevo nivel",
+        "editTitle": "Editar nivel",
+        "code": "Código",
+        "name": "Nombre",
+        "ordinal": "Ordinal"
+      }
+    },
+    "people": {
+      "sectionLabel": "Personal",
+      "employees": {
+        "navLabel": "Empleados",
+        "listTitle": "Empleados",
+        "createTitle": "Nuevo empleado",
+        "editTitle": "Editar empleado",
+        "employeeNumber": "Número de empleado",
+        "firstName": "Nombre(s)",
+        "paternalSurname": "Apellido paterno",
+        "maternalSurname": "Apellido materno",
+        "curp": "CURP",
+        "rfc": "RFC",
+        "socialSecurityNumber": "Número de seguridad social",
+        "birthDate": "Fecha de nacimiento",
+        "hireDate": "Fecha de contratación",
+        "terminationDate": "Fecha de terminación",
+        "corporateEmail": "Correo corporativo",
+        "jobPositionLevel": "Nivel de puesto",
+        "productionLine": "Línea de producción",
+        "shift": "Turno",
+        "assignmentChangeReason": "Motivo del cambio de asignación",
+        "assignmentHistoryTitle": "Historial de asignaciones",
+        "effectiveFrom": "Vigente desde",
+        "effectiveTo": "Vigente hasta",
+        "current": "Actual",
+        "terminate": "Terminar",
+        "terminated": "Terminado"
+      },
+      "profile": {
+        "title": "Mi perfil",
+        "assignmentHistoryTitle": "Mi historial de asignaciones"
+      }
+    },
+    "competency": {
+      "sectionLabel": "Competencias",
+      "skillCategories": {
+        "navLabel": "Categorías de Habilidad",
+        "listTitle": "Categorías de Habilidad",
+        "createTitle": "Nueva categoría de habilidad",
+        "editTitle": "Editar categoría de habilidad",
+        "code": "Código",
+        "name": "Nombre",
+        "description": "Descripción"
+      }
+    }
+  },
+  "error": {
+    "catalog": {
+      "hasActiveDependents": "Este registro no puede eliminarse porque otros registros activos dependen de él.",
+      "notFound": "El registro solicitado no existe.",
+      "parentIsInactive": "El registro padre elegido está inactivo.",
+      "recordAlreadyActive": "Este registro ya está activo.",
+      "recordAlreadyInactive": "Este registro ya está inactivo.",
+      "regulatedRecordCannotBeHardDeleted": "Este registro está regulado legalmente y nunca puede eliminarse de forma permanente.",
+      "rowVersionMismatch": "Este registro cambió en otro lugar desde la última lectura. Recárguelo e inténtelo de nuevo."
+    },
+    "employee": {
+      "terminationDateBeforeHireDate": "La fecha de terminación no puede ser anterior a la fecha de contratación."
+    },
+    "identity": {
+      "forbidden": "Su rol actual no tiene permiso para realizar esta acción.",
+      "unauthenticated": "Su sesión ya no es válida. Inicie sesión de nuevo."
+    },
+    "mixedCommission": {
+      "anotherCommissionAlreadyActive": "Esta planta ya tiene otra Comisión Mixta formalmente activa.",
+      "notDraft": "Solo una Comisión Mixta que sigue en borrador puede activarse formalmente.",
+      "presidentAndSecretaryRequired": "La Comisión Mixta necesita tanto un presidente como un secretario antes de poder activarse formalmente.",
+      "representationNotBalanced": "La Comisión Mixta necesita un número igual de representantes obreros y patronales antes de poder activarse formalmente."
+    },
+    "officialCatalog": {
+      "officialFieldsAreImmutable": "El texto oficial de esta entrada del catálogo está fijado por ley y no puede editarse; solo su etiqueta interna de presentación puede cambiar."
+    },
+    "riskThreshold": {
+      "overlappingScoreRange": "El conjunto de umbrales enviado tiene dos rangos que se traslapan en la misma puntuación.",
+      "uncoveredScoreRange": "El conjunto de umbrales enviado deja al menos una puntuación posible sin cubrir."
+    },
+    "skill": {
+      "criticalRequiresCoverageRequirement": "Una habilidad crítica necesita al menos un requisito de cobertura."
+    },
+    "skillCoverageRequirement": {
+      "lastRequirementOnCriticalSkill": "Este es el único requisito de cobertura restante en una habilidad crítica y no puede eliminarse."
+    },
+    "unexpected": "Algo salió mal. Inténtelo de nuevo."
+  },
+  "response": {
+    "created": "Creado.",
+    "noContent": "Listo.",
+    "success": "Correcto.",
+    "validationFailed": "Algunos campos necesitan atención."
+  },
+  "validation": {
+    "area": {
+      "code": {
+        "maxLength": "Código excede la longitud máxima permitida.",
+        "notUnique": "Código ya está en uso.",
+        "required": "Código es obligatorio."
+      },
+      "description": {
+        "maxLength": "Descripción excede la longitud máxima permitida."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      },
+      "plantId": {
+        "notFound": "Planta no hace referencia a un registro existente.",
+        "required": "Planta es obligatorio."
+      }
+    },
+    "awarenessTopic": {
+      "code": {
+        "maxLength": "Código excede la longitud máxima permitida.",
+        "notUnique": "Código ya está en uso.",
+        "required": "Código es obligatorio."
+      },
+      "description": {
+        "maxLength": "Descripción excede la longitud máxima permitida."
+      },
+      "jobPositionIds": {
+        "notFound": "Uno o más puestos requeridos no existen o están inactivos.",
+        "requiredWhenNotAppliesToAll": "Se requiere al menos un puesto, salvo que este tema aplique a todos los puestos."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      }
+    },
+    "catalog": {
+      "id": {
+        "required": "Identificador es obligatorio."
+      },
+      "ifMatch": {
+        "malformed": "El encabezado de versión no tiene un formato válido.",
+        "required": "El encabezado de versión es obligatorio."
+      },
+      "pageIndex": {
+        "invalid": "Índice de página no es válido."
+      },
+      "pageSize": {
+        "invalid": "Tamaño de página no es válido."
+      },
+      "parentId": {
+        "required": "Registro padre es obligatorio."
+      },
+      "reason": {
+        "invalidLength": "El motivo debe tener una longitud entre el mínimo y el máximo permitidos.",
+        "required": "Motivo es obligatorio."
+      },
+      "rowVersion": {
+        "required": "Versión es obligatorio."
+      },
+      "sortBy": {
+        "unknown": "El campo de ordenamiento no es uno de los campos admitidos."
+      }
+    },
+    "certificationType": {
+      "code": {
+        "maxLength": "Código excede la longitud máxima permitida.",
+        "notUnique": "Código ya está en uso.",
+        "required": "Código es obligatorio."
+      },
+      "issuerCategory": {
+        "unknown": "Categoría del emisor no es un valor reconocido."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      },
+      "validityMonths": {
+        "mustBePositive": "Vigencia en meses debe ser mayor que cero."
+      }
+    },
+    "course": {
+      "code": {
+        "maxLength": "Código excede la longitud máxima permitida.",
+        "notUnique": "Código ya está en uso.",
+        "required": "Código es obligatorio."
+      },
+      "description": {
+        "maxLength": "Descripción excede la longitud máxima permitida."
+      },
+      "durationHours": {
+        "mustBePositive": "Duración en horas debe ser mayor que cero."
+      },
+      "modality": {
+        "unknown": "Modalidad no es un valor reconocido."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      },
+      "specificOccupationId": {
+        "notFoundOrInactive": "La ocupación específica no existe o está inactiva.",
+        "required": "Ocupación específica es obligatorio."
+      },
+      "thematicAreaId": {
+        "notFoundOrInactive": "El área temática no existe o está inactiva.",
+        "required": "Área temática es obligatorio."
+      },
+      "validityMonths": {
+        "mustBePositive": "Vigencia en meses debe ser mayor que cero."
+      }
+    },
+    "courseSkill": {
+      "courseId": {
+        "notFound": "Curso no hace referencia a un registro existente.",
+        "required": "Curso es obligatorio."
+      },
+      "grantedProficiency": {
+        "unknown": "El dominio otorgado no es uno de los niveles admitidos."
+      },
+      "skillId": {
+        "notFound": "Habilidad no hace referencia a un registro existente.",
+        "notUnique": "Esta habilidad ya está vinculada al curso.",
+        "required": "Habilidad es obligatorio."
+      }
+    },
+    "department": {
+      "areaId": {
+        "notFound": "Área no hace referencia a un registro existente.",
+        "required": "Área es obligatorio."
+      },
+      "code": {
+        "maxLength": "Código excede la longitud máxima permitida.",
+        "notUnique": "Código ya está en uso.",
+        "required": "Código es obligatorio."
+      },
+      "description": {
+        "maxLength": "Descripción excede la longitud máxima permitida."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      }
+    },
+    "documentType": {
+      "code": {
+        "maxLength": "Código excede la longitud máxima permitida.",
+        "notUnique": "Código ya está en uso.",
+        "required": "Código es obligatorio."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      }
+    },
+    "employee": {
+      "birthDate": {
+        "mustBePast": "La fecha de nacimiento debe ser anterior a hoy."
+      },
+      "corporateEmail": {
+        "invalidFormat": "El correo corporativo no es una dirección de correo válida.",
+        "maxLength": "Correo corporativo excede la longitud máxima permitida."
+      },
+      "curp": {
+        "invalidStructure": "CURP no tiene un formato válido.",
+        "notUnique": "CURP ya está en uso.",
+        "required": "CURP es obligatorio."
+      },
+      "employeeNumber": {
+        "maxLength": "Número de empleado excede la longitud máxima permitida.",
+        "notUnique": "Número de empleado ya está en uso.",
+        "required": "Número de empleado es obligatorio."
+      },
+      "firstName": {
+        "maxLength": "Nombre(s) excede la longitud máxima permitida.",
+        "required": "Nombre(s) es obligatorio."
+      },
+      "hireDate": {
+        "belowMinimumWorkingAge": "El empleado tendría una edad inferior a la mínima laboral en la fecha de contratación."
+      },
+      "jobPositionLevelId": {
+        "notFound": "Nivel de puesto no hace referencia a un registro existente.",
+        "required": "Nivel de puesto es obligatorio."
+      },
+      "maternalSurname": {
+        "maxLength": "Apellido materno excede la longitud máxima permitida."
+      },
+      "paternalSurname": {
+        "maxLength": "Apellido paterno excede la longitud máxima permitida.",
+        "required": "Apellido paterno es obligatorio."
+      },
+      "productionLineId": {
+        "notFound": "Línea de producción no hace referencia a un registro existente.",
+        "required": "Línea de producción es obligatorio."
+      },
+      "rfc": {
+        "invalidStructure": "RFC no tiene un formato válido.",
+        "required": "RFC es obligatorio."
+      },
+      "shiftId": {
+        "notFound": "Turno no hace referencia a un registro existente.",
+        "required": "Turno es obligatorio."
+      },
+      "socialSecurityNumber": {
+        "invalidStructure": "Número de seguridad social no tiene un formato válido.",
+        "required": "Número de seguridad social es obligatorio."
+      },
+      "terminationDate": {
+        "required": "Fecha de terminación es obligatorio."
+      }
+    },
+    "jobPosition": {
+      "code": {
+        "maxLength": "Código excede la longitud máxima permitida.",
+        "notUnique": "Código ya está en uso.",
+        "required": "Código es obligatorio."
+      },
+      "departmentId": {
+        "notFound": "Departamento no hace referencia a un registro existente.",
+        "required": "Departamento es obligatorio."
+      },
+      "description": {
+        "maxLength": "Descripción excede la longitud máxima permitida."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      }
+    },
+    "jobPositionLevel": {
+      "code": {
+        "maxLength": "Código excede la longitud máxima permitida.",
+        "notUnique": "Código ya está en uso.",
+        "required": "Código es obligatorio."
+      },
+      "jobPositionId": {
+        "notFound": "Puesto no hace referencia a un registro existente.",
+        "required": "Puesto es obligatorio."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      },
+      "ordinal": {
+        "mustBePositive": "Ordinal debe ser mayor que cero.",
+        "notUnique": "Este ordinal ya lo usa otro nivel del mismo puesto."
+      }
+    },
+    "jobPositionRequirement": {
+      "jobPositionLevelId": {
+        "notFound": "Nivel de puesto no hace referencia a un registro existente.",
+        "required": "Nivel de puesto es obligatorio."
+      },
+      "minimumProficiency": {
+        "unknown": "El dominio mínimo no es uno de los niveles admitidos."
+      },
+      "skillId": {
+        "notFoundOrInactive": "La habilidad no existe o está inactiva.",
+        "notUnique": "Esta habilidad ya es un requisito del puesto.",
+        "required": "Habilidad es obligatorio."
+      }
+    },
+    "mixedCommission": {
+      "establishedOn": {
+        "required": "Fecha de constitución es obligatorio."
+      },
+      "plantId": {
+        "notFound": "Planta no hace referencia a un registro existente.",
+        "required": "Planta es obligatorio."
+      },
+      "registrationIdentifier": {
+        "maxLength": "Identificador de registro excede la longitud máxima permitida."
+      },
+      "validFrom": {
+        "required": "Fecha de inicio de vigencia es obligatorio."
+      },
+      "validTo": {
+        "beforeValidFrom": "La fecha de fin de vigencia no puede ser anterior a la fecha de inicio de vigencia.",
+        "required": "Fecha de fin de vigencia es obligatorio."
+      }
+    },
+    "mixedCommissionMember": {
+      "employeeId": {
+        "notFound": "Empleado no hace referencia a un registro existente.",
+        "overlappingMembership": "Este empleado ya tiene una membresía traslapada en esta comisión.",
+        "required": "Empleado es obligatorio."
+      },
+      "memberFrom": {
+        "required": "Fecha de inicio de membresía es obligatorio."
+      },
+      "memberTo": {
+        "beforeMemberFrom": "La fecha de fin de membresía no puede ser anterior a la fecha de inicio."
+      },
+      "mixedCommissionId": {
+        "notFound": "Comisión Mixta no hace referencia a un registro existente.",
+        "required": "Comisión Mixta es obligatorio."
+      },
+      "position": {
+        "unknown": "El cargo del integrante no es uno de los valores admitidos."
+      },
+      "representedSide": {
+        "unknown": "La parte representada no es uno de los valores admitidos."
+      }
+    },
+    "plant": {
+      "address": {
+        "maxLength": "Dirección excede la longitud máxima permitida.",
+        "required": "Dirección es obligatorio."
+      },
+      "code": {
+        "maxLength": "Código excede la longitud máxima permitida.",
+        "notUnique": "Código ya está en uso.",
+        "required": "Código es obligatorio."
+      },
+      "legalName": {
+        "maxLength": "Razón social excede la longitud máxima permitida.",
+        "required": "Razón social es obligatorio."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      },
+      "rfc": {
+        "invalidStructure": "RFC no tiene un formato válido.",
+        "required": "RFC es obligatorio."
+      },
+      "timeZoneId": {
+        "required": "Zona horaria es obligatorio.",
+        "unknown": "La zona horaria no es una zona horaria IANA reconocida."
+      }
+    },
+    "productionLine": {
+      "code": {
+        "maxLength": "Código excede la longitud máxima permitida.",
+        "notUnique": "Código ya está en uso.",
+        "required": "Código es obligatorio."
+      },
+      "departmentId": {
+        "notFound": "Departamento no hace referencia a un registro existente.",
+        "required": "Departamento es obligatorio."
+      },
+      "description": {
+        "maxLength": "Descripción excede la longitud máxima permitida."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      }
+    },
+    "riskImpactLevel": {
+      "colorToken": {
+        "maxLength": "Token de color excede la longitud máxima permitida.",
+        "required": "Token de color es obligatorio."
+      },
+      "description": {
+        "maxLength": "Descripción excede la longitud máxima permitida."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      }
+    },
+    "riskProbabilityLevel": {
+      "colorToken": {
+        "maxLength": "Token de color excede la longitud máxima permitida.",
+        "required": "Token de color es obligatorio."
+      },
+      "description": {
+        "maxLength": "Descripción excede la longitud máxima permitida."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      }
+    },
+    "riskThreshold": {
+      "thresholds": {
+        "invalidRange": "El conjunto de umbrales no cubre el rango de puntuación de forma completa, contigua y sin traslapes.",
+        "required": "Conjunto de umbrales es obligatorio."
+      }
+    },
+    "shift": {
+      "code": {
+        "maxLength": "Código excede la longitud máxima permitida.",
+        "notUnique": "Código ya está en uso.",
+        "required": "Código es obligatorio."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      },
+      "plantId": {
+        "notFound": "Planta no hace referencia a un registro existente.",
+        "required": "Planta es obligatorio."
+      }
+    },
+    "skill": {
+      "code": {
+        "maxLength": "Código excede la longitud máxima permitida.",
+        "notUnique": "Código ya está en uso.",
+        "required": "Código es obligatorio."
+      },
+      "coverageRequirements": {
+        "duplicateLineAndShift": "Dos requisitos de cobertura nombran la misma línea de producción y turno.",
+        "requiredWhenCritical": "Se requiere al menos un requisito de cobertura porque esta habilidad está marcada como crítica."
+      },
+      "description": {
+        "maxLength": "Descripción excede la longitud máxima permitida."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      },
+      "skillCategoryId": {
+        "notFound": "Categoría de habilidad no hace referencia a un registro existente.",
+        "required": "Categoría de habilidad es obligatorio."
+      },
+      "validityMonths": {
+        "mustBeNullWhenNotExpiring": "La vigencia en meses debe dejarse vacía cuando la habilidad no expira.",
+        "requiredWhenExpires": "La vigencia en meses es obligatoria porque esta habilidad expira."
+      }
+    },
+    "skillCategory": {
+      "code": {
+        "maxLength": "Código excede la longitud máxima permitida.",
+        "notUnique": "Código ya está en uso.",
+        "required": "Código es obligatorio."
+      },
+      "description": {
+        "maxLength": "Descripción excede la longitud máxima permitida."
+      },
+      "name": {
+        "maxLength": "Nombre excede la longitud máxima permitida.",
+        "required": "Nombre es obligatorio."
+      }
+    },
+    "skillCoverageRequirement": {
+      "lineAndShift": {
+        "notUnique": "Esta combinación de línea de producción y turno ya está cubierta por otro requisito de esta habilidad."
+      },
+      "minimumProficiency": {
+        "unknown": "Dominio mínimo no es un valor reconocido."
+      },
+      "minimumQualifiedHeadcount": {
+        "mustBePositive": "Plantilla mínima calificada debe ser mayor que cero."
+      },
+      "productionLineId": {
+        "notFound": "Línea de producción no hace referencia a un registro existente.",
+        "required": "Línea de producción es obligatorio."
+      },
+      "shiftId": {
+        "notFound": "Turno no hace referencia a un registro existente.",
+        "required": "Turno es obligatorio."
+      },
+      "skillId": {
+        "notFound": "Habilidad no hace referencia a un registro existente.",
+        "required": "Habilidad es obligatorio."
+      }
+    },
+    "specificOccupation": {
+      "englishLabel": {
+        "maxLength": "Etiqueta interna de presentación excede la longitud máxima permitida."
+      }
+    },
+    "thematicArea": {
+      "englishLabel": {
+        "maxLength": "Etiqueta interna de presentación excede la longitud máxima permitida."
+      }
+    },
+    "trainingAgent": {
+      "employeeId": {
+        "forbiddenWhenExternal": "El empleado vinculado debe dejarse vacío para un agente capacitador externo.",
+        "notFound": "Empleado no hace referencia a un registro existente.",
+        "requiredWhenInternal": "El empleado vinculado es obligatorio para un agente capacitador interno."
+      },
+      "kind": {
+        "unknown": "El tipo no es uno de los valores admitidos."
+      },
+      "legalName": {
+        "forbiddenWhenInternal": "La razón social debe dejarse vacía para un agente capacitador interno.",
+        "maxLength": "Razón social excede la longitud máxima permitida.",
+        "requiredWhenExternal": "La razón social es obligatoria para un agente capacitador externo."
+      },
+      "registrationValidUntil": {
+        "forbiddenWhenInternal": "La fecha de vigencia del registro debe dejarse vacía para un agente capacitador interno.",
+        "requiredWhenExternal": "La fecha de vigencia del registro es obligatoria para un agente capacitador externo."
+      },
+      "rfc": {
+        "forbiddenWhenInternal": "El RFC debe dejarse vacío para un agente capacitador interno.",
+        "requiredWhenExternal": "El RFC es obligatorio para un agente capacitador externo."
+      },
+      "stpsRegistrationNumber": {
+        "forbiddenWhenInternal": "El número de registro ante la STPS debe dejarse vacío para un agente capacitador interno.",
+        "maxLength": "Número de registro ante la STPS excede la longitud máxima permitida.",
+        "requiredWhenExternal": "El número de registro ante la STPS es obligatorio para un agente capacitador externo."
+      }
+    }
+  }
+}

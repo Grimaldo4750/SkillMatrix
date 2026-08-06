@@ -1,0 +1,70 @@
+@host = https://localhost:7290
+@systemAdminToken = REPLACE_WITH_LOCAL_SECRET_SYSTEM_ADMIN
+
+### 1. Seeded scales — expect exactly five probability levels, valued 1 through 5
+GET {{host}}/api/v1/risk-probability-levels
+Authorization: Bearer {{systemAdminToken}}
+
+###
+GET {{host}}/api/v1/risk-impact-levels
+Authorization: Bearer {{systemAdminToken}}
+
+### 2. Update a probability level's name and colour — expect 200; value is unaffected because it is not part of the request
+# @name getFirstProbabilityLevel
+GET {{host}}/api/v1/risk-probability-levels
+Authorization: Bearer {{systemAdminToken}}
+
+###
+PUT {{host}}/api/v1/risk-probability-levels/{{getFirstProbabilityLevel.response.body.data.items[0].id}}
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "name": "Very Low (Renamed)",
+  "description": "Rarely occurs",
+  "colorToken": "success",
+  "rowVersion": "{{getFirstProbabilityLevel.response.body.data.items[0].rowVersion}}"
+}
+
+### 3. Replace risk thresholds with a set that skips score 13 — expect 400 ValidationFailed, error.riskThreshold.uncoveredScoreRange
+PUT {{host}}/api/v1/risk-thresholds
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "thresholds": [
+    { "minimumScore": 1, "maximumScore": 12, "riskLevelName": "Low", "colorToken": "success" },
+    { "minimumScore": 14, "maximumScore": 25, "riskLevelName": "High", "colorToken": "danger" }
+  ]
+}
+
+### 4. Replace with ranges overlapping on 9-11 — expect 400 ValidationFailed, error.riskThreshold.overlappingScoreRange
+PUT {{host}}/api/v1/risk-thresholds
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "thresholds": [
+    { "minimumScore": 1, "maximumScore": 11, "riskLevelName": "Low", "colorToken": "success" },
+    { "minimumScore": 9, "maximumScore": 25, "riskLevelName": "High", "colorToken": "danger" }
+  ]
+}
+
+### 5. A complete, valid set — expect 200; probability 4 x impact 5 (score 20) resolves to exactly one named level
+PUT {{host}}/api/v1/risk-thresholds
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "thresholds": [
+    { "minimumScore": 1, "maximumScore": 5, "riskLevelName": "Very Low", "colorToken": "success" },
+    { "minimumScore": 6, "maximumScore": 10, "riskLevelName": "Low", "colorToken": "success" },
+    { "minimumScore": 11, "maximumScore": 15, "riskLevelName": "Medium", "colorToken": "warning" },
+    { "minimumScore": 16, "maximumScore": 20, "riskLevelName": "High", "colorToken": "danger" },
+    { "minimumScore": 21, "maximumScore": 25, "riskLevelName": "Very High", "colorToken": "danger" }
+  ]
+}
+
+###
+GET {{host}}/api/v1/risk-thresholds
+Authorization: Bearer {{systemAdminToken}}

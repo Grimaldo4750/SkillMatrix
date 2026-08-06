@@ -16,4 +16,9 @@ public interface IRiskProbabilityLevelRepository : IReadRepository<RiskProbabili
     /// <param name="cancellationToken">Token that cancels the operation.</param>
     /// <returns>The levels of the scale.</returns>
     Task<IReadOnlyList<RiskProbabilityLevel>> GetScaleAsync(CancellationToken cancellationToken);
+
+    /// <summary>Declares the concurrency token value the caller last read. Called before <see cref="Update" />.</summary>
+    /// <param name="entity">The record the caller intends to modify.</param>
+    /// <param name="expectedRowVersion">The row version the caller read before this operation.</param>
+    void SetExpectedVersion(RiskProbabilityLevel entity, byte[] expectedRowVersion);
 }

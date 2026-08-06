@@ -27,7 +27,8 @@
 
 **Storage**: [confirmed value, or N/A]
 
-**Testing**: [confirmed value, or N/A if the maintainer did not request tests]
+**Testing**: end-to-end suite only, authored last, against [confirmed mocked/isolated database
+double] — no test-first, no agent-run tests (Principle XIV)
 
 **Target Platform**: [confirmed value]
 
@@ -91,6 +92,11 @@ Evaluate each gate below. Mark PASS, N/A, or record the violation in Complexity 
       requirement inferred without confirmation (Principle XII)
 - [ ] **Comment hygiene** — XML `<summary>` on public members; no references to agents,
       prompts, specs, or process; no unresolved-question comments (Principle XIII)
+- [ ] **Testing discipline** — no test-writing scheduled before or interleaved with
+      implementation; the end-to-end suite is its own final phase, run only against a mocked
+      database double; no task instructs an agent to execute a test command; every user
+      story's manual drill guide (Postman/Insomnia for REST, UI steps for frontend) ships
+      with that story (Principle XIV)
 
 ## Project Structure
 

@@ -30,7 +30,9 @@ public sealed class TransactionBehavior<TMessage, TResponse> : IPipelineBehavior
     {
         var response = await next(message, cancellationToken);
 
-        if (message is ICommand)
+        // ICommand (bare) is an unrelated void-command marker in this library; ICommand<T>
+        // implements IBaseCommand, which is the check that actually matches our commands.
+        if (message is IBaseCommand)
         {
             await unitOfWork.SaveChangesAsync(cancellationToken);
         }

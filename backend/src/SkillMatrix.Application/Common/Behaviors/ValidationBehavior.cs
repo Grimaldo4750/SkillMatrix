@@ -38,11 +38,14 @@ public sealed class ValidationBehavior<TMessage, TResponse> : IPipelineBehavior<
             return await next(message, cancellationToken);
         }
 
-        var context = new ValidationContext<TMessage>(message);
         var errors = new List<FieldError>();
 
         foreach (var validator in validators)
         {
+            // A fresh context per validator: ValidationContext<T> accumulates failures on a
+            // mutable list as rules run, so sharing one context across validators would leak
+            // an earlier validator's failures into every later validator's own result.
+            var context = new ValidationContext<TMessage>(message);
             var result = await validator.ValidateAsync(context, cancellationToken);
 
             errors.AddRange(result.Errors.Select(failure =>

@@ -1,0 +1,164 @@
+@host = https://localhost:7290
+@systemAdminToken = REPLACE_WITH_LOCAL_SECRET_SYSTEM_ADMIN
+@trainingAdminToken = REPLACE_WITH_LOCAL_SECRET_TRAINING_ADMIN
+
+### 1. List official thematic areas — each row carries the official Spanish text and an English label.
+### NOTE: the catalog ships empty by design (Persistence/Seed/OfficialCatalogs/README.md) until
+### the maintainer supplies real STPS content. Replace REPLACE_WITH_A_REAL_SEEDED_THEMATIC_AREA_ID
+### below once it does.
+GET {{host}}/api/v1/thematic-areas
+Authorization: Bearer {{trainingAdminToken}}
+
+### 2. Attempt to write officialName — expect 403 Forbidden, error.officialCatalog.officialFieldsAreImmutable
+PUT {{host}}/api/v1/thematic-areas/REPLACE_WITH_A_REAL_SEEDED_THEMATIC_AREA_ID
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "officialName": "Tampered wording",
+  "rowVersion": "AAAAAAAAAAA="
+}
+
+### 3. Send only englishLabel — expect 200 Success
+PUT {{host}}/api/v1/thematic-areas/REPLACE_WITH_A_REAL_SEEDED_THEMATIC_AREA_ID
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "englishLabel": "Occupational Safety",
+  "rowVersion": "AAAAAAAAAAA="
+}
+
+### Build the plant and six employees a Mixed Commission needs.
+# @name createPlant
+POST {{host}}/api/v1/plants
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "code": "PLT-CMS",
+  "name": "Commission Test Plant",
+  "legalName": "Comision de Prueba S.A. de C.V.",
+  "rfc": "CDP980521AB1",
+  "address": "Av. de la Comision 100, Ciudad Juárez, Chihuahua",
+  "timeZoneId": "America/Mexico_City"
+}
+
+###
+# @name createArea
+POST {{host}}/api/v1/areas
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "plantId": "{{createPlant.response.body.data.id}}", "code": "A-01", "name": "Manufacturing" }
+
+###
+# @name createDepartment
+POST {{host}}/api/v1/departments
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "areaId": "{{createArea.response.body.data.id}}", "code": "D-01", "name": "Assembly" }
+
+###
+# @name createProductionLine
+POST {{host}}/api/v1/production-lines
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "departmentId": "{{createDepartment.response.body.data.id}}", "code": "PL-01", "name": "Line 1" }
+
+###
+# @name createShift
+POST {{host}}/api/v1/shifts
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "plantId": "{{createPlant.response.body.data.id}}", "code": "S-A", "name": "Day Shift", "startTime": "06:00:00", "endTime": "14:00:00" }
+
+###
+# @name createJobPosition
+POST {{host}}/api/v1/job-positions
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "departmentId": "{{createDepartment.response.body.data.id}}", "code": "JP-01", "name": "Assembly Operator" }
+
+###
+# @name createLevelA
+POST {{host}}/api/v1/job-positions/{{createJobPosition.response.body.data.id}}/levels
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "code": "A", "name": "Level A", "ordinal": 1 }
+
+### (Repeat this shape six times with distinct employeeNumber/curp/rfc/socialSecurityNumber to get six employees; only the first is named here for brevity.)
+# @name createEmployee1
+POST {{host}}/api/v1/employees
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "employeeNumber": "EMP-101",
+  "firstName": "Ana",
+  "paternalSurname": "García",
+  "curp": "GALA900101MDFRPN01",
+  "rfc": "GALA900101LZ2",
+  "socialSecurityNumber": "12345678901",
+  "birthDate": "1990-01-01",
+  "hireDate": "2020-01-15",
+  "jobPositionLevelId": "{{createLevelA.response.body.data.id}}",
+  "productionLineId": "{{createProductionLine.response.body.data.id}}",
+  "shiftId": "{{createShift.response.body.data.id}}"
+}
+
+### 4. Create a mixed commission for the plant — expect 201
+# @name createCommission
+POST {{host}}/api/v1/mixed-commissions
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "plantId": "{{createPlant.response.body.data.id}}",
+  "establishedOn": "2026-08-01",
+  "validFrom": "2026-08-01",
+  "validTo": "2028-08-01"
+}
+
+### Add three employer and two worker members (repeat POST with the six real employeeIds you created above).
+POST {{host}}/api/v1/mixed-commissions/{{createCommission.response.body.data.id}}/members
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "employeeId": "{{createEmployee1.response.body.data.id}}",
+  "representedSide": "Employer",
+  "position": "President",
+  "memberFrom": "2026-08-01"
+}
+
+### Unbalanced (3 employer, 2 worker) — expect 422 BusinessRuleViolation, error.mixedCommission.representationNotBalanced
+POST {{host}}/api/v1/mixed-commissions/{{createCommission.response.body.data.id}}/activate-commission
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "reason": "Constituting the commission.", "rowVersion": "{{createCommission.response.body.data.rowVersion}}" }
+
+### 5. Balance the members but omit a secretary — expect 422 BusinessRuleViolation, error.mixedCommission.presidentAndSecretaryRequired
+### (Add the remaining members first so employer count equals worker count, with a President but no Secretary.)
+POST {{host}}/api/v1/mixed-commissions/{{createCommission.response.body.data.id}}/activate-commission
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "reason": "Constituting the commission.", "rowVersion": "{{createCommission.response.body.data.rowVersion}}" }
+
+### 6. Fix both (balanced sides, exactly one President and one Secretary) — expect 200 Success, status becomes Active
+POST {{host}}/api/v1/mixed-commissions/{{createCommission.response.body.data.id}}/activate-commission
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "reason": "Constituting the commission.", "rowVersion": "{{createCommission.response.body.data.rowVersion}}" }
+
+###
+GET {{host}}/api/v1/mixed-commissions/{{createCommission.response.body.data.id}}
+Authorization: Bearer {{trainingAdminToken}}

@@ -91,6 +91,17 @@ code leaking outside `Providers/SqlServer/`.
 change, such as shortening a skill's validity, propagates to every employee holding that skill.
 No concurrency control — rejected as a compliance risk.
 
+**Implementation detail discovered during Phase 4**: EF Core's optimistic-concurrency check
+compares the database row against the *original value* the change tracker captured when the
+entity was loaded — not against whatever a caller claims to have read. Because a handler always
+loads the current row before mutating it, that original value is always the latest state, which
+would make every conflict check trivially pass. `IWriteRepository<TEntity>` therefore gained
+`SetExpectedVersion(entity, expectedRowVersion)`, implemented in `Repository<TEntity>` as
+`Context.Entry(entity).Property(nameof(Entity.RowVersion)).OriginalValue = expectedRowVersion`,
+which every Update, Deactivate, Activate, and hard-delete handler calls with the row version the
+caller supplied before staging its change. This keeps the EF Core-specific mechanism inside
+Persistence while giving handlers a provider-neutral call.
+
 ## 5. Date and time
 
 **Decision**: Every instant is stored and returned in UTC. The backend performs no conversion.

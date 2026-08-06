@@ -50,7 +50,9 @@ public sealed class AuditBehavior<TMessage, TResponse> : IPipelineBehavior<TMess
     {
         var response = await next(message, cancellationToken);
 
-        if (message is not ICommand)
+        // ICommand (bare) is an unrelated void-command marker in this library; ICommand<T>
+        // implements IBaseCommand, which is the check that actually matches our commands.
+        if (message is not IBaseCommand)
         {
             return response;
         }
@@ -58,7 +60,7 @@ public sealed class AuditBehavior<TMessage, TResponse> : IPipelineBehavior<TMess
         var reason = message is IReasonedCommand reasoned ? reasoned.Reason : null;
         var occurredOn = clock.UtcNow;
 
-        foreach (var change in snapshotSource.CapturePendingChanges())
+        foreach (var change in snapshotSource.CapturePendingChanges(occurredOn))
         {
             auditEntries.Append(new AuditEntry
             {

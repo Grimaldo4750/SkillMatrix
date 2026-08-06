@@ -5,6 +5,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Api is referenced solely to unit-test its identity scaffold (SimulatedIdentityOptionsValidator);
+         it introduces no production dependency from Application on Api. -->
+    <ProjectReference Include="..\..\src\SkillMatrix.Api\SkillMatrix.Api.csproj" />
     <ProjectReference Include="..\..\src\SkillMatrix.Application\SkillMatrix.Application.csproj" />
     <ProjectReference Include="..\..\src\SkillMatrix.Domain\SkillMatrix.Domain.csproj" />
   </ItemGroup>

@@ -37,6 +37,10 @@ Additional operations:
 
 A caller holding only `self:read` may call `GET /employees/{id}` and
 `GET /employees/{id}/assignments` for their own record and receives `Forbidden` for any other.
+"Their own record" is `ICurrentUser.EmployeeId` — the `EmployeeId` the simulated identity
+configuration links to that caller's token (see `identity.md`). A `self:read`-only caller whose
+token carries no `EmployeeId` receives `Forbidden` for every employee record, since there is
+none that resolves as theirs.
 
 ---
 

@@ -1,0 +1,200 @@
+@host = https://localhost:7290
+@systemAdminToken = REPLACE_WITH_LOCAL_SECRET_SYSTEM_ADMIN
+@employeeToken = REPLACE_WITH_LOCAL_SECRET_EMPLOYEE
+
+### 1. Create a plant — expect 201
+# @name createPlant
+POST {{host}}/api/v1/plants
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "code": "PLT-JZ1",
+  "name": "Juárez Plant 1",
+  "legalName": "Componentes del Norte S.A. de C.V.",
+  "rfc": "CNO980521AB1",
+  "address": "Av. Tecnológico 1200, Ciudad Juárez, Chihuahua",
+  "timeZoneId": "America/Mexico_City"
+}
+
+### Create an area under it — expect 201
+# @name createArea
+POST {{host}}/api/v1/areas
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "plantId": "{{createPlant.response.body.data.id}}",
+  "code": "A-01",
+  "name": "Manufacturing",
+  "description": "Main manufacturing area"
+}
+
+### Create a department under the area — expect 201
+# @name createDepartment
+POST {{host}}/api/v1/departments
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "areaId": "{{createArea.response.body.data.id}}",
+  "code": "D-01",
+  "name": "Assembly"
+}
+
+### Create a production line under the department — expect 201
+# @name createProductionLine
+POST {{host}}/api/v1/production-lines
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "departmentId": "{{createDepartment.response.body.data.id}}",
+  "code": "PL-01",
+  "name": "Line 1"
+}
+
+### Create two shifts under the plant — expect 201 each
+POST {{host}}/api/v1/shifts
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "plantId": "{{createPlant.response.body.data.id}}",
+  "code": "S-A",
+  "name": "Day Shift",
+  "startTime": "06:00:00",
+  "endTime": "14:00:00"
+}
+
+###
+POST {{host}}/api/v1/shifts
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "plantId": "{{createPlant.response.body.data.id}}",
+  "code": "S-B",
+  "name": "Night Shift",
+  "startTime": "22:00:00",
+  "endTime": "06:00:00"
+}
+
+### 2. Create an area referencing a plant that does not exist — expect 400 ValidationFailed on plantId
+POST {{host}}/api/v1/areas
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "plantId": "00000000-0000-0000-0000-000000000000",
+  "code": "A-99",
+  "name": "Nonexistent"
+}
+
+### 3. Create a job position under the department — expect 201
+# @name createJobPosition
+POST {{host}}/api/v1/job-positions
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "departmentId": "{{createDepartment.response.body.data.id}}",
+  "code": "JP-01",
+  "name": "Assembly Operator"
+}
+
+### Add levels A, B, C with ordinals 1, 2, 3 — expect 201 each
+POST {{host}}/api/v1/job-positions/{{createJobPosition.response.body.data.id}}/levels
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "code": "A", "name": "Level A", "ordinal": 1 }
+
+###
+POST {{host}}/api/v1/job-positions/{{createJobPosition.response.body.data.id}}/levels
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "code": "B", "name": "Level B", "ordinal": 2 }
+
+###
+POST {{host}}/api/v1/job-positions/{{createJobPosition.response.body.data.id}}/levels
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "code": "C", "name": "Level C", "ordinal": 3 }
+
+### Repeat ordinal 2 — expect 409 Conflict
+POST {{host}}/api/v1/job-positions/{{createJobPosition.response.body.data.id}}/levels
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "code": "D", "name": "Level D", "ordinal": 2 }
+
+### 4. Deactivate the production line without a reason — expect 400 ValidationFailed
+POST {{host}}/api/v1/production-lines/{{createProductionLine.response.body.data.id}}/deactivate
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "reason": "", "rowVersion": "AAAAAAAAAAA=" }
+
+### 5. Deactivate the department while it has an active line — expect 422 BusinessRuleViolation,
+### blockingReferences naming ProductionLine
+POST {{host}}/api/v1/departments/{{createDepartment.response.body.data.id}}/deactivate
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "reason": "Testing blocking dependents.", "rowVersion": "AAAAAAAAAAA=" }
+
+### Deactivate the line first (get its real rowVersion via GetById if the placeholder above fails).
+# @name getLine
+GET {{host}}/api/v1/production-lines/{{createProductionLine.response.body.data.id}}
+Authorization: Bearer {{systemAdminToken}}
+
+###
+POST {{host}}/api/v1/production-lines/{{createProductionLine.response.body.data.id}}/deactivate
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "reason": "Line decommissioned.", "rowVersion": "{{getLine.response.body.data.rowVersion}}" }
+
+### 6. The line is deactivated but still retrievable by identifier
+GET {{host}}/api/v1/production-lines/{{createProductionLine.response.body.data.id}}
+Authorization: Bearer {{systemAdminToken}}
+
+### 7. Hard-delete a department that no active production line references — expect 204
+### (Use the department's current rowVersion in If-Match, base64-encoded.)
+DELETE {{host}}/api/v1/departments/{{createDepartment.response.body.data.id}}
+Authorization: Bearer {{systemAdminToken}}
+If-Match: AAAAAAAAAAA=
+
+### Attempt to hard-delete a plant — expect 422 BusinessRuleViolation, regulated record
+DELETE {{host}}/api/v1/plants/{{createPlant.response.body.data.id}}
+Authorization: Bearer {{systemAdminToken}}
+If-Match: AAAAAAAAAAA=
+
+### 8. Update an area with a stale rowVersion — expect 409 Conflict
+PUT {{host}}/api/v1/areas/{{createArea.response.body.data.id}}
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "plantId": "{{createPlant.response.body.data.id}}",
+  "code": "A-01",
+  "name": "Manufacturing Renamed",
+  "rowVersion": "AAAAAAAAAAA="
+}
+
+### Employee token attempting a SystemAdmin-only write — expect 403 Forbidden
+POST {{host}}/api/v1/plants
+Authorization: Bearer {{employeeToken}}
+Content-Type: application/json
+
+{
+  "code": "PLT-999",
+  "name": "Should Be Forbidden",
+  "legalName": "N/A",
+  "rfc": "ABC010101AB1",
+  "address": "N/A",
+  "timeZoneId": "America/Mexico_City"
+}

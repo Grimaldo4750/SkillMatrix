@@ -56,7 +56,11 @@ validation.trainingAgent.stpsRegistrationNumber.requiredWhenExternal
 error.catalog.hasActiveDependents
 error.catalog.regulatedRecordCannotBeHardDeleted
 error.catalog.recordAlreadyInactive
+error.catalog.recordAlreadyActive
+error.catalog.parentIsInactive
 error.catalog.rowVersionMismatch
+error.identity.unauthenticated
+error.identity.forbidden
 error.mixedCommission.representationNotBalanced
 error.mixedCommission.presidentAndSecretaryRequired
 error.riskThreshold.uncoveredScoreRange
@@ -64,7 +68,36 @@ error.riskThreshold.overlappingScoreRange
 error.officialCatalog.officialFieldsAreImmutable
 ```
 
+`error.unexpected` is the one exception to the pattern above: the exception-handling middleware's
+catch-all for any failure that carries no translation key of its own. It never carries a database,
+provider, or exception message.
+
 Every key must exist in both locale files on the frontend. The API never emits a sentence.
+
+**Every individual FluentValidation rule in a chain needs its own `.WithMessage(...)`.**
+`.WithMessage()` binds only to the validator it immediately follows — `RuleFor(x =>
+x.Code).NotEmpty().MaximumLength(32).WithMessage("...")` attaches the message to
+`MaximumLength` alone, so a bare `NotEmpty()` failure falls through to FluentValidation's own
+default English sentence and violates the "translation key only" rule above. This was a real,
+retrofitted gap across every validator in the codebase (found 2026-07-30); when adding a new
+`RuleFor` chain, give each validator call in it an explicit message, never rely on one
+`.WithMessage()` covering the whole chain.
+
+A small set of structural fields carry the same meaning on every resource and use flat,
+resource-agnostic keys under the `catalog` umbrella rather than a per-resource key:
+
+```text
+validation.catalog.id.required
+validation.catalog.rowVersion.required
+validation.catalog.reason.required
+validation.catalog.reason.invalidLength
+validation.catalog.pageIndex.invalid
+validation.catalog.pageSize.invalid
+validation.catalog.parentId.required
+```
+
+Everything else — `code`, `name`, `description`, and every resource-specific business field —
+uses the full `validation.[resource].[field].[rule]` shape.
 
 ## Paging contract
 

@@ -26,12 +26,21 @@ environment variables elsewhere.
         "UserId": "sim-employee-001",
         "DisplayName": "Simulated Employee",
         "Department": "Assembly",
+        "EmployeeId": "<Id of the Employee row this token represents, optional>",
         "Scopes": [ "self:read" ]
       }
     ]
   }
 }
 ```
+
+`EmployeeId` links a token to one `Employee` row so `self:read` has something concrete to
+resolve against — the identifier space of the (future, real) identity provider and the
+identifier space of the `Employee` table are otherwise never joined (see Actor attribution,
+below). It is optional: only a token meant to exercise `self:read` needs it, and every other
+role bundle may leave it unset. `ICurrentUser.EmployeeId` surfaces it; a caller whose token
+carries no `EmployeeId` and who holds only `self:read` can reach `GET /api/v1/me` but no
+employee record.
 
 **Startup rules**:
 
@@ -87,6 +96,7 @@ per FR-015, rather than being an unscoped exception.
     "userId": "sim-training-admin-001",
     "displayName": "Simulated Training Administrator",
     "department": "Human Resources",
+    "employeeId": null,
     "scopes": [ "self:read", "org:read", "people:read", "people:write", "competency:read",
                 "competency:write", "compliance:read", "compliance:write", "risk:read" ],
     "isSimulated": true

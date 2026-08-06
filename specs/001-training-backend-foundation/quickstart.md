@@ -41,8 +41,16 @@ dotnet ef database update --project backend/src/SkillMatrix.Persistence --startu
 ```
 
 The migration creates the six schemas — `Organization`, `People`, `Competency`, `Compliance`,
-`Risk`, `Evidence` — and seeds the official STPS thematic-area and specific-occupation catalogs
-plus the five-level risk scales.
+`Risk`, `Evidence` — and seeds the five-level risk probability, impact, and threshold scales via
+`HasData`, with fixed identifiers so the seed compares stable across future migrations.
+
+The official STPS thematic-area and specific-occupation catalogs are **not** seeded by this
+migration and remain empty tables: their content is fixed by an STPS instrument this feature
+does not have access to, and inventing it would put fabricated legal text into a database that
+produces real compliance documents. See
+`backend/src/SkillMatrix.Persistence/Seed/OfficialCatalogs/README.md` for the file format the
+maintainer populates once the official content is available, and `spec.md`'s **Dependencies**
+section for the standing dependency this represents.
 
 ## 3. Build and run
 

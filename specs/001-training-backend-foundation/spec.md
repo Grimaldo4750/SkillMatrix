@@ -700,6 +700,7 @@ Additional endpoints in scope:
 | Do the evidence-document upload requirements belong to this feature? | No. FR-045 is reduced to modelling plus the storage abstraction; upload, download, and duplicate-hash rejection move to the process specifications. | 2026-07-28 |
 | Can the Employee role read the catalogs? | No. Employee holds only `self:read` — its own record, its own assignment history, and `/me`. Catalog read belongs to Supervisor and above. | 2026-07-28 |
 | What operations do the risk probability and impact scales expose? | List, read, and update only. No create, deactivate, activate, or delete, so the 5×5 matrix can never be left incomplete. | 2026-07-28 |
+| What are the seeded risk level names and score-to-level thresholds? | Five equal bands, standard for a 5×5 matrix: Very Low, Low, Medium, High, Very High, each spanning five consecutive scores from 1–5 through 21–25. | 2026-07-28 |
 | How does the audit behavior obtain the pre-change state without the Application layer referencing the ORM? | Application declares a narrow abstraction for the before and after snapshots; Persistence implements it over the change tracker. The behavior stays a mediator pipeline behavior. | 2026-07-28 |
 
 ### Out of Scope
