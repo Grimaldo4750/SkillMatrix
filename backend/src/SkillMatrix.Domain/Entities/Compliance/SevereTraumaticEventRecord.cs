@@ -7,7 +7,7 @@ namespace SkillMatrix.Domain.Entities.Compliance;
 /// A record that a worker was exposed to a severe traumatic event, the referral that followed,
 /// and how it was followed up. Confidential to the subject.
 /// </summary>
-public sealed class SevereTraumaticEventRecord : Entity
+public sealed class SevereTraumaticEventRecord : TenantEntity
 {
     /// <summary>Identifier of the affected worker.</summary>
     public required Guid EmployeeId { get; set; }

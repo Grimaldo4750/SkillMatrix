@@ -45,10 +45,11 @@ public sealed class EmployeeConfiguration : EntityConfiguration<Employee>
             .HasMaxLength(SocialSecurityNumber.Length)
             .HasConversion(number => number.Value, value => SocialSecurityNumber.Create(value));
 
-        builder.HasIndex(employee => employee.Curp).IsUnique();
+        builder.HasIndex("TenantId", "Curp").IsUnique();
         builder.HasIndex(employee => employee.EmployeeNumber);
 
-        builder.HasIndex(employee => employee.CorporateEmail)
+        builder
+            .HasIndex("TenantId", "CorporateEmail")
             .IsUnique()
             .HasFilter("[CorporateEmail] IS NOT NULL");
 

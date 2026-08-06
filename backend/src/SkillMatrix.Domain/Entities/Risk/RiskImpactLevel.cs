@@ -6,7 +6,7 @@ namespace SkillMatrix.Domain.Entities.Risk;
 /// One of exactly five impact levels of the risk matrix, following the same fixed-size rule as
 /// the probability scale.
 /// </summary>
-public sealed class RiskImpactLevel : Entity
+public sealed class RiskImpactLevel : TenantEntity
 {
     /// <summary>Position on the scale, from one to five. Immutable once seeded.</summary>
     public required int Value { get; set; }

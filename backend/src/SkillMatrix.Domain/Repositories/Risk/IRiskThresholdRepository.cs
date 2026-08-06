@@ -17,4 +17,12 @@ public interface IRiskThresholdRepository : IReadRepository<RiskThreshold>
     /// <param name="existing">The bands currently stored.</param>
     /// <param name="replacement">The bands that replace them.</param>
     void ReplaceSet(IReadOnlyList<RiskThreshold> existing, IReadOnlyList<RiskThreshold> replacement);
+
+    /// <summary>
+    /// Stages a new row. Exposed only so an organization's matrix can be brought into
+    /// existence as a complete set; the scale has no create use case for a single row, which
+    /// is what keeps it a fixed size.
+    /// </summary>
+    /// <param name="level">The row to insert.</param>
+    void Add(RiskThreshold level);
 }

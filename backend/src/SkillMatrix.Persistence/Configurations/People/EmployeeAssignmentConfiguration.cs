@@ -40,7 +40,8 @@ public sealed class EmployeeAssignmentConfiguration : EntityConfiguration<Employ
 
         builder.HasIndex(assignment => new { assignment.EmployeeId, assignment.EffectiveFrom });
 
-        builder.HasIndex(assignment => assignment.EmployeeId)
+        builder
+            .HasIndex("TenantId", "EmployeeId")
             .IsUnique()
             .HasFilter("[EffectiveTo] IS NULL")
             .HasDatabaseName("IX_EmployeeAssignments_OneOpenPerEmployee");

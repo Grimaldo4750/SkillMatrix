@@ -6,8 +6,6 @@ using SkillMatrix.Api.Authentication;
 using SkillMatrix.Api.Common;
 using SkillMatrix.Api.Contracts;
 using SkillMatrix.Api.Contracts.People;
-using SkillMatrix.Application.Common.Abstractions;
-using SkillMatrix.Application.Common.Exceptions;
 using SkillMatrix.Application.Features.Employees;
 
 namespace SkillMatrix.Api.Controllers.V1;
@@ -18,20 +16,20 @@ namespace SkillMatrix.Api.Controllers.V1;
 public sealed class EmployeesController : ApiControllerBase
 {
     private readonly ISender sender;
-    private readonly ICurrentUser currentUser;
+
 
     /// <summary>Creates the controller over the mediator and the caller's identity.</summary>
     /// <param name="sender">Dispatches commands and queries to their handlers.</param>
-    /// <param name="currentUser">The caller, used to narrow a <c>self:read</c>-only request to their own record.</param>
-    public EmployeesController(ISender sender, ICurrentUser currentUser)
+
+    public EmployeesController(ISender sender)
     {
         this.sender = sender;
-        this.currentUser = currentUser;
+
     }
 
     /// <summary>Lists employees.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.PeopleRead)]
+    [Authorize(Policy = Capabilities.PeopleRead)]
     public async Task<IActionResult> ListAsync(
         [FromQuery] int pageIndex = 0,
         [FromQuery] int pageSize = 50,
@@ -49,10 +47,10 @@ public sealed class EmployeesController : ApiControllerBase
 
     /// <summary>Reads one employee. A caller holding only <c>self:read</c> may read solely their own record.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.PeopleReadOrSelf)]
+    [Authorize(Policy = Capabilities.PeopleReadOrSelf)]
     public async Task<IActionResult> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
-        RequireOwnRecordUnlessPeopleRead(id);
+
 
         var result = await sender.Send(new GetEmployeeByIdQuery(id), cancellationToken);
 
@@ -64,10 +62,10 @@ public sealed class EmployeesController : ApiControllerBase
     /// <c>self:read</c> may read solely their own history.
     /// </summary>
     [HttpGet("{id:guid}/assignments")]
-    [Authorize(Policy = Scopes.PeopleReadOrSelf)]
+    [Authorize(Policy = Capabilities.PeopleReadOrSelf)]
     public async Task<IActionResult> GetAssignmentsAsync(Guid id, CancellationToken cancellationToken)
     {
-        RequireOwnRecordUnlessPeopleRead(id);
+
 
         var result = await sender.Send(new GetEmployeeAssignmentsQuery(id), cancellationToken);
 
@@ -76,7 +74,7 @@ public sealed class EmployeesController : ApiControllerBase
 
     /// <summary>Registers a worker and opens their first assignment.</summary>
     [HttpPost]
-    [Authorize(Policy = Scopes.PeopleWrite)]
+    [Authorize(Policy = Capabilities.PeopleWrite)]
     public async Task<IActionResult> CreateAsync(
         [FromBody] CreateEmployeeRequest request,
         CancellationToken cancellationToken)
@@ -106,7 +104,7 @@ public sealed class EmployeesController : ApiControllerBase
     /// production line, or shift closes the current assignment and opens a new one.
     /// </summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.PeopleWrite)]
+    [Authorize(Policy = Capabilities.PeopleWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid id,
         [FromBody] UpdateEmployeeRequest request,
@@ -137,7 +135,7 @@ public sealed class EmployeesController : ApiControllerBase
 
     /// <summary>Deactivates an employee. The row is never removed.</summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.PeopleWrite)]
+    [Authorize(Policy = Capabilities.PeopleWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -151,7 +149,7 @@ public sealed class EmployeesController : ApiControllerBase
 
     /// <summary>Restores a deactivated employee.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.PeopleWrite)]
+    [Authorize(Policy = Capabilities.PeopleWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -168,7 +166,7 @@ public sealed class EmployeesController : ApiControllerBase
     /// assignment, and deactivates the employee, all in one operation.
     /// </summary>
     [HttpPost("{id:guid}/terminate")]
-    [Authorize(Policy = Scopes.PeopleWrite)]
+    [Authorize(Policy = Capabilities.PeopleWrite)]
     public async Task<IActionResult> TerminateAsync(
         Guid id,
         [FromBody] TerminateEmployeeRequest request,
@@ -178,22 +176,5 @@ public sealed class EmployeesController : ApiControllerBase
         var result = await sender.Send(command, cancellationToken);
 
         return SuccessResponse(result);
-    }
-
-    /// <summary>
-    /// Refuses the request unless the caller holds <c>people:read</c> or the requested identifier
-    /// is the employee record their token is linked to.
-    /// </summary>
-    private void RequireOwnRecordUnlessPeopleRead(Guid id)
-    {
-        if (currentUser.Scopes.Contains(Scopes.PeopleRead))
-        {
-            return;
-        }
-
-        if (currentUser.EmployeeId != id)
-        {
-            throw new ForbiddenException("error.identity.forbidden");
-        }
     }
 }

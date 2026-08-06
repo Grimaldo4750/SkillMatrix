@@ -27,6 +27,6 @@ public sealed class ShiftConfiguration : EntityConfiguration<Shift>
             .HasForeignKey(shift => shift.PlantId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(shift => new { shift.PlantId, shift.Code }).IsUnique();
+        builder.HasIndex("TenantId", "PlantId", "Code").IsUnique();
     }
 }

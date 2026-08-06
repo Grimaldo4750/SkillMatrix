@@ -10,7 +10,7 @@ namespace SkillMatrix.Domain.Entities.Competency;
 /// assessment: it creates a new record that names the one it supersedes and states why, so the
 /// history an auditor reads is complete.
 /// </summary>
-public sealed class SkillEvaluation : Entity
+public sealed class SkillEvaluation : TenantEntity
 {
     /// <summary>Identifier of the assessed worker.</summary>
     public required Guid EmployeeId { get; set; }

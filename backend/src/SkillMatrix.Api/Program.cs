@@ -1,9 +1,11 @@
 using Asp.Versioning;
-using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Options;
 using Serilog;
 using SkillMatrix.Api.Authentication;
 using SkillMatrix.Api.Middleware;
+using SkillMatrix.Api.Tenancy;
 using SkillMatrix.Application;
 using SkillMatrix.Application.Common.Abstractions;
 using SkillMatrix.Persistence;
@@ -57,29 +59,58 @@ try
     builder.Services.AddHttpContextAccessor();
     builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 
-    builder.Services
-        .AddOptions<SimulatedIdentityOptions>()
-        .Bind(builder.Configuration.GetSection(SimulatedIdentityOptions.SectionName))
-        .ValidateOnStart();
-    builder.Services.AddSingleton<IValidateOptions<SimulatedIdentityOptions>, SimulatedIdentityOptionsValidator>();
+    // Registered twice on purpose: the resolution middleware writes through the concrete type,
+    // and everything else reads through the interface and cannot change what it resolved.
+    builder.Services.AddScoped<TenantContext>();
+    builder.Services.AddScoped<ITenantContext>(provider => provider.GetRequiredService<TenantContext>());
 
     builder.Services
-        .AddAuthentication(SimulatedTokenAuthenticationHandler.SchemeName)
-        .AddScheme<AuthenticationSchemeOptions, SimulatedTokenAuthenticationHandler>(
-            SimulatedTokenAuthenticationHandler.SchemeName,
-            _ => { });
+        .AddOptions<GatekeeperOptions>()
+        .Bind(builder.Configuration.GetSection(GatekeeperOptions.SectionName))
+        .ValidateOnStart();
+    builder.Services.AddSingleton<IValidateOptions<GatekeeperOptions>, GatekeeperOptionsValidator>();
+
+    var gatekeeper = builder.Configuration
+        .GetSection(GatekeeperOptions.SectionName)
+        .Get<GatekeeperOptions>() ?? new GatekeeperOptions();
+
+    builder.Services
+        .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddJwtBearer(options =>
+        {
+            options.Authority = gatekeeper.Authority;
+            options.Audience = gatekeeper.Audience;
+            options.RequireHttpsMetadata = gatekeeper.RequireHttpsMetadata;
+
+            // Inbound claim mapping rewrites the token's own claim names to federation URIs.
+            // Left on, every claim this application reads by the name the provider documents
+            // would silently resolve to nothing.
+            options.MapInboundClaims = false;
+
+            options.TokenValidationParameters.ValidateIssuer = true;
+            options.TokenValidationParameters.ValidateLifetime = true;
+            options.TokenValidationParameters.ValidateIssuerSigningKey = true;
+            options.TokenValidationParameters.ValidateAudience = gatekeeper.ValidateAudience;
+            options.TokenValidationParameters.NameClaimType = "name";
+            options.TokenValidationParameters.RoleClaimType = "role";
+
+            options.Events = new EnvelopeJwtBearerEvents();
+        });
+
+    builder.Services.AddSingleton<IAuthorizationHandler, CapabilityAuthorizationHandler>();
+    builder.Services.AddSingleton<ICapabilityCatalog, CapabilityCatalog>();
 
     var authorizationBuilder = builder.Services.AddAuthorizationBuilder();
-    foreach (var scope in Scopes.All)
+    foreach (var capability in Capabilities.All)
     {
-        authorizationBuilder.AddPolicy(scope, policy => policy.RequireClaim(SimulatedIdentityClaimTypes.Scope, scope));
+        var name = capability.Name;
+        authorizationBuilder.AddPolicy(name, policy => policy.AddRequirements(new CapabilityRequirement(name)));
     }
 
     authorizationBuilder.AddPolicy(
-        Scopes.PeopleReadOrSelf,
-        policy => policy.RequireAssertion(context => context.User.HasClaim(claim =>
-            claim.Type == SimulatedIdentityClaimTypes.Scope
-            && (claim.Value == Scopes.PeopleRead || claim.Value == Scopes.SelfRead))));
+        Capabilities.PeopleReadOrSelf,
+        policy => policy.AddRequirements(
+            new CapabilityRequirement(Capabilities.PeopleRead, Capabilities.SelfRead)));
 
     var app = builder.Build();
 
@@ -103,6 +134,12 @@ try
     app.UseCors(frontendCorsPolicy);
 
     app.UseAuthentication();
+
+    // After authentication, because an ordinary caller's organization comes from a signed claim
+    // that does not exist until the token has been validated; before authorization, because a
+    // handler may narrow a caller to their own organization's records.
+    app.UseMiddleware<TenantResolutionMiddleware>();
+
     app.UseAuthorization();
 
     app.MapControllers();

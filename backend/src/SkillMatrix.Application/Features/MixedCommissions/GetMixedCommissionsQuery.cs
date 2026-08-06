@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 using SkillMatrix.Application.Common.Responses;
 
 namespace SkillMatrix.Application.Features.MixedCommissions;
@@ -18,4 +19,4 @@ public sealed record GetMixedCommissionsQuery(
     bool? IsActive,
     Guid? PlantId,
     string? SortBy,
-    bool SortDescending) : IQuery<PagedPayload<MixedCommissionResult>>;
+    bool SortDescending) : IQuery<PagedPayload<MixedCommissionResult>>, ITenantScopedRequest;

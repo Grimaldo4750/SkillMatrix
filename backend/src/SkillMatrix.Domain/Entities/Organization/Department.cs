@@ -3,7 +3,7 @@ using SkillMatrix.Domain.Common;
 namespace SkillMatrix.Domain.Entities.Organization;
 
 /// <summary>An organizational unit within an area, owning production lines and job positions.</summary>
-public sealed class Department : Entity
+public sealed class Department : TenantEntity
 {
     /// <summary>Identifier of the area the department belongs to.</summary>
     public required Guid AreaId { get; set; }

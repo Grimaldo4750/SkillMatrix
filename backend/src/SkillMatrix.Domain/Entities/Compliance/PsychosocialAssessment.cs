@@ -8,7 +8,7 @@ namespace SkillMatrix.Domain.Entities.Compliance;
 /// One individual result within a psychosocial campaign. Confidential: readable only by the
 /// scopes granted for psychosocial data and excluded from ordinary employee reads.
 /// </summary>
-public sealed class PsychosocialAssessment : Entity
+public sealed class PsychosocialAssessment : TenantEntity
 {
     /// <summary>Identifier of the campaign the result belongs to.</summary>
     public required Guid PsychosocialCampaignId { get; set; }

@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Shifts;
 
@@ -17,4 +18,4 @@ public sealed record UpdateShiftCommand(
     string Name,
     TimeOnly StartTime,
     TimeOnly EndTime,
-    byte[] RowVersion) : ICommand<ShiftResult>;
+    byte[] RowVersion) : ICommand<ShiftResult>, ITenantScopedRequest;

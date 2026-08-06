@@ -12,8 +12,8 @@ using SkillMatrix.Persistence;
 namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
 {
     [DbContext(typeof(SkillMatrixDbContext))]
-    [Migration("20260730014354_InitialTrainingBackendFoundation")]
-    partial class InitialTrainingBackendFoundation
+    [Migration("20260806070249_InitialSchema")]
+    partial class InitialSchema
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -69,7 +69,12 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("AwarenessTopicId");
 
                     b.HasIndex("DocumentId");
 
@@ -77,7 +82,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("AwarenessTopicId", "EmployeeId", "AcknowledgedOn")
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "AwarenessTopicId", "EmployeeId", "AcknowledgedOn")
                         .IsUnique();
 
                     b.ToTable("AwarenessAcknowledgements", "Competency");
@@ -117,12 +124,17 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("Code")
-                        .IsUnique();
-
                     b.HasIndex("IsActive");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "Code")
+                        .IsUnique();
 
                     b.ToTable("AwarenessTopics", "Competency");
                 });
@@ -177,6 +189,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<Guid?>("SupersedesCertificationId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CertificationTypeId");
@@ -185,12 +200,14 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
 
                     b.HasIndex("EmployeeId");
 
-                    b.HasIndex("FolioNumber")
-                        .IsUnique();
-
                     b.HasIndex("IsActive");
 
                     b.HasIndex("IssuingTrainingAgentId");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "FolioNumber")
+                        .IsUnique();
 
                     b.ToTable("Certifications", "Competency");
                 });
@@ -228,15 +245,20 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int?>("ValidityMonths")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Code")
-                        .IsUnique();
-
                     b.HasIndex("IsActive");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "Code")
+                        .IsUnique();
 
                     b.ToTable("CertificationTypes", "Competency");
                 });
@@ -284,6 +306,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<Guid>("SpecificOccupationId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("ThematicAreaId")
                         .HasColumnType("uniqueidentifier");
 
@@ -292,14 +317,16 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Code")
-                        .IsUnique();
-
                     b.HasIndex("IsActive");
 
                     b.HasIndex("SpecificOccupationId");
 
+                    b.HasIndex("TenantId");
+
                     b.HasIndex("ThematicAreaId");
+
+                    b.HasIndex("TenantId", "Code")
+                        .IsUnique();
 
                     b.ToTable("Courses", "Competency");
                 });
@@ -340,6 +367,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("TrainingAgentId")
                         .HasColumnType("uniqueidentifier");
 
@@ -350,6 +380,8 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.HasIndex("InstructorEmployeeId");
 
                     b.HasIndex("IsActive");
+
+                    b.HasIndex("TenantId");
 
                     b.HasIndex("TrainingAgentId");
 
@@ -389,13 +421,20 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .HasPrecision(5, 2)
                         .HasColumnType("decimal(5,2)");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("CourseSessionId");
 
                     b.HasIndex("EmployeeId");
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("CourseSessionId", "EmployeeId")
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "CourseSessionId", "EmployeeId")
                         .IsUnique();
 
                     b.ToTable("CourseSessionAttendees", "Competency");
@@ -427,13 +466,20 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<Guid>("SkillId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("CourseId");
 
                     b.HasIndex("IsActive");
 
                     b.HasIndex("SkillId");
 
-                    b.HasIndex("CourseId", "SkillId")
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "CourseId", "SkillId")
                         .IsUnique();
 
                     b.ToTable("CourseSkills", "Competency");
@@ -477,7 +523,12 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("EmployeeId");
 
                     b.HasIndex("IsActive");
 
@@ -485,7 +536,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
 
                     b.HasIndex("SkillId");
 
-                    b.HasIndex("EmployeeId", "SkillId")
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "EmployeeId", "SkillId")
                         .IsUnique();
 
                     b.ToTable("EmployeeSkills", "Competency");
@@ -520,13 +573,20 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<Guid>("SkillId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("IsActive");
 
+                    b.HasIndex("JobPositionLevelId");
+
                     b.HasIndex("SkillId");
 
-                    b.HasIndex("JobPositionLevelId", "SkillId")
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "JobPositionLevelId", "SkillId")
                         .IsUnique();
 
                     b.ToTable("JobPositionRequirements", "Competency");
@@ -575,17 +635,22 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<Guid>("SkillCategoryId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int?>("ValidityMonths")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Code")
-                        .IsUnique();
-
                     b.HasIndex("IsActive");
 
                     b.HasIndex("SkillCategoryId");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "Code")
+                        .IsUnique();
 
                     b.ToTable("Skills", "Competency");
                 });
@@ -621,12 +686,17 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("Code")
-                        .IsUnique();
-
                     b.HasIndex("IsActive");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "Code")
+                        .IsUnique();
 
                     b.ToTable("SkillCategories", "Competency");
                 });
@@ -663,6 +733,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<Guid>("SkillId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("IsActive");
@@ -671,7 +744,11 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
 
                     b.HasIndex("ShiftId");
 
-                    b.HasIndex("SkillId", "ProductionLineId", "ShiftId")
+                    b.HasIndex("SkillId");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "SkillId", "ProductionLineId", "ShiftId")
                         .IsUnique();
 
                     b.ToTable("SkillCoverageRequirements", "Competency");
@@ -732,6 +809,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<Guid?>("SupersedesEvaluationId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("DocumentId");
@@ -741,6 +821,8 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.HasIndex("IsActive");
 
                     b.HasIndex("SkillId");
+
+                    b.HasIndex("TenantId");
 
                     b.HasIndex("EmployeeId", "SkillId");
 
@@ -785,11 +867,16 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("nvarchar(32)");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("EmployeeId");
 
                     b.HasIndex("IsActive");
+
+                    b.HasIndex("TenantId");
 
                     b.ToTable("TrainingAgents", "Competency");
                 });
@@ -826,6 +913,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<DateOnly?>("SubmittedOn")
                         .HasColumnType("date");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int>("TotalCertificates")
                         .HasColumnType("int");
 
@@ -834,6 +924,8 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.HasIndex("IsActive");
 
                     b.HasIndex("PlantId");
+
+                    b.HasIndex("TenantId");
 
                     b.ToTable("ComplianceReports", "Compliance");
                 });
@@ -861,13 +953,20 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ComplianceReportId");
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("LaborSkillCertificateId")
+                    b.HasIndex("LaborSkillCertificateId");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "LaborSkillCertificateId")
                         .IsUnique();
 
                     b.ToTable("ComplianceReportItems", "Compliance");
@@ -964,6 +1063,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<Guid?>("SupersedesCertificateId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("ThematicAreaCodeSnapshot")
                         .IsRequired()
                         .HasMaxLength(32)
@@ -997,12 +1099,14 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
 
                     b.HasIndex("EmployeeId");
 
-                    b.HasIndex("FolioNumber")
-                        .IsUnique();
-
                     b.HasIndex("IsActive");
 
+                    b.HasIndex("TenantId");
+
                     b.HasIndex("TrainingAgentId");
+
+                    b.HasIndex("TenantId", "FolioNumber")
+                        .IsUnique();
 
                     b.ToTable("LaborSkillCertificates", "Compliance");
                 });
@@ -1042,6 +1146,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("DocumentId");
@@ -1049,6 +1156,8 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.HasIndex("EmployeeId");
 
                     b.HasIndex("IsActive");
+
+                    b.HasIndex("TenantId");
 
                     b.ToTable("MedicalExamRecords", "Compliance");
                 });
@@ -1086,6 +1195,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateOnly>("ValidFrom")
                         .HasColumnType("date");
 
@@ -1097,6 +1209,8 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.HasIndex("IsActive");
 
                     b.HasIndex("PlantId");
+
+                    b.HasIndex("TenantId");
 
                     b.ToTable("MixedCommissions", "Compliance");
                 });
@@ -1136,11 +1250,16 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("EmployeeId");
 
                     b.HasIndex("IsActive");
+
+                    b.HasIndex("TenantId");
 
                     b.HasIndex("MixedCommissionId", "EmployeeId", "MemberFrom");
 
@@ -1180,11 +1299,16 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("IsActive");
 
                     b.HasIndex("PsychosocialCampaignId");
+
+                    b.HasIndex("TenantId");
 
                     b.ToTable("OrganizationalEnvironmentEvaluations", "Compliance");
                 });
@@ -1218,13 +1342,20 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("EmployeeId");
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("PsychosocialCampaignId", "EmployeeId")
+                    b.HasIndex("PsychosocialCampaignId");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "PsychosocialCampaignId", "EmployeeId")
                         .IsUnique();
 
                     b.ToTable("PsychosocialAssessments", "Compliance");
@@ -1266,11 +1397,16 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("IsActive");
 
                     b.HasIndex("PlantId");
+
+                    b.HasIndex("TenantId");
 
                     b.ToTable("PsychosocialCampaigns", "Compliance");
                 });
@@ -1312,6 +1448,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("DocumentId");
@@ -1321,6 +1460,8 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.HasIndex("PsychosocialCampaignId");
 
                     b.HasIndex("ResponsibleEmployeeId");
+
+                    b.HasIndex("TenantId");
 
                     b.ToTable("PsychosocialControlMeasures", "Compliance");
                 });
@@ -1362,11 +1503,16 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("EmployeeId");
 
                     b.HasIndex("IsActive");
+
+                    b.HasIndex("TenantId");
 
                     b.ToTable("SevereTraumaticEventRecords", "Compliance");
                 });
@@ -1493,6 +1639,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<DateOnly?>("SubmittedOn")
                         .HasColumnType("date");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("IsActive");
@@ -1500,6 +1649,8 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.HasIndex("MixedCommissionId");
 
                     b.HasIndex("PlantId");
+
+                    b.HasIndex("TenantId");
 
                     b.ToTable("TrainingPlans", "Compliance");
                 });
@@ -1539,6 +1690,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<Guid?>("TargetJobPositionLevelId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("TrainingPlanId")
                         .HasColumnType("uniqueidentifier");
 
@@ -1551,6 +1705,8 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.HasIndex("TargetDepartmentId");
 
                     b.HasIndex("TargetJobPositionLevelId");
+
+                    b.HasIndex("TenantId");
 
                     b.HasIndex("TrainingPlanId");
 
@@ -1596,11 +1752,14 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("OccurredOn");
+                    b.HasIndex("TenantId", "OccurredOn");
 
-                    b.HasIndex("EntityType", "EntityId", "OccurredOn");
+                    b.HasIndex("TenantId", "EntityType", "EntityId", "OccurredOn");
 
                     b.ToTable("AuditEntries", "Evidence");
                 });
@@ -1659,13 +1818,18 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<Guid?>("SupersedesDocumentId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("DocumentTypeId");
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("OwnerEntityType", "OwnerEntityId", "Sha256Hash")
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "OwnerEntityType", "OwnerEntityId", "Sha256Hash")
                         .IsUnique();
 
                     b.ToTable("Documents", "Evidence");
@@ -1701,12 +1865,17 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("Code")
-                        .IsUnique();
-
                     b.HasIndex("IsActive");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "Code")
+                        .IsUnique();
 
                     b.ToTable("DocumentTypes", "Evidence");
                 });
@@ -1745,11 +1914,18 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("PlantId", "Code")
+                    b.HasIndex("PlantId");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "PlantId", "Code")
                         .IsUnique();
 
                     b.ToTable("Areas", "Organization");
@@ -1789,11 +1965,18 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("AreaId");
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("AreaId", "Code")
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "AreaId", "Code")
                         .IsUnique();
 
                     b.ToTable("Departments", "Organization");
@@ -1833,11 +2016,18 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("DepartmentId");
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("DepartmentId", "Code")
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "DepartmentId", "Code")
                         .IsUnique();
 
                     b.ToTable("JobPositions", "Organization");
@@ -1876,14 +2066,21 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("JobPositionId", "Code")
+                    b.HasIndex("JobPositionId");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "JobPositionId", "Code")
                         .IsUnique();
 
-                    b.HasIndex("JobPositionId", "Ordinal")
+                    b.HasIndex("TenantId", "JobPositionId", "Ordinal")
                         .IsUnique();
 
                     b.ToTable("JobPositionLevels", "Organization");
@@ -1931,6 +2128,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("TimeZoneId")
                         .IsRequired()
                         .HasMaxLength(64)
@@ -1938,10 +2138,12 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Code")
-                        .IsUnique();
-
                     b.HasIndex("IsActive");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "Code")
+                        .IsUnique();
 
                     b.ToTable("Plants", "Organization");
                 });
@@ -1980,11 +2182,18 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("DepartmentId");
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("DepartmentId", "Code")
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "DepartmentId", "Code")
                         .IsUnique();
 
                     b.ToTable("ProductionLines", "Organization");
@@ -2029,11 +2238,18 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<TimeOnly>("StartTime")
                         .HasColumnType("time");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("PlantId", "Code")
+                    b.HasIndex("PlantId");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "PlantId", "Code")
                         .IsUnique();
 
                     b.ToTable("Shifts", "Organization");
@@ -2100,21 +2316,26 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .HasMaxLength(11)
                         .HasColumnType("nvarchar(11)");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateOnly?>("TerminationDate")
                         .HasColumnType("date");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CorporateEmail")
-                        .IsUnique()
-                        .HasFilter("[CorporateEmail] IS NOT NULL");
-
-                    b.HasIndex("Curp")
-                        .IsUnique();
-
                     b.HasIndex("EmployeeNumber");
 
                     b.HasIndex("IsActive");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "CorporateEmail")
+                        .IsUnique()
+                        .HasFilter("[CorporateEmail] IS NOT NULL");
+
+                    b.HasIndex("TenantId", "Curp")
+                        .IsUnique();
 
                     b.ToTable("Employees", "People");
                 });
@@ -2158,12 +2379,10 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<Guid>("ShiftId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.HasKey("Id");
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
 
-                    b.HasIndex("EmployeeId")
-                        .IsUnique()
-                        .HasDatabaseName("IX_EmployeeAssignments_OneOpenPerEmployee")
-                        .HasFilter("[EffectiveTo] IS NULL");
+                    b.HasKey("Id");
 
                     b.HasIndex("IsActive");
 
@@ -2173,9 +2392,53 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
 
                     b.HasIndex("ShiftId");
 
+                    b.HasIndex("TenantId");
+
                     b.HasIndex("EmployeeId", "EffectiveFrom");
 
+                    b.HasIndex("TenantId", "EmployeeId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_EmployeeAssignments_OneOpenPerEmployee")
+                        .HasFilter("[EffectiveTo] IS NULL");
+
                     b.ToTable("EmployeeAssignments", "People");
+                });
+
+            modelBuilder.Entity("SkillMatrix.Domain.Entities.People.EmployeeIdentity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("EmployeeId");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IsActive");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "UserId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_EmployeeIdentities_TenantId_UserId");
+
+                    b.ToTable("EmployeeIdentities", "People");
                 });
 
             modelBuilder.Entity("SkillMatrix.Domain.Entities.People.Promotion", b =>
@@ -2216,6 +2479,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("ToJobPositionLevelId")
                         .HasColumnType("uniqueidentifier");
 
@@ -2226,6 +2492,8 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.HasIndex("FromJobPositionLevelId");
 
                     b.HasIndex("IsActive");
+
+                    b.HasIndex("TenantId");
 
                     b.HasIndex("ToJobPositionLevelId");
 
@@ -2278,6 +2546,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Property<int>("Score")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AssessedByEmployeeId");
@@ -2291,6 +2562,8 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.HasIndex("RiskProbabilityLevelId");
 
                     b.HasIndex("RiskThresholdId");
+
+                    b.HasIndex("TenantId");
 
                     b.ToTable("JobPositionRiskAssessments", "Risk");
                 });
@@ -2326,6 +2599,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int>("Value")
                         .HasColumnType("int");
 
@@ -2333,57 +2609,12 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("Value")
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "Value")
                         .IsUnique();
 
                     b.ToTable("RiskImpactLevels", "Risk");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0002-000000000001"),
-                            ColorToken = "success",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            Name = "Very Low",
-                            Value = 1
-                        },
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0002-000000000002"),
-                            ColorToken = "success",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            Name = "Low",
-                            Value = 2
-                        },
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0002-000000000003"),
-                            ColorToken = "warning",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            Name = "Medium",
-                            Value = 3
-                        },
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0002-000000000004"),
-                            ColorToken = "warning",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            Name = "High",
-                            Value = 4
-                        },
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0002-000000000005"),
-                            ColorToken = "danger",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            Name = "Very High",
-                            Value = 5
-                        });
                 });
 
             modelBuilder.Entity("SkillMatrix.Domain.Entities.Risk.RiskProbabilityLevel", b =>
@@ -2417,6 +2648,9 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int>("Value")
                         .HasColumnType("int");
 
@@ -2424,57 +2658,12 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("Value")
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "Value")
                         .IsUnique();
 
                     b.ToTable("RiskProbabilityLevels", "Risk");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0001-000000000001"),
-                            ColorToken = "success",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            Name = "Very Low",
-                            Value = 1
-                        },
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0001-000000000002"),
-                            ColorToken = "success",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            Name = "Low",
-                            Value = 2
-                        },
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0001-000000000003"),
-                            ColorToken = "warning",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            Name = "Medium",
-                            Value = 3
-                        },
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0001-000000000004"),
-                            ColorToken = "warning",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            Name = "High",
-                            Value = 4
-                        },
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0001-000000000005"),
-                            ColorToken = "danger",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            Name = "Very High",
-                            Value = 5
-                        });
                 });
 
             modelBuilder.Entity("SkillMatrix.Domain.Entities.Risk.RiskThreshold", b =>
@@ -2510,66 +2699,19 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("IsActive");
 
-                    b.HasIndex("MinimumScore")
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "MinimumScore")
                         .IsUnique();
 
                     b.ToTable("RiskThresholds", "Risk");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0003-000000000001"),
-                            ColorToken = "success",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            MaximumScore = 5,
-                            MinimumScore = 1,
-                            RiskLevelName = "Very Low"
-                        },
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0003-000000000002"),
-                            ColorToken = "success",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            MaximumScore = 10,
-                            MinimumScore = 6,
-                            RiskLevelName = "Low"
-                        },
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0003-000000000003"),
-                            ColorToken = "warning",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            MaximumScore = 15,
-                            MinimumScore = 11,
-                            RiskLevelName = "Medium"
-                        },
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0003-000000000004"),
-                            ColorToken = "warning",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            MaximumScore = 20,
-                            MinimumScore = 16,
-                            RiskLevelName = "High"
-                        },
-                        new
-                        {
-                            Id = new Guid("00000000-0000-0000-0003-000000000005"),
-                            ColorToken = "danger",
-                            CreatedOn = new DateTimeOffset(new DateTime(2026, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsActive = true,
-                            MaximumScore = 25,
-                            MinimumScore = 21,
-                            RiskLevelName = "Very High"
-                        });
                 });
 
             modelBuilder.Entity("AwarenessTopicJobPosition", b =>
@@ -3208,6 +3350,17 @@ namespace SkillMatrix.Persistence.Providers.SqlServer.Migrations
                     b.Navigation("ProductionLine");
 
                     b.Navigation("Shift");
+                });
+
+            modelBuilder.Entity("SkillMatrix.Domain.Entities.People.EmployeeIdentity", b =>
+                {
+                    b.HasOne("SkillMatrix.Domain.Entities.People.Employee", "Employee")
+                        .WithOne()
+                        .HasForeignKey("SkillMatrix.Domain.Entities.People.EmployeeIdentity", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Employee");
                 });
 
             modelBuilder.Entity("SkillMatrix.Domain.Entities.People.Promotion", b =>

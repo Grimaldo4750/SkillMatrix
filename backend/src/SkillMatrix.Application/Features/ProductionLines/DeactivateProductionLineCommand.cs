@@ -8,4 +8,4 @@ namespace SkillMatrix.Application.Features.ProductionLines;
 /// <param name="Reason">Why the line is being deactivated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record DeactivateProductionLineCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<ProductionLineResult>, IReasonedCommand;
+    : ICommand<ProductionLineResult>, IReasonedCommand, ITenantScopedRequest;

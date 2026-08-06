@@ -8,4 +8,4 @@ namespace SkillMatrix.Application.Features.Areas;
 /// <param name="Reason">Why the area is being reactivated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record ActivateAreaCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<AreaResult>, IReasonedCommand;
+    : ICommand<AreaResult>, IReasonedCommand, ITenantScopedRequest;

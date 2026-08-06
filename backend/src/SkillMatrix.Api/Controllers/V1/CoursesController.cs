@@ -23,7 +23,7 @@ public sealed class CoursesController : ApiControllerBase
 
     /// <summary>Lists courses.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> ListAsync(
         [FromQuery] int pageIndex = 0,
         [FromQuery] int pageSize = 50,
@@ -41,7 +41,7 @@ public sealed class CoursesController : ApiControllerBase
 
     /// <summary>Reads one course.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetCourseByIdQuery(id), cancellationToken);
@@ -51,7 +51,7 @@ public sealed class CoursesController : ApiControllerBase
 
     /// <summary>Creates a course.</summary>
     [HttpPost]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> CreateAsync(
         [FromBody] CreateCourseRequest request,
         CancellationToken cancellationToken)
@@ -74,7 +74,7 @@ public sealed class CoursesController : ApiControllerBase
 
     /// <summary>Replaces the writable fields of a course.</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid id,
         [FromBody] UpdateCourseRequest request,
@@ -100,7 +100,7 @@ public sealed class CoursesController : ApiControllerBase
 
     /// <summary>Deactivates a course. The row is never removed.</summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -114,7 +114,7 @@ public sealed class CoursesController : ApiControllerBase
 
     /// <summary>Restores a deactivated course.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -128,7 +128,7 @@ public sealed class CoursesController : ApiControllerBase
 
     /// <summary>Removes a course that nothing references. The row version travels in <c>If-Match</c>.</summary>
     [HttpDelete("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {
         var rowVersion = IfMatchRowVersion.Require(Request);

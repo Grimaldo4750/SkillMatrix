@@ -25,7 +25,7 @@ public sealed class ThematicAreasController : ApiControllerBase
 
     /// <summary>Lists official thematic areas.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.ComplianceRead)]
+    [Authorize(Policy = Capabilities.ComplianceRead)]
     public async Task<IActionResult> ListAsync(
         [FromQuery] int pageIndex = 0,
         [FromQuery] int pageSize = 50,
@@ -43,7 +43,7 @@ public sealed class ThematicAreasController : ApiControllerBase
 
     /// <summary>Reads one official thematic area.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.ComplianceRead)]
+    [Authorize(Policy = Capabilities.ComplianceRead)]
     public async Task<IActionResult> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetThematicAreaByIdQuery(id), cancellationToken);
@@ -56,7 +56,7 @@ public sealed class ThematicAreasController : ApiControllerBase
     /// <c>officialName</c> is refused with <c>Forbidden</c>.
     /// </summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.ComplianceWrite)]
+    [Authorize(Policy = Capabilities.ComplianceWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid id,
         [FromBody] UpdateThematicAreaRequest request,
@@ -72,7 +72,7 @@ public sealed class ThematicAreasController : ApiControllerBase
 
     /// <summary>Deactivates a thematic area. The row is never removed.</summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.ComplianceWrite)]
+    [Authorize(Policy = Capabilities.ComplianceWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -86,7 +86,7 @@ public sealed class ThematicAreasController : ApiControllerBase
 
     /// <summary>Restores a deactivated thematic area.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.ComplianceWrite)]
+    [Authorize(Policy = Capabilities.ComplianceWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,

@@ -5,7 +5,7 @@ using SkillMatrix.Domain.Entities.Organization;
 namespace SkillMatrix.Domain.Entities.Compliance;
 
 /// <summary>A course scheduled within a training plan, aimed at a level or a department.</summary>
-public sealed class TrainingPlanItem : Entity
+public sealed class TrainingPlanItem : TenantEntity
 {
     /// <summary>Identifier of the plan the item belongs to.</summary>
     public required Guid TrainingPlanId { get; set; }

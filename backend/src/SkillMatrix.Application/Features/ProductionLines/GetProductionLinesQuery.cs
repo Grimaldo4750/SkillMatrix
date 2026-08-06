@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 using SkillMatrix.Application.Common.Responses;
 
 namespace SkillMatrix.Application.Features.ProductionLines;
@@ -18,4 +19,4 @@ public sealed record GetProductionLinesQuery(
     bool? IsActive,
     Guid? DepartmentId,
     string? SortBy,
-    bool SortDescending) : IQuery<PagedPayload<ProductionLineResult>>;
+    bool SortDescending) : IQuery<PagedPayload<ProductionLineResult>>, ITenantScopedRequest;

@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Departments;
 
@@ -8,4 +9,4 @@ namespace SkillMatrix.Application.Features.Departments;
 /// <param name="Name">Common name of the department.</param>
 /// <param name="Description">Optional explanation of what the department covers.</param>
 public sealed record CreateDepartmentCommand(Guid AreaId, string Code, string Name, string? Description)
-    : ICommand<DepartmentResult>;
+    : ICommand<DepartmentResult>, ITenantScopedRequest;

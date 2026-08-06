@@ -27,7 +27,8 @@ public sealed class PsychosocialAssessmentConfiguration : EntityConfiguration<Ps
             .HasForeignKey(assessment => assessment.EmployeeId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(assessment => new { assessment.PsychosocialCampaignId, assessment.EmployeeId })
+        builder
+            .HasIndex("TenantId", "PsychosocialCampaignId", "EmployeeId")
             .IsUnique();
     }
 }

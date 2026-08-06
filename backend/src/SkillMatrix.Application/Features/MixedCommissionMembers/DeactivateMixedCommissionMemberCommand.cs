@@ -8,4 +8,4 @@ namespace SkillMatrix.Application.Features.MixedCommissionMembers;
 /// <param name="Reason">Why the membership is being deactivated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record DeactivateMixedCommissionMemberCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<MixedCommissionMemberResult>, IReasonedCommand;
+    : ICommand<MixedCommissionMemberResult>, IReasonedCommand, ITenantScopedRequest;

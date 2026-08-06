@@ -3,7 +3,7 @@ using SkillMatrix.Domain.Common;
 namespace SkillMatrix.Domain.Entities.Evidence;
 
 /// <summary>A classification of evidence documents, marking which kinds the law requires.</summary>
-public sealed class DocumentType : Entity
+public sealed class DocumentType : TenantEntity
 {
     /// <summary>Short code that identifies the type, unique across all types.</summary>
     public required string Code { get; set; }

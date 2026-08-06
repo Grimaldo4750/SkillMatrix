@@ -9,7 +9,7 @@ namespace SkillMatrix.Domain.Entities.Competency;
 /// A certification held by a worker. Renewal creates a new record that supersedes the previous
 /// one rather than extending it, so the full chain of issue and expiry dates stays readable.
 /// </summary>
-public sealed class Certification : Entity
+public sealed class Certification : TenantEntity
 {
     /// <summary>Identifier of the certified worker.</summary>
     public required Guid EmployeeId { get; set; }

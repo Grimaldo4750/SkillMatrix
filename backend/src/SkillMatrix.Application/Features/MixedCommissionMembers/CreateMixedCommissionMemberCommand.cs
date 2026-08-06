@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.MixedCommissionMembers;
 
@@ -15,4 +16,4 @@ public sealed record CreateMixedCommissionMemberCommand(
     string RepresentedSide,
     string Position,
     DateOnly MemberFrom,
-    DateOnly? MemberTo) : ICommand<MixedCommissionMemberResult>;
+    DateOnly? MemberTo) : ICommand<MixedCommissionMemberResult>, ITenantScopedRequest;

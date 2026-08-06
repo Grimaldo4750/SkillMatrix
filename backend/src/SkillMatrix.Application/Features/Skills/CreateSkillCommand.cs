@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Skills;
 
@@ -25,4 +26,4 @@ public sealed record CreateSkillCommand(
     bool Expires,
     int? ValidityMonths,
     bool RequiresCertification,
-    IReadOnlyList<CreateSkillCoverageRequirementInput> CoverageRequirements) : ICommand<SkillResult>;
+    IReadOnlyList<CreateSkillCoverageRequirementInput> CoverageRequirements) : ICommand<SkillResult>, ITenantScopedRequest;

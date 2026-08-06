@@ -10,22 +10,41 @@ namespace SkillMatrix.Application.UnitTests.Features.Identity;
 public sealed class GetCurrentUserHandlerTests
 {
     [Fact]
-    public async Task Handle_projects_the_current_user_and_marks_the_result_simulated()
+    public async Task Handle_projects_the_caller_described_by_the_token()
     {
+        var tenantId = Guid.NewGuid();
         var currentUser = Substitute.For<ICurrentUser>();
-        currentUser.UserId.Returns("sim-training-admin-001");
-        currentUser.DisplayName.Returns("Simulated Training Administrator");
-        currentUser.Department.Returns("Human Resources");
-        currentUser.Scopes.Returns(["self:read", "people:read"]);
+        currentUser.UserId.Returns("a1b2c3d4-e5f6-7890-abcd-ef1234567890");
+        currentUser.DisplayName.Returns("Training Administrator");
+        currentUser.Email.Returns("training.admin@acme.com");
+        currentUser.TenantId.Returns(tenantId);
+        currentUser.IsGlobalAdministrator.Returns(false);
+        currentUser.Capabilities.Returns(["self.read", "people.read"]);
 
         var handler = new GetCurrentUserHandler(currentUser);
 
         var result = await handler.Handle(new GetCurrentUserQuery(), CancellationToken.None);
 
-        result.UserId.ShouldBe("sim-training-admin-001");
-        result.DisplayName.ShouldBe("Simulated Training Administrator");
-        result.Department.ShouldBe("Human Resources");
-        result.Scopes.ShouldBe(["self:read", "people:read"]);
-        result.IsSimulated.ShouldBeTrue();
+        result.UserId.ShouldBe("a1b2c3d4-e5f6-7890-abcd-ef1234567890");
+        result.DisplayName.ShouldBe("Training Administrator");
+        result.Email.ShouldBe("training.admin@acme.com");
+        result.TenantId.ShouldBe(tenantId);
+        result.Capabilities.ShouldBe(["self.read", "people.read"]);
+        result.IsGlobalAdministrator.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task Handle_reports_no_employee_for_an_account_linked_to_none()
+    {
+        var currentUser = Substitute.For<ICurrentUser>();
+        currentUser.UserId.Returns("a1b2c3d4-e5f6-7890-abcd-ef1234567890");
+        currentUser.Capabilities.Returns(["self.read"]);
+
+        var handler = new GetCurrentUserHandler(currentUser);
+
+        var result = await handler.Handle(new GetCurrentUserQuery(), CancellationToken.None);
+
+        result.EmployeeId.ShouldBeNull();
+        result.Department.ShouldBeNull();
     }
 }

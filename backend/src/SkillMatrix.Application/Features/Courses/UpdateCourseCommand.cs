@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Courses;
 
@@ -25,4 +26,4 @@ public sealed record UpdateCourseCommand(
     Guid SpecificOccupationId,
     bool IsLegallyMandatory,
     int? ValidityMonths,
-    byte[] RowVersion) : ICommand<CourseResult>;
+    byte[] RowVersion) : ICommand<CourseResult>, ITenantScopedRequest;

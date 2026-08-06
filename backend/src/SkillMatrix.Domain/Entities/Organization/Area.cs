@@ -3,7 +3,7 @@ using SkillMatrix.Domain.Common;
 namespace SkillMatrix.Domain.Entities.Organization;
 
 /// <summary>A major division of a plant, grouping departments.</summary>
-public sealed class Area : Entity
+public sealed class Area : TenantEntity
 {
     /// <summary>Identifier of the plant the area belongs to.</summary>
     public required Guid PlantId { get; set; }

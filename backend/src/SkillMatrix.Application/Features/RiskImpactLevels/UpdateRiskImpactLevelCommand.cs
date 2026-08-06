@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.RiskImpactLevels;
 
@@ -16,4 +17,4 @@ public sealed record UpdateRiskImpactLevelCommand(
     string Name,
     string? Description,
     string ColorToken,
-    byte[] RowVersion) : ICommand<RiskImpactLevelResult>;
+    byte[] RowVersion) : ICommand<RiskImpactLevelResult>, ITenantScopedRequest;

@@ -8,4 +8,4 @@ namespace SkillMatrix.Application.Features.CertificationTypes;
 /// <param name="Reason">Why the type is being reactivated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record ActivateCertificationTypeCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<CertificationTypeResult>, IReasonedCommand;
+    : ICommand<CertificationTypeResult>, IReasonedCommand, ITenantScopedRequest;

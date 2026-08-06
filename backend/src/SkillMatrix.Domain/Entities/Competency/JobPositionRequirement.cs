@@ -9,7 +9,7 @@ namespace SkillMatrix.Domain.Entities.Competency;
 /// the requirement profile that defines a competency gap and that a promotion is evaluated
 /// against.
 /// </summary>
-public sealed class JobPositionRequirement : Entity
+public sealed class JobPositionRequirement : TenantEntity
 {
     /// <summary>Identifier of the job position level the requirement belongs to.</summary>
     public required Guid JobPositionLevelId { get; set; }

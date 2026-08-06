@@ -22,7 +22,7 @@ public sealed class PlantsController : ApiControllerBase
 
     /// <summary>Lists work centres.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.OrganizationRead)]
+    [Authorize(Policy = Capabilities.OrganizationRead)]
     public async Task<IActionResult> ListAsync(
         [FromQuery] int pageIndex = 0,
         [FromQuery] int pageSize = 50,
@@ -40,7 +40,7 @@ public sealed class PlantsController : ApiControllerBase
 
     /// <summary>Reads one work centre.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.OrganizationRead)]
+    [Authorize(Policy = Capabilities.OrganizationRead)]
     public async Task<IActionResult> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetPlantByIdQuery(id), cancellationToken);
@@ -50,7 +50,7 @@ public sealed class PlantsController : ApiControllerBase
 
     /// <summary>Reports the legal obligation set currently applicable to a work centre.</summary>
     [HttpGet("{id:guid}/obligations")]
-    [Authorize(Policy = Scopes.OrganizationRead)]
+    [Authorize(Policy = Capabilities.OrganizationRead)]
     public async Task<IActionResult> GetObligationsAsync(Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetPlantObligationsQuery(id), cancellationToken);
@@ -60,7 +60,7 @@ public sealed class PlantsController : ApiControllerBase
 
     /// <summary>Creates a work centre.</summary>
     [HttpPost]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> CreateAsync(
         [FromBody] CreatePlantRequest request,
         CancellationToken cancellationToken)
@@ -75,7 +75,7 @@ public sealed class PlantsController : ApiControllerBase
 
     /// <summary>Replaces the writable fields of a work centre.</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid id,
         [FromBody] UpdatePlantRequest request,
@@ -98,7 +98,7 @@ public sealed class PlantsController : ApiControllerBase
 
     /// <summary>Deactivates a work centre. The row is never removed.</summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -112,7 +112,7 @@ public sealed class PlantsController : ApiControllerBase
 
     /// <summary>Restores a deactivated work centre.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,

@@ -25,6 +25,6 @@ public sealed class ProductionLineConfiguration : EntityConfiguration<Production
             .HasForeignKey(line => line.DepartmentId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(line => new { line.DepartmentId, line.Code }).IsUnique();
+        builder.HasIndex("TenantId", "DepartmentId", "Code").IsUnique();
     }
 }

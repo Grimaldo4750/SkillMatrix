@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 using SkillMatrix.Application.Common.Responses;
 
 namespace SkillMatrix.Application.Features.JobPositionLevels;
@@ -18,4 +19,4 @@ public sealed record GetJobPositionLevelsQuery(
     string? Search,
     bool? IsActive,
     string? SortBy,
-    bool SortDescending) : IQuery<PagedPayload<JobPositionLevelResult>>;
+    bool SortDescending) : IQuery<PagedPayload<JobPositionLevelResult>>, ITenantScopedRequest;

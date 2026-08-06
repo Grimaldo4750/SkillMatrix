@@ -8,4 +8,4 @@ namespace SkillMatrix.Application.Features.DocumentTypes;
 /// <param name="Reason">Why the type is being deactivated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record DeactivateDocumentTypeCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<DocumentTypeResult>, IReasonedCommand;
+    : ICommand<DocumentTypeResult>, IReasonedCommand, ITenantScopedRequest;

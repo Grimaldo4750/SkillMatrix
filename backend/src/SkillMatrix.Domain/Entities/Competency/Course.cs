@@ -8,7 +8,7 @@ namespace SkillMatrix.Domain.Entities.Competency;
 /// A training offering. Duration in hours, thematic area, and specific occupation are mandatory
 /// because the labour skill certificate issued from a session of this course requires all three.
 /// </summary>
-public sealed class Course : Entity
+public sealed class Course : TenantEntity
 {
     /// <summary>Short code that identifies the course, unique across all courses.</summary>
     public required string Code { get; set; }

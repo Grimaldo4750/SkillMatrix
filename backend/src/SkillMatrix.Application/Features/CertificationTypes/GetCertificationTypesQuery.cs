@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 using SkillMatrix.Application.Common.Responses;
 
 namespace SkillMatrix.Application.Features.CertificationTypes;
@@ -16,4 +17,4 @@ public sealed record GetCertificationTypesQuery(
     string? Search,
     bool? IsActive,
     string? SortBy,
-    bool SortDescending) : IQuery<PagedPayload<CertificationTypeResult>>;
+    bool SortDescending) : IQuery<PagedPayload<CertificationTypeResult>>, ITenantScopedRequest;

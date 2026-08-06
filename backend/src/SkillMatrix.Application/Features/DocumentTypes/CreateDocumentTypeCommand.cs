@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.DocumentTypes;
 
@@ -7,4 +8,4 @@ namespace SkillMatrix.Application.Features.DocumentTypes;
 /// <param name="Name">Common name of the type.</param>
 /// <param name="IsLegallyRequired">Whether a document of this type is required by law or an official standard.</param>
 public sealed record CreateDocumentTypeCommand(string Code, string Name, bool IsLegallyRequired)
-    : ICommand<DocumentTypeResult>;
+    : ICommand<DocumentTypeResult>, ITenantScopedRequest;

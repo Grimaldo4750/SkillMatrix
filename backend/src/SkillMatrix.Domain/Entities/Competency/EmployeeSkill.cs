@@ -9,7 +9,7 @@ namespace SkillMatrix.Domain.Entities.Competency;
 /// when. The expiry date is fixed when the proficiency is achieved and never recalculated, so
 /// that shortening the validity of a skill cannot rewrite a competency record after the fact.
 /// </summary>
-public sealed class EmployeeSkill : Entity
+public sealed class EmployeeSkill : TenantEntity
 {
     /// <summary>Identifier of the worker holding the skill.</summary>
     public required Guid EmployeeId { get; set; }

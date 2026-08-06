@@ -31,12 +31,8 @@ public sealed class DocumentConfiguration : EntityConfiguration<Document>
             .HasForeignKey(document => document.DocumentTypeId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(document => new
-            {
-                document.OwnerEntityType,
-                document.OwnerEntityId,
-                document.Sha256Hash,
-            })
+        builder
+            .HasIndex("TenantId", "OwnerEntityType", "OwnerEntityId", "Sha256Hash")
             .IsUnique();
     }
 }

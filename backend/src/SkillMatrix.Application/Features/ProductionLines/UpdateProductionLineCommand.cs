@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.ProductionLines;
 
@@ -15,4 +16,4 @@ public sealed record UpdateProductionLineCommand(
     string Code,
     string Name,
     string? Description,
-    byte[] RowVersion) : ICommand<ProductionLineResult>;
+    byte[] RowVersion) : ICommand<ProductionLineResult>, ITenantScopedRequest;

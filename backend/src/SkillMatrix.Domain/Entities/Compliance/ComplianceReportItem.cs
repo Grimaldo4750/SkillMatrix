@@ -3,7 +3,7 @@ using SkillMatrix.Domain.Common;
 namespace SkillMatrix.Domain.Entities.Compliance;
 
 /// <summary>The inclusion of one labour skill certificate in one filed report.</summary>
-public sealed class ComplianceReportItem : Entity
+public sealed class ComplianceReportItem : TenantEntity
 {
     /// <summary>Identifier of the report the certificate is included in.</summary>
     public required Guid ComplianceReportId { get; set; }

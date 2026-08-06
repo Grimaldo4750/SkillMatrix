@@ -8,7 +8,7 @@ namespace SkillMatrix.Domain.Entities.People;
 /// decision is captured as a snapshot so that an auditor can see what was true at the moment of
 /// approval rather than what is true today.
 /// </summary>
-public sealed class Promotion : Entity
+public sealed class Promotion : TenantEntity
 {
     /// <summary>Identifier of the promoted employee.</summary>
     public required Guid EmployeeId { get; set; }

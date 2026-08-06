@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.SkillCoverageRequirements;
 
@@ -17,4 +18,4 @@ public sealed record UpdateSkillCoverageRequirementCommand(
     Guid ShiftId,
     string MinimumProficiency,
     int MinimumQualifiedHeadcount,
-    byte[] RowVersion) : ICommand<SkillCoverageRequirementResult>;
+    byte[] RowVersion) : ICommand<SkillCoverageRequirementResult>, ITenantScopedRequest;

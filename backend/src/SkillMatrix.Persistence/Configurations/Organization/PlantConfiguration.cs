@@ -28,6 +28,6 @@ public sealed class PlantConfiguration : EntityConfiguration<Plant>
             .HasMaxLength(13)
             .HasConversion(rfc => rfc.Value, value => Rfc.CreateForLegalEntity(value));
 
-        builder.HasIndex(plant => plant.Code).IsUnique();
+        builder.HasIndex("TenantId", "Code").IsUnique();
     }
 }

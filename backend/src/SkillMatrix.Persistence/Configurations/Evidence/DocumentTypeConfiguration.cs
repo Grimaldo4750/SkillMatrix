@@ -20,6 +20,6 @@ public sealed class DocumentTypeConfiguration : EntityConfiguration<DocumentType
         builder.Property(type => type.Name).IsRequired().HasMaxLength(NameLength);
         builder.Property(type => type.IsLegallyRequired).IsRequired();
 
-        builder.HasIndex(type => type.Code).IsUnique();
+        builder.HasIndex("TenantId", "Code").IsUnique();
     }
 }

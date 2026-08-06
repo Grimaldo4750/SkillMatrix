@@ -8,7 +8,7 @@ namespace SkillMatrix.Domain.Entities.Competency;
 /// A delivered instance of a course. Only a completed session may produce labour skill
 /// certificates, because the certificate attests to a course that actually took place.
 /// </summary>
-public sealed class CourseSession : Entity
+public sealed class CourseSession : TenantEntity
 {
     /// <summary>Identifier of the delivered course.</summary>
     public required Guid CourseId { get; set; }

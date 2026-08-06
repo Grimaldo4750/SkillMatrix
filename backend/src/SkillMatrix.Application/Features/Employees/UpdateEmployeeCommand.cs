@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Employees;
 
@@ -39,4 +40,4 @@ public sealed record UpdateEmployeeCommand(
     Guid ProductionLineId,
     Guid ShiftId,
     string? AssignmentChangeReason,
-    byte[] RowVersion) : ICommand<EmployeeResult>;
+    byte[] RowVersion) : ICommand<EmployeeResult>, ITenantScopedRequest;

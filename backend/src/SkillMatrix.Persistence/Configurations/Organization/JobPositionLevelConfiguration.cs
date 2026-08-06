@@ -25,7 +25,7 @@ public sealed class JobPositionLevelConfiguration : EntityConfiguration<JobPosit
             .HasForeignKey(level => level.JobPositionId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(level => new { level.JobPositionId, level.Code }).IsUnique();
-        builder.HasIndex(level => new { level.JobPositionId, level.Ordinal }).IsUnique();
+        builder.HasIndex("TenantId", "JobPositionId", "Code").IsUnique();
+        builder.HasIndex("TenantId", "JobPositionId", "Ordinal").IsUnique();
     }
 }

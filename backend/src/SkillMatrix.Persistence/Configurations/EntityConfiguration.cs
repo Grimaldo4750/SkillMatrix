@@ -45,6 +45,14 @@ public abstract class EntityConfiguration<TEntity> : IEntityTypeConfiguration<TE
         builder.Property(entity => entity.RowVersion).IsRowVersion();
         builder.HasIndex(entity => entity.IsActive);
 
+        // Declared once here rather than in each configuration, so that an entity placed behind
+        // the tenant partition cannot be mapped without its owning organization.
+        if (typeof(ITenantScoped).IsAssignableFrom(typeof(TEntity)))
+        {
+            builder.Property(nameof(ITenantScoped.TenantId)).IsRequired();
+            builder.HasIndex(nameof(ITenantScoped.TenantId));
+        }
+
         ConfigureEntity(builder);
     }
 

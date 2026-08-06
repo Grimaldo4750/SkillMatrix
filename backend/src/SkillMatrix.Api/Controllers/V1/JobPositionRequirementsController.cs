@@ -23,7 +23,7 @@ public sealed class JobPositionRequirementsController : ApiControllerBase
 
     /// <summary>Lists the requirement profile of a job position level.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> ListAsync(
         Guid levelId,
         [FromQuery] int pageIndex = 0,
@@ -42,7 +42,7 @@ public sealed class JobPositionRequirementsController : ApiControllerBase
 
     /// <summary>Reads one job position requirement.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> GetByIdAsync(Guid levelId, Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetJobPositionRequirementByIdQuery(id), cancellationToken);
@@ -52,7 +52,7 @@ public sealed class JobPositionRequirementsController : ApiControllerBase
 
     /// <summary>Adds a required skill to the job position level.</summary>
     [HttpPost]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> CreateAsync(
         Guid levelId,
         [FromBody] CreateJobPositionRequirementRequest request,
@@ -68,7 +68,7 @@ public sealed class JobPositionRequirementsController : ApiControllerBase
 
     /// <summary>Replaces the writable fields of a job position requirement.</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid levelId,
         Guid id,
@@ -85,7 +85,7 @@ public sealed class JobPositionRequirementsController : ApiControllerBase
 
     /// <summary>Deactivates a job position requirement. The row is never removed.</summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid levelId,
         Guid id,
@@ -100,7 +100,7 @@ public sealed class JobPositionRequirementsController : ApiControllerBase
 
     /// <summary>Restores a deactivated job position requirement.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid levelId,
         Guid id,
@@ -115,7 +115,7 @@ public sealed class JobPositionRequirementsController : ApiControllerBase
 
     /// <summary>Removes a job position requirement. The row version travels in <c>If-Match</c>.</summary>
     [HttpDelete("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeleteAsync(Guid levelId, Guid id, CancellationToken cancellationToken)
     {
         var rowVersion = IfMatchRowVersion.Require(Request);

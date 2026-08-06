@@ -28,12 +28,8 @@ public sealed class AwarenessAcknowledgementConfiguration : EntityConfiguration<
             .HasForeignKey(acknowledgement => acknowledgement.DocumentId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(acknowledgement => new
-            {
-                acknowledgement.AwarenessTopicId,
-                acknowledgement.EmployeeId,
-                acknowledgement.AcknowledgedOn,
-            })
+        builder
+            .HasIndex("TenantId", "AwarenessTopicId", "EmployeeId", "AcknowledgedOn")
             .IsUnique();
     }
 }

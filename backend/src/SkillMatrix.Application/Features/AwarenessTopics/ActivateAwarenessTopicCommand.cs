@@ -8,4 +8,4 @@ namespace SkillMatrix.Application.Features.AwarenessTopics;
 /// <param name="Reason">Why the topic is being reactivated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record ActivateAwarenessTopicCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<AwarenessTopicResult>, IReasonedCommand;
+    : ICommand<AwarenessTopicResult>, IReasonedCommand, ITenantScopedRequest;

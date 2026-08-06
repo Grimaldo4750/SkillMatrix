@@ -21,4 +21,12 @@ public interface IRiskProbabilityLevelRepository : IReadRepository<RiskProbabili
     /// <param name="entity">The record the caller intends to modify.</param>
     /// <param name="expectedRowVersion">The row version the caller read before this operation.</param>
     void SetExpectedVersion(RiskProbabilityLevel entity, byte[] expectedRowVersion);
+
+    /// <summary>
+    /// Stages a new row. Exposed only so an organization's matrix can be brought into
+    /// existence as a complete set; the scale has no create use case for a single row, which
+    /// is what keeps it a fixed size.
+    /// </summary>
+    /// <param name="level">The row to insert.</param>
+    void Add(RiskProbabilityLevel level);
 }

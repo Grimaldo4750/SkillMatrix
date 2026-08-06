@@ -1,22 +1,28 @@
 namespace SkillMatrix.Application.Features.Identity;
 
-/// <summary>The authenticated caller as resolved from the simulated identity token.</summary>
-/// <param name="UserId">Identifier of the caller.</param>
-/// <param name="DisplayName">Display name mocked for the caller.</param>
-/// <param name="Department">Department mocked for the caller.</param>
+/// <summary>The authenticated caller, as the identity provider describes them.</summary>
+/// <param name="UserId">Identifier of the caller at the identity provider.</param>
+/// <param name="DisplayName">Name the identity provider holds for the caller.</param>
+/// <param name="Email">Electronic mail address the identity provider holds for the caller.</param>
+/// <param name="TenantId">
+/// Organization the caller acts within, or <see langword="null" /> for a global administrator
+/// who nominated none.
+/// </param>
 /// <param name="EmployeeId">
-/// Identifier of the employee record this caller represents, where the simulated identity
-/// configuration links one; otherwise <see langword="null" />.
+/// Employee record the caller's account is linked to, or <see langword="null" /> when no link
+/// exists. An absent link is an ordinary state, not a failure.
 /// </param>
-/// <param name="Scopes">Scopes granted to the caller.</param>
-/// <param name="IsSimulated">
-/// Always <see langword="true" /> while the identity scaffold is in place. Its removal is the
-/// visible signal that the real identity provider has arrived.
+/// <param name="Department">
+/// Department of the linked employee, or <see langword="null" /> when no link exists.
 /// </param>
+/// <param name="Capabilities">Capabilities the presented token grants.</param>
+/// <param name="IsGlobalAdministrator">Indicates whether the caller may act across organizations.</param>
 public sealed record CurrentUserResult(
     string UserId,
     string DisplayName,
-    string Department,
+    string Email,
+    Guid? TenantId,
     Guid? EmployeeId,
-    IReadOnlyList<string> Scopes,
-    bool IsSimulated);
+    string? Department,
+    IReadOnlyList<string> Capabilities,
+    bool IsGlobalAdministrator);

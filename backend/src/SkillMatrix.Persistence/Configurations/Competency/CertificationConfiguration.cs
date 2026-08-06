@@ -41,6 +41,6 @@ public sealed class CertificationConfiguration : EntityConfiguration<Certificati
             .HasForeignKey(certification => certification.DocumentId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(certification => certification.FolioNumber).IsUnique();
+        builder.HasIndex("TenantId", "FolioNumber").IsUnique();
     }
 }

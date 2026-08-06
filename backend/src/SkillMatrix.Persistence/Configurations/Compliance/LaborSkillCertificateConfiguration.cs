@@ -53,7 +53,7 @@ public sealed class LaborSkillCertificateConfiguration : EntityConfiguration<Lab
             .HasForeignKey(certificate => certificate.DocumentId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(certificate => certificate.FolioNumber).IsUnique();
+        builder.HasIndex("TenantId", "FolioNumber").IsUnique();
         builder.HasIndex(certificate => certificate.EmployeeId);
     }
 }

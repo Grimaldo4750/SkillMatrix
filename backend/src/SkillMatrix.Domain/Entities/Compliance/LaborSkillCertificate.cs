@@ -12,7 +12,7 @@ namespace SkillMatrix.Domain.Entities.Compliance;
 /// what a already issued legal document says. A correction issues a new certificate that names
 /// the one it supersedes.
 /// </summary>
-public sealed class LaborSkillCertificate : Entity
+public sealed class LaborSkillCertificate : TenantEntity
 {
     /// <summary>Identifier of the certified worker.</summary>
     public required Guid EmployeeId { get; set; }

@@ -8,7 +8,7 @@ namespace SkillMatrix.Domain.Entities.Competency;
 /// automotive quality standard treats awareness as distinct from competence, so acknowledgement
 /// is recorded separately from evaluation.
 /// </summary>
-public sealed class AwarenessTopic : Entity
+public sealed class AwarenessTopic : TenantEntity
 {
     /// <summary>Short code that identifies the topic, unique across all topics.</summary>
     public required string Code { get; set; }

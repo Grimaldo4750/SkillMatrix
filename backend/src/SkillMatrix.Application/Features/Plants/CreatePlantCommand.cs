@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Plants;
 
@@ -15,4 +16,4 @@ public sealed record CreatePlantCommand(
     string LegalName,
     string Rfc,
     string Address,
-    string TimeZoneId) : ICommand<PlantResult>;
+    string TimeZoneId) : ICommand<PlantResult>, ITenantScopedRequest;

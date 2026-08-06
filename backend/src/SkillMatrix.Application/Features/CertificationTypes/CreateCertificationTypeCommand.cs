@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.CertificationTypes;
 
@@ -13,4 +14,4 @@ public sealed record CreateCertificationTypeCommand(
     string Name,
     string IssuerCategory,
     int? ValidityMonths,
-    bool RequiresDocument) : ICommand<CertificationTypeResult>;
+    bool RequiresDocument) : ICommand<CertificationTypeResult>, ITenantScopedRequest;

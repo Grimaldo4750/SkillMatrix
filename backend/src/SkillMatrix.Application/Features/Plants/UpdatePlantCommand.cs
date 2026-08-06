@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Plants;
 
@@ -19,4 +20,4 @@ public sealed record UpdatePlantCommand(
     string Rfc,
     string Address,
     string TimeZoneId,
-    byte[] RowVersion) : ICommand<PlantResult>;
+    byte[] RowVersion) : ICommand<PlantResult>, ITenantScopedRequest;

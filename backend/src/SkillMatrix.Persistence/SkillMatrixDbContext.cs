@@ -1,5 +1,7 @@
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
+using SkillMatrix.Application.Common.Abstractions;
+using SkillMatrix.Domain.Common;
 using SkillMatrix.Domain.Entities.Competency;
 using SkillMatrix.Domain.Entities.Compliance;
 using SkillMatrix.Domain.Entities.Evidence;
@@ -34,12 +36,17 @@ public sealed class SkillMatrixDbContext : DbContext
     /// <summary>Name of the schema holding evidence documents and the audit trail.</summary>
     public const string EvidenceSchema = "Evidence";
 
-    /// <summary>Creates the session with the supplied options.</summary>
+    private readonly ITenantContext tenantContext;
+
+    /// <summary>Creates the session with the supplied options and the resolved organization.</summary>
     /// <param name="options">Provider and behaviour options for the session.</param>
-    public SkillMatrixDbContext(DbContextOptions<SkillMatrixDbContext> options)
-        : base(options)
-    {
-    }
+    /// <param name="tenantContext">
+    /// The organization the current request runs within. Design-time tooling has no request to
+    /// resolve one from, so a context reporting none resolved is supplied instead and the tenant
+    /// filter passes everything through.
+    /// </param>
+    public SkillMatrixDbContext(DbContextOptions<SkillMatrixDbContext> options, ITenantContext? tenantContext = null)
+        : base(options) => this.tenantContext = tenantContext ?? new NullTenantContext();
 
     /// <summary>Work centres.</summary>
     public DbSet<Plant> Plants => Set<Plant>();
@@ -191,6 +198,40 @@ public sealed class SkillMatrixDbContext : DbContext
 
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
+        TenantQueryFilters.Apply(modelBuilder, tenantContext);
+
         base.OnModelCreating(modelBuilder);
+    }
+
+    /// <summary>
+    /// Records the owning organization on every new tenant-scoped record, then commits. Stamping
+    /// happens here rather than in a handler for the same reason the creation instant does: it is
+    /// infrastructural, it must be applied to every write without exception, and doing it at the
+    /// single point where writes leave the application means a value supplied by a caller can
+    /// never reach the column.
+    /// </summary>
+    /// <param name="cancellationToken">Token that cancels the operation.</param>
+    /// <returns>How many rows were written.</returns>
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        StampTenantOnNewRecords();
+
+        return base.SaveChangesAsync(cancellationToken);
+    }
+
+    private void StampTenantOnNewRecords()
+    {
+        if (!tenantContext.IsResolved)
+        {
+            return;
+        }
+
+        foreach (var entry in ChangeTracker.Entries<ITenantScoped>())
+        {
+            if (entry.State == EntityState.Added)
+            {
+                entry.Entity.StampTenant(tenantContext.TenantId);
+            }
+        }
     }
 }

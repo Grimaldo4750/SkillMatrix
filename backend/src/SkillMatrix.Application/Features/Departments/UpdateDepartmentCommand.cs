@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Departments;
 
@@ -15,4 +16,4 @@ public sealed record UpdateDepartmentCommand(
     string Code,
     string Name,
     string? Description,
-    byte[] RowVersion) : ICommand<DepartmentResult>;
+    byte[] RowVersion) : ICommand<DepartmentResult>, ITenantScopedRequest;

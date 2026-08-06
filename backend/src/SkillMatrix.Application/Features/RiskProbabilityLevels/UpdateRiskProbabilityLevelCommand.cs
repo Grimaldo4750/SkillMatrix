@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.RiskProbabilityLevels;
 
@@ -16,4 +17,4 @@ public sealed record UpdateRiskProbabilityLevelCommand(
     string Name,
     string? Description,
     string ColorToken,
-    byte[] RowVersion) : ICommand<RiskProbabilityLevelResult>;
+    byte[] RowVersion) : ICommand<RiskProbabilityLevelResult>, ITenantScopedRequest;

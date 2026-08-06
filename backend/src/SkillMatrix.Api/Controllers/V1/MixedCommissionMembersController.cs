@@ -22,7 +22,7 @@ public sealed class MixedCommissionMembersController : ApiControllerBase
 
     /// <summary>Lists the members of a mixed commission.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.ComplianceRead)]
+    [Authorize(Policy = Capabilities.ComplianceRead)]
     public async Task<IActionResult> ListAsync(
         Guid commissionId,
         [FromQuery] int pageIndex = 0,
@@ -43,7 +43,7 @@ public sealed class MixedCommissionMembersController : ApiControllerBase
 
     /// <summary>Reads one mixed commission member.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.ComplianceRead)]
+    [Authorize(Policy = Capabilities.ComplianceRead)]
     public async Task<IActionResult> GetByIdAsync(Guid commissionId, Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetMixedCommissionMemberByIdQuery(id), cancellationToken);
@@ -53,7 +53,7 @@ public sealed class MixedCommissionMembersController : ApiControllerBase
 
     /// <summary>Adds a member to the commission.</summary>
     [HttpPost]
-    [Authorize(Policy = Scopes.ComplianceWrite)]
+    [Authorize(Policy = Capabilities.ComplianceWrite)]
     public async Task<IActionResult> CreateAsync(
         Guid commissionId,
         [FromBody] CreateMixedCommissionMemberRequest request,
@@ -69,7 +69,7 @@ public sealed class MixedCommissionMembersController : ApiControllerBase
 
     /// <summary>Replaces the writable fields of a mixed commission member.</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.ComplianceWrite)]
+    [Authorize(Policy = Capabilities.ComplianceWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid commissionId,
         Guid id,
@@ -87,7 +87,7 @@ public sealed class MixedCommissionMembersController : ApiControllerBase
 
     /// <summary>Deactivates a mixed commission member. The row is never removed.</summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.ComplianceWrite)]
+    [Authorize(Policy = Capabilities.ComplianceWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid commissionId,
         Guid id,
@@ -102,7 +102,7 @@ public sealed class MixedCommissionMembersController : ApiControllerBase
 
     /// <summary>Restores a deactivated mixed commission member.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.ComplianceWrite)]
+    [Authorize(Policy = Capabilities.ComplianceWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid commissionId,
         Guid id,

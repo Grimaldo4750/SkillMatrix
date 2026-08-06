@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 using SkillMatrix.Application.Common.Responses;
 
 namespace SkillMatrix.Application.Features.Courses;
@@ -16,4 +17,4 @@ public sealed record GetCoursesQuery(
     string? Search,
     bool? IsActive,
     string? SortBy,
-    bool SortDescending) : IQuery<PagedPayload<CourseResult>>;
+    bool SortDescending) : IQuery<PagedPayload<CourseResult>>, ITenantScopedRequest;

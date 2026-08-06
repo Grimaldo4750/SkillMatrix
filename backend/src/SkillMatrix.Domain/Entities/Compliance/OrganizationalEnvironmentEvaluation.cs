@@ -6,7 +6,7 @@ namespace SkillMatrix.Domain.Entities.Compliance;
 /// The evaluation of the organizational environment, required of work centres above fifty
 /// active employees.
 /// </summary>
-public sealed class OrganizationalEnvironmentEvaluation : Entity
+public sealed class OrganizationalEnvironmentEvaluation : TenantEntity
 {
     /// <summary>Identifier of the campaign the evaluation belongs to.</summary>
     public required Guid PsychosocialCampaignId { get; set; }

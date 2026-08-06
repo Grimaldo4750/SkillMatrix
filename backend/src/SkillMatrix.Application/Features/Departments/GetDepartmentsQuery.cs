@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 using SkillMatrix.Application.Common.Responses;
 
 namespace SkillMatrix.Application.Features.Departments;
@@ -18,4 +19,4 @@ public sealed record GetDepartmentsQuery(
     bool? IsActive,
     Guid? AreaId,
     string? SortBy,
-    bool SortDescending) : IQuery<PagedPayload<DepartmentResult>>;
+    bool SortDescending) : IQuery<PagedPayload<DepartmentResult>>, ITenantScopedRequest;

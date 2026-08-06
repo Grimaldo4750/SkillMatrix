@@ -8,4 +8,4 @@ namespace SkillMatrix.Application.Features.Plants;
 /// <param name="Reason">Why the plant is being deactivated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record DeactivatePlantCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<PlantResult>, IReasonedCommand;
+    : ICommand<PlantResult>, IReasonedCommand, ITenantScopedRequest;

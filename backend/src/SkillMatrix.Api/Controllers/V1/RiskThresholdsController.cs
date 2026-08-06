@@ -24,7 +24,7 @@ public sealed class RiskThresholdsController : ApiControllerBase
 
     /// <summary>Lists the score bands of the risk matrix.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.RiskRead)]
+    [Authorize(Policy = Capabilities.RiskRead)]
     public async Task<IActionResult> ListAsync(CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetRiskThresholdsQuery(), cancellationToken);
@@ -34,7 +34,7 @@ public sealed class RiskThresholdsController : ApiControllerBase
 
     /// <summary>Reads one score band.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.RiskRead)]
+    [Authorize(Policy = Capabilities.RiskRead)]
     public async Task<IActionResult> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetRiskThresholdByIdQuery(id), cancellationToken);
@@ -47,7 +47,7 @@ public sealed class RiskThresholdsController : ApiControllerBase
     /// cover every score from 1 to 25 with no gap and no overlap.
     /// </summary>
     [HttpPut]
-    [Authorize(Policy = Scopes.RiskWrite)]
+    [Authorize(Policy = Capabilities.RiskWrite)]
     public async Task<IActionResult> ReplaceAsync(
         [FromBody] ReplaceRiskThresholdsRequest request,
         CancellationToken cancellationToken)

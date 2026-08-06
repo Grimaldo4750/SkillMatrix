@@ -23,7 +23,7 @@ public sealed class CourseSkillsController : ApiControllerBase
 
     /// <summary>Lists the skills a course grants.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> ListAsync(
         Guid courseId,
         [FromQuery] int pageIndex = 0,
@@ -42,7 +42,7 @@ public sealed class CourseSkillsController : ApiControllerBase
 
     /// <summary>Reads one course-skill link.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> GetByIdAsync(Guid courseId, Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetCourseSkillByIdQuery(id), cancellationToken);
@@ -52,7 +52,7 @@ public sealed class CourseSkillsController : ApiControllerBase
 
     /// <summary>Links a skill to the course.</summary>
     [HttpPost]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> CreateAsync(
         Guid courseId,
         [FromBody] CreateCourseSkillRequest request,
@@ -66,7 +66,7 @@ public sealed class CourseSkillsController : ApiControllerBase
 
     /// <summary>Replaces the writable fields of a course-skill link.</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid courseId,
         Guid id,
@@ -81,7 +81,7 @@ public sealed class CourseSkillsController : ApiControllerBase
 
     /// <summary>Deactivates a course-skill link. The row is never removed.</summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid courseId,
         Guid id,
@@ -96,7 +96,7 @@ public sealed class CourseSkillsController : ApiControllerBase
 
     /// <summary>Restores a deactivated course-skill link.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid courseId,
         Guid id,
@@ -111,7 +111,7 @@ public sealed class CourseSkillsController : ApiControllerBase
 
     /// <summary>Removes a course-skill link. The row version travels in <c>If-Match</c>.</summary>
     [HttpDelete("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeleteAsync(Guid courseId, Guid id, CancellationToken cancellationToken)
     {
         var rowVersion = IfMatchRowVersion.Require(Request);

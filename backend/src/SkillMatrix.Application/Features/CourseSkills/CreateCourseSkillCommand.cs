@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.CourseSkills;
 
@@ -7,4 +8,4 @@ namespace SkillMatrix.Application.Features.CourseSkills;
 /// <param name="SkillId">Identifier of the granted skill.</param>
 /// <param name="GrantedProficiency">Proficiency a passing participant is granted on the skill.</param>
 public sealed record CreateCourseSkillCommand(Guid CourseId, Guid SkillId, string GrantedProficiency)
-    : ICommand<CourseSkillResult>;
+    : ICommand<CourseSkillResult>, ITenantScopedRequest;

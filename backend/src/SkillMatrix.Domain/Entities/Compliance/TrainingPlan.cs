@@ -8,7 +8,7 @@ namespace SkillMatrix.Domain.Entities.Compliance;
 /// The plan and programs of training filed with the labour authority. Its period may not exceed
 /// two years, which is the limit the official instrument sets.
 /// </summary>
-public sealed class TrainingPlan : Entity
+public sealed class TrainingPlan : TenantEntity
 {
     /// <summary>Identifier of the work centre the plan covers.</summary>
     public required Guid PlantId { get; set; }

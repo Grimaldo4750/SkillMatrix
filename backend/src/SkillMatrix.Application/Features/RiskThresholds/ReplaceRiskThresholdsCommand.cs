@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.RiskThresholds;
 
@@ -8,4 +9,4 @@ namespace SkillMatrix.Application.Features.RiskThresholds;
 /// </summary>
 /// <param name="Thresholds">The bands that replace the current set.</param>
 public sealed record ReplaceRiskThresholdsCommand(IReadOnlyList<RiskThresholdInput> Thresholds)
-    : ICommand<IReadOnlyList<RiskThresholdResult>>;
+    : ICommand<IReadOnlyList<RiskThresholdResult>>, ITenantScopedRequest;

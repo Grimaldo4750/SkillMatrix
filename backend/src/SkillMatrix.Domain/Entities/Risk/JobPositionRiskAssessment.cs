@@ -9,7 +9,7 @@ namespace SkillMatrix.Domain.Entities.Risk;
 /// than recomputed, so that changing the scales later cannot silently restate a past
 /// assessment. A re-assessment creates a new record instead of editing this one.
 /// </summary>
-public sealed class JobPositionRiskAssessment : Entity
+public sealed class JobPositionRiskAssessment : TenantEntity
 {
     /// <summary>Identifier of the assessed job position level.</summary>
     public required Guid JobPositionLevelId { get; set; }

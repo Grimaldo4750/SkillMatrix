@@ -1,12 +1,16 @@
 using System.Net;
 using System.Net.Http.Json;
 using Shouldly;
+using SkillMatrix.Api.Contracts.Identity;
 using SkillMatrix.Application.Features.Identity;
 using Xunit;
 
 namespace SkillMatrix.IntegrationTests;
 
-/// <summary>Covers the simulated identity scaffold end to end: token resolution and scope enforcement.</summary>
+/// <summary>
+/// Covers identity end to end: token acceptance and refusal, capability enforcement, and the
+/// preserved version 1 profile alongside the current version 2 one.
+/// </summary>
 public sealed class IdentityEndToEndTests : EndToEndTestBase
 {
     /// <summary>Creates the test class over the shared in-process host.</summary>
@@ -20,38 +24,71 @@ public sealed class IdentityEndToEndTests : EndToEndTestBase
     {
         using var client = CreateClient(token: null);
 
-        var response = await client.GetAsync("/api/v1/me", TestContext.Current.CancellationToken);
+        var response = await client.GetAsync("/api/v2/me", TestContext.Current.CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
     }
 
     [Fact]
-    public async Task Me_with_an_unknown_token_is_unauthenticated()
+    public async Task Me_with_an_unrecognized_token_is_unauthenticated()
     {
-        using var client = CreateClient("not-a-configured-token");
+        using var client = CreateClient("not-a-recognized-token");
 
-        var response = await client.GetAsync("/api/v1/me", TestContext.Current.CancellationToken);
+        var response = await client.GetAsync("/api/v2/me", TestContext.Current.CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
     }
 
     [Fact]
-    public async Task Me_with_the_system_admin_token_returns_every_scope()
+    public async Task Me_reads_every_capability_out_of_the_repeated_permission_claims()
+    {
+        using var client = CreateClient(TestWebApplicationFactory.SystemAdminToken);
+
+        var response = await client.GetAsync("/api/v2/me", TestContext.Current.CancellationToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var envelope = await ReadEnvelopeAsync<CurrentUserResult>(response, TestContext.Current.CancellationToken);
+        envelope.Data.ShouldNotBeNull();
+        envelope.Data.UserId.ShouldBe(TestPrincipals.SystemAdmin.UserId);
+        envelope.Data.TenantId.ShouldBe(TestPrincipals.PrimaryTenantId);
+        envelope.Data.IsGlobalAdministrator.ShouldBeFalse();
+        envelope.Data.Capabilities.ShouldContain("org.write");
+        envelope.Data.Capabilities.ShouldContain("self.read");
+    }
+
+    [Fact]
+    public async Task Me_reports_no_employee_for_an_account_linked_to_none()
+    {
+        using var client = CreateClient(TestWebApplicationFactory.EmployeeToken);
+
+        var response = await client.GetAsync("/api/v2/me", TestContext.Current.CancellationToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var envelope = await ReadEnvelopeAsync<CurrentUserResult>(response, TestContext.Current.CancellationToken);
+        envelope.Data.ShouldNotBeNull();
+        envelope.Data.EmployeeId.ShouldBeNull();
+        envelope.Data.Department.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task Version_one_of_me_still_serves_its_original_field_set()
     {
         using var client = CreateClient(TestWebApplicationFactory.SystemAdminToken);
 
         var response = await client.GetAsync("/api/v1/me", TestContext.Current.CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
-        var envelope = await ReadEnvelopeAsync<CurrentUserResult>(response, TestContext.Current.CancellationToken);
+        var envelope = await ReadEnvelopeAsync<CurrentUserV1Response>(response, TestContext.Current.CancellationToken);
         envelope.Data.ShouldNotBeNull();
-        envelope.Data.UserId.ShouldBe("test-system-admin-001");
-        envelope.Data.IsSimulated.ShouldBeTrue();
-        envelope.Data.Scopes.ShouldContain("org:write");
+        envelope.Data.UserId.ShouldBe(TestPrincipals.SystemAdmin.UserId);
+        envelope.Data.Department.ShouldBe(string.Empty);
+        envelope.Data.EmployeeId.ShouldBeNull();
+        envelope.Data.IsSimulated.ShouldBeFalse();
+        envelope.Data.Scopes.ShouldContain("org.write");
     }
 
     [Fact]
-    public async Task Employee_token_attempting_a_system_admin_only_write_is_forbidden()
+    public async Task A_caller_without_the_write_capability_is_forbidden()
     {
         using var client = CreateClient(TestWebApplicationFactory.EmployeeToken);
 

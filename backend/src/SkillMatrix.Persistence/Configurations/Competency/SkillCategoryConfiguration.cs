@@ -20,6 +20,6 @@ public sealed class SkillCategoryConfiguration : EntityConfiguration<SkillCatego
         builder.Property(category => category.Name).IsRequired().HasMaxLength(NameLength);
         builder.Property(category => category.Description).HasMaxLength(DescriptionLength);
 
-        builder.HasIndex(category => category.Code).IsUnique();
+        builder.HasIndex("TenantId", "Code").IsUnique();
     }
 }

@@ -1,31 +1,39 @@
 namespace SkillMatrix.Application.Common.Abstractions;
 
 /// <summary>
-/// The caller of the current operation. Identity is owned by the identity provider, so this
-/// abstraction is the only way the application learns who is acting, and nothing about the
-/// caller is persisted as a user record.
+/// The caller of the current operation, as the identity provider describes them. Identity is
+/// owned by the provider, so this abstraction is the only way the application learns who is
+/// acting, and nothing about the caller is persisted as a user record.
+///
+/// Everything here comes from the presented token. The caller's employee record deliberately
+/// does not: it is data rather than identity, it may not exist at all, and resolving it costs a
+/// database read that the great majority of requests never need.
 /// </summary>
 public interface ICurrentUser
 {
     /// <summary>Identifier of the caller as issued by the identity provider.</summary>
     string UserId { get; }
 
-    /// <summary>Name shown for the caller, as observed during this operation.</summary>
+    /// <summary>Name shown for the caller, as the identity provider reports it.</summary>
     string DisplayName { get; }
 
-    /// <summary>Organizational unit reported for the caller.</summary>
-    string Department { get; }
+    /// <summary>Electronic mail address the identity provider holds for the caller.</summary>
+    string Email { get; }
 
     /// <summary>
-    /// Identifier of the employee record this caller represents, where the simulated identity
-    /// configuration links one. Present for a caller who should be able to read their own
-    /// employee record under <c>self:read</c>; absent for a caller with no such link, including
-    /// every role bundle above <c>Employee</c> unless it is deliberately configured.
+    /// Organization the caller acts within, or <see langword="null" /> when none was resolved —
+    /// which happens only for a global administrator who nominated no organization.
     /// </summary>
-    Guid? EmployeeId { get; }
+    Guid? TenantId { get; }
 
-    /// <summary>Scopes the caller presented.</summary>
-    IReadOnlyCollection<string> Scopes { get; }
+    /// <summary>
+    /// Indicates whether the caller may act across organizations. It selects which organization
+    /// a request runs in and never grants a capability of its own.
+    /// </summary>
+    bool IsGlobalAdministrator { get; }
+
+    /// <summary>Capabilities the presented token grants, expanded by the provider from the caller's roles.</summary>
+    IReadOnlyCollection<string> Capabilities { get; }
 
     /// <summary>Indicates whether a caller identity was presented at all.</summary>
     bool IsAuthenticated { get; }

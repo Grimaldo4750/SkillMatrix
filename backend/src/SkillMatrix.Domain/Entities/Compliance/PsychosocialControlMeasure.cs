@@ -6,7 +6,7 @@ using SkillMatrix.Domain.Enums;
 namespace SkillMatrix.Domain.Entities.Compliance;
 
 /// <summary>A control measure adopted in response to an identified psychosocial risk.</summary>
-public sealed class PsychosocialControlMeasure : Entity
+public sealed class PsychosocialControlMeasure : TenantEntity
 {
     /// <summary>Identifier of the campaign that prompted the measure.</summary>
     public required Guid PsychosocialCampaignId { get; set; }

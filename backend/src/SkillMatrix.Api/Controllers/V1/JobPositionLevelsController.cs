@@ -23,7 +23,7 @@ public sealed class JobPositionLevelsController : ApiControllerBase
 
     /// <summary>Lists the levels of a job position.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.OrganizationRead)]
+    [Authorize(Policy = Capabilities.OrganizationRead)]
     public async Task<IActionResult> ListAsync(
         Guid jobPositionId,
         [FromQuery] int pageIndex = 0,
@@ -44,7 +44,7 @@ public sealed class JobPositionLevelsController : ApiControllerBase
 
     /// <summary>Reads one job position level.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.OrganizationRead)]
+    [Authorize(Policy = Capabilities.OrganizationRead)]
     public async Task<IActionResult> GetByIdAsync(Guid jobPositionId, Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetJobPositionLevelByIdQuery(id), cancellationToken);
@@ -54,7 +54,7 @@ public sealed class JobPositionLevelsController : ApiControllerBase
 
     /// <summary>Adds a level to the job position.</summary>
     [HttpPost]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> CreateAsync(
         Guid jobPositionId,
         [FromBody] CreateJobPositionLevelRequest request,
@@ -68,7 +68,7 @@ public sealed class JobPositionLevelsController : ApiControllerBase
 
     /// <summary>Replaces the writable fields of a job position level.</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid jobPositionId,
         Guid id,
@@ -85,7 +85,7 @@ public sealed class JobPositionLevelsController : ApiControllerBase
 
     /// <summary>Deactivates a job position level. The row is never removed.</summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid jobPositionId,
         Guid id,
@@ -100,7 +100,7 @@ public sealed class JobPositionLevelsController : ApiControllerBase
 
     /// <summary>Restores a deactivated job position level.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid jobPositionId,
         Guid id,
@@ -115,7 +115,7 @@ public sealed class JobPositionLevelsController : ApiControllerBase
 
     /// <summary>Removes a level that nothing references. The row version travels in <c>If-Match</c>.</summary>
     [HttpDelete("{id:guid}")]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> DeleteAsync(Guid jobPositionId, Guid id, CancellationToken cancellationToken)
     {
         var rowVersion = IfMatchRowVersion.Require(Request);

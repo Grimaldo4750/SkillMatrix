@@ -7,7 +7,7 @@ namespace SkillMatrix.Domain.Entities.Risk;
 /// whole: it must cover every score from one to twenty-five exactly once, which is why it is
 /// replaced atomically rather than edited row by row.
 /// </summary>
-public sealed class RiskThreshold : Entity
+public sealed class RiskThreshold : TenantEntity
 {
     /// <summary>Lowest score the band covers.</summary>
     public required int MinimumScore { get; set; }

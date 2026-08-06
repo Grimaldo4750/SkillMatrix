@@ -23,7 +23,7 @@ public sealed class DepartmentsController : ApiControllerBase
 
     /// <summary>Lists departments, optionally restricted to one area.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.OrganizationRead)]
+    [Authorize(Policy = Capabilities.OrganizationRead)]
     public async Task<IActionResult> ListAsync(
         [FromQuery] int pageIndex = 0,
         [FromQuery] int pageSize = 50,
@@ -42,7 +42,7 @@ public sealed class DepartmentsController : ApiControllerBase
 
     /// <summary>Reads one department.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.OrganizationRead)]
+    [Authorize(Policy = Capabilities.OrganizationRead)]
     public async Task<IActionResult> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetDepartmentByIdQuery(id), cancellationToken);
@@ -52,7 +52,7 @@ public sealed class DepartmentsController : ApiControllerBase
 
     /// <summary>Creates a department.</summary>
     [HttpPost]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> CreateAsync(
         [FromBody] CreateDepartmentRequest request,
         CancellationToken cancellationToken)
@@ -65,7 +65,7 @@ public sealed class DepartmentsController : ApiControllerBase
 
     /// <summary>Replaces the writable fields of a department.</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid id,
         [FromBody] UpdateDepartmentRequest request,
@@ -81,7 +81,7 @@ public sealed class DepartmentsController : ApiControllerBase
 
     /// <summary>Deactivates a department. The row is never removed.</summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -95,7 +95,7 @@ public sealed class DepartmentsController : ApiControllerBase
 
     /// <summary>Restores a deactivated department.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -109,7 +109,7 @@ public sealed class DepartmentsController : ApiControllerBase
 
     /// <summary>Removes a department that nothing references. The row version travels in <c>If-Match</c>.</summary>
     [HttpDelete("{id:guid}")]
-    [Authorize(Policy = Scopes.OrganizationWrite)]
+    [Authorize(Policy = Capabilities.OrganizationWrite)]
     public async Task<IActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {
         var rowVersion = IfMatchRowVersion.Require(Request);

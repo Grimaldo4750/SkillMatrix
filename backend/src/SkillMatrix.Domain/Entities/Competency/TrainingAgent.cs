@@ -10,7 +10,7 @@ namespace SkillMatrix.Domain.Entities.Competency;
 /// current labour-authority registration, and a lapsed registration bars it from new sessions
 /// while leaving it attached to the certificates it already issued.
 /// </summary>
-public sealed class TrainingAgent : Entity
+public sealed class TrainingAgent : TenantEntity
 {
     /// <summary>Whether the agent is internal to the company or contracted.</summary>
     public required TrainingAgentKind Kind { get; set; }

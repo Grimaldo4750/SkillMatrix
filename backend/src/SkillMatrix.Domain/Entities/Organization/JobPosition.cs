@@ -3,7 +3,7 @@ using SkillMatrix.Domain.Common;
 namespace SkillMatrix.Domain.Entities.Organization;
 
 /// <summary>A role definition owned by a department, holding one or more internal levels.</summary>
-public sealed class JobPosition : Entity
+public sealed class JobPosition : TenantEntity
 {
     /// <summary>Identifier of the department the job position belongs to.</summary>
     public required Guid DepartmentId { get; set; }

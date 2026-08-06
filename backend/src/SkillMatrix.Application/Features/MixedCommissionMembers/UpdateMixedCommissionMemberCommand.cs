@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.MixedCommissionMembers;
 
@@ -19,4 +20,4 @@ public sealed record UpdateMixedCommissionMemberCommand(
     string Position,
     DateOnly MemberFrom,
     DateOnly? MemberTo,
-    byte[] RowVersion) : ICommand<MixedCommissionMemberResult>;
+    byte[] RowVersion) : ICommand<MixedCommissionMemberResult>, ITenantScopedRequest;

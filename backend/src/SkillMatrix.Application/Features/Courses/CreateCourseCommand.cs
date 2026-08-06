@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Courses;
 
@@ -21,4 +22,4 @@ public sealed record CreateCourseCommand(
     Guid ThematicAreaId,
     Guid SpecificOccupationId,
     bool IsLegallyMandatory,
-    int? ValidityMonths) : ICommand<CourseResult>;
+    int? ValidityMonths) : ICommand<CourseResult>, ITenantScopedRequest;

@@ -8,7 +8,7 @@ namespace SkillMatrix.Domain.Entities.Organization;
 /// certificate it issues. Headcount thresholds measured against a plant determine which
 /// psychosocial-risk and mixed-commission obligations apply to it.
 /// </summary>
-public sealed class Plant : Entity
+public sealed class Plant : TenantEntity
 {
     /// <summary>Short code that identifies the plant, unique across all plants.</summary>
     public required string Code { get; set; }

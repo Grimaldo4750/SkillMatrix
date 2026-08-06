@@ -7,7 +7,7 @@ namespace SkillMatrix.Domain.Entities.Organization;
 /// target a promotion is evaluated against: the next level is the one with the next-highest
 /// ordinal in the same job position.
 /// </summary>
-public sealed class JobPositionLevel : Entity
+public sealed class JobPositionLevel : TenantEntity
 {
     /// <summary>Identifier of the job position the level belongs to.</summary>
     public required Guid JobPositionId { get; set; }

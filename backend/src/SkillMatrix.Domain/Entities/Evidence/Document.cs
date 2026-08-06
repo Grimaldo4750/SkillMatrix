@@ -8,7 +8,7 @@ namespace SkillMatrix.Domain.Entities.Evidence;
 /// correction attaches a new one that names the document it supersedes. Who uploaded it and
 /// when is answered by the audit trail, not by columns here.
 /// </summary>
-public sealed class Document : Entity
+public sealed class Document : TenantEntity
 {
     /// <summary>Identifier of the classification the document falls under.</summary>
     public required Guid DocumentTypeId { get; set; }

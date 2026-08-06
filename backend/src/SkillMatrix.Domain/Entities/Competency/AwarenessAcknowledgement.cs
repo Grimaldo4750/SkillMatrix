@@ -5,7 +5,7 @@ using SkillMatrix.Domain.Entities.People;
 namespace SkillMatrix.Domain.Entities.Competency;
 
 /// <summary>A dated acknowledgement that a worker was made aware of a topic.</summary>
-public sealed class AwarenessAcknowledgement : Entity
+public sealed class AwarenessAcknowledgement : TenantEntity
 {
     /// <summary>Identifier of the topic acknowledged.</summary>
     public required Guid AwarenessTopicId { get; set; }

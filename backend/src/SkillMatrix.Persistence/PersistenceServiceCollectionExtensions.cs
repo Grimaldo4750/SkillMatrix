@@ -64,6 +64,7 @@ public static class PersistenceServiceCollectionExtensions
 
         services.AddScoped<Domain.Repositories.People.IEmployeeRepository, Repositories.People.EmployeeRepository>();
         services.AddScoped<IEmployeeAssignmentRepository, Repositories.People.EmployeeAssignmentRepository>();
+        services.AddScoped<IEmployeeIdentityRepository, Repositories.People.EmployeeIdentityRepository>();
 
         services.AddScoped<ISkillCategoryRepository, SkillCategoryRepository>();
         services.AddScoped<ISkillRepository, SkillRepository>();

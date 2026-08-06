@@ -25,6 +25,6 @@ public sealed class AwarenessTopicConfiguration : EntityConfiguration<AwarenessT
             .WithMany()
             .UsingEntity(join => join.ToTable("AwarenessTopicJobPositions", Schema));
 
-        builder.HasIndex(topic => topic.Code).IsUnique();
+        builder.HasIndex("TenantId", "Code").IsUnique();
     }
 }

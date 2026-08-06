@@ -8,4 +8,4 @@ namespace SkillMatrix.Application.Features.JobPositionLevels;
 /// <param name="Reason">Why the level is being reactivated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record ActivateJobPositionLevelCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<JobPositionLevelResult>, IReasonedCommand;
+    : ICommand<JobPositionLevelResult>, IReasonedCommand, ITenantScopedRequest;

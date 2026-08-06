@@ -5,7 +5,7 @@ using SkillMatrix.Domain.Enums;
 namespace SkillMatrix.Domain.Entities.Compliance;
 
 /// <summary>A member of a mixed commission, representing either the employer or the workers.</summary>
-public sealed class MixedCommissionMember : Entity
+public sealed class MixedCommissionMember : TenantEntity
 {
     /// <summary>Identifier of the commission served.</summary>
     public required Guid MixedCommissionId { get; set; }

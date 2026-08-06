@@ -8,7 +8,7 @@ namespace SkillMatrix.Domain.Entities.Compliance;
 /// The periodic list of labour skill certificates issued by a work centre, filed with the
 /// labour authority. Once submitted it is a legal filing and is no longer modifiable.
 /// </summary>
-public sealed class ComplianceReport : Entity
+public sealed class ComplianceReport : TenantEntity
 {
     /// <summary>Identifier of the reporting work centre.</summary>
     public required Guid PlantId { get; set; }

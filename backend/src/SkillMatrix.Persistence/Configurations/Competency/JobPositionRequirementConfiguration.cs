@@ -29,7 +29,8 @@ public sealed class JobPositionRequirementConfiguration : EntityConfiguration<Jo
             .HasForeignKey(requirement => requirement.SkillId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(requirement => new { requirement.JobPositionLevelId, requirement.SkillId })
+        builder
+            .HasIndex("TenantId", "JobPositionLevelId", "SkillId")
             .IsUnique();
     }
 }

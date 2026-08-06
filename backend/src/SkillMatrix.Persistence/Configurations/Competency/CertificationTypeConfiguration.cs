@@ -21,6 +21,6 @@ public sealed class CertificationTypeConfiguration : EntityConfiguration<Certifi
         builder.Property(type => type.IssuerCategory).IsRequired();
         builder.Property(type => type.RequiresDocument).IsRequired();
 
-        builder.HasIndex(type => type.Code).IsUnique();
+        builder.HasIndex("TenantId", "Code").IsUnique();
     }
 }

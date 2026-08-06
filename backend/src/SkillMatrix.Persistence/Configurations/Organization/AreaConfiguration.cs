@@ -25,6 +25,6 @@ public sealed class AreaConfiguration : EntityConfiguration<Area>
             .HasForeignKey(area => area.PlantId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(area => new { area.PlantId, area.Code }).IsUnique();
+        builder.HasIndex("TenantId", "PlantId", "Code").IsUnique();
     }
 }

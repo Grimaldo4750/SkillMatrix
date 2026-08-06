@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.SkillCategories;
 
@@ -7,4 +8,4 @@ namespace SkillMatrix.Application.Features.SkillCategories;
 /// <param name="Name">Common name of the category.</param>
 /// <param name="Description">Optional explanation of what the category groups.</param>
 public sealed record CreateSkillCategoryCommand(string Code, string Name, string? Description)
-    : ICommand<SkillCategoryResult>;
+    : ICommand<SkillCategoryResult>, ITenantScopedRequest;

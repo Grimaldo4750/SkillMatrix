@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
@@ -10,30 +12,38 @@ using SkillMatrix.Persistence;
 namespace SkillMatrix.IntegrationTests;
 
 /// <summary>
-/// Hosts the real API in-process for the end-to-end suite. The configured SQL Server database
-/// is never touched: the session is swapped for an isolated, per-factory-instance EF Core
-/// in-memory database, and the simulated identity tokens below are the only credentials the
-/// suite ever presents.
+/// Hosts the real API in-process for the end-to-end suite. The configured SQL Server database is
+/// never touched: the session is swapped for an isolated, per-factory-instance in-memory
+/// database, and the identity provider is never contacted — a local scheme mints the same claims
+/// a real token carries, so everything from authorization to tenant resolution runs unchanged.
 /// </summary>
 public sealed class TestWebApplicationFactory : WebApplicationFactory<Program>
 {
-    /// <summary>Bearer token resolving to the Employee role bundle (<c>self:read</c> only).</summary>
+    /// <summary>Bearer token for a caller who may read only their own record.</summary>
     public const string EmployeeToken = "test-employee-token";
 
-    /// <summary>Bearer token resolving to the Supervisor role bundle (read-only across catalogs).</summary>
+    /// <summary>Bearer token for a caller who may read across the catalogs but write nothing.</summary>
     public const string SupervisorToken = "test-supervisor-token";
 
-    /// <summary>Bearer token resolving to the TrainingAdmin role bundle (People/Competency/Compliance write).</summary>
+    /// <summary>Bearer token for a caller who may administer people, competency, and compliance.</summary>
     public const string TrainingAdminToken = "test-training-admin-token";
 
-    /// <summary>Bearer token resolving to the SystemAdmin role bundle (every scope).</summary>
+    /// <summary>Bearer token for a caller holding every capability within one organization.</summary>
     public const string SystemAdminToken = "test-system-admin-token";
+
+    /// <summary>Bearer token for a caller who may also act across organizations.</summary>
+    public const string GlobalAdminToken = "test-global-admin-token";
+
+    /// <summary>Bearer token for an administrator of the second organization.</summary>
+    public const string OtherTenantAdminToken = "test-other-tenant-admin-token";
 
     private readonly string databaseName = Guid.NewGuid().ToString("N");
 
     /// <inheritdoc />
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
+        ArgumentNullException.ThrowIfNull(builder);
+
         builder.UseEnvironment("Testing");
 
         builder.ConfigureAppConfiguration((_, configuration) =>
@@ -41,51 +51,15 @@ public sealed class TestWebApplicationFactory : WebApplicationFactory<Program>
             configuration.AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["ConnectionStrings:SkillMatrix"] = "Server=(unused);Database=(unused);Trusted_Connection=True;",
-                ["SimulatedIdentity:Enabled"] = "true",
-                ["SimulatedIdentity:Tokens:0:Token"] = EmployeeToken,
-                ["SimulatedIdentity:Tokens:0:UserId"] = "test-employee-001",
-                ["SimulatedIdentity:Tokens:0:DisplayName"] = "Test Employee",
-                ["SimulatedIdentity:Tokens:0:Department"] = "Assembly",
-                ["SimulatedIdentity:Tokens:0:Scopes:0"] = "self:read",
-                ["SimulatedIdentity:Tokens:1:Token"] = SupervisorToken,
-                ["SimulatedIdentity:Tokens:1:UserId"] = "test-supervisor-001",
-                ["SimulatedIdentity:Tokens:1:DisplayName"] = "Test Supervisor",
-                ["SimulatedIdentity:Tokens:1:Department"] = "Production",
-                ["SimulatedIdentity:Tokens:1:Scopes:0"] = "self:read",
-                ["SimulatedIdentity:Tokens:1:Scopes:1"] = "org:read",
-                ["SimulatedIdentity:Tokens:1:Scopes:2"] = "people:read",
-                ["SimulatedIdentity:Tokens:1:Scopes:3"] = "competency:read",
-                ["SimulatedIdentity:Tokens:1:Scopes:4"] = "compliance:read",
-                ["SimulatedIdentity:Tokens:1:Scopes:5"] = "risk:read",
-                ["SimulatedIdentity:Tokens:2:Token"] = TrainingAdminToken,
-                ["SimulatedIdentity:Tokens:2:UserId"] = "test-training-admin-001",
-                ["SimulatedIdentity:Tokens:2:DisplayName"] = "Test Training Administrator",
-                ["SimulatedIdentity:Tokens:2:Department"] = "Human Resources",
-                ["SimulatedIdentity:Tokens:2:Scopes:0"] = "self:read",
-                ["SimulatedIdentity:Tokens:2:Scopes:1"] = "org:read",
-                ["SimulatedIdentity:Tokens:2:Scopes:2"] = "people:read",
-                ["SimulatedIdentity:Tokens:2:Scopes:3"] = "people:write",
-                ["SimulatedIdentity:Tokens:2:Scopes:4"] = "competency:read",
-                ["SimulatedIdentity:Tokens:2:Scopes:5"] = "competency:write",
-                ["SimulatedIdentity:Tokens:2:Scopes:6"] = "compliance:read",
-                ["SimulatedIdentity:Tokens:2:Scopes:7"] = "compliance:write",
-                ["SimulatedIdentity:Tokens:2:Scopes:8"] = "risk:read",
-                ["SimulatedIdentity:Tokens:3:Token"] = SystemAdminToken,
-                ["SimulatedIdentity:Tokens:3:UserId"] = "test-system-admin-001",
-                ["SimulatedIdentity:Tokens:3:DisplayName"] = "Test System Administrator",
-                ["SimulatedIdentity:Tokens:3:Department"] = "Information Technology",
-                ["SimulatedIdentity:Tokens:3:Scopes:0"] = "self:read",
-                ["SimulatedIdentity:Tokens:3:Scopes:1"] = "org:read",
-                ["SimulatedIdentity:Tokens:3:Scopes:2"] = "org:write",
-                ["SimulatedIdentity:Tokens:3:Scopes:3"] = "people:read",
-                ["SimulatedIdentity:Tokens:3:Scopes:4"] = "people:write",
-                ["SimulatedIdentity:Tokens:3:Scopes:5"] = "competency:read",
-                ["SimulatedIdentity:Tokens:3:Scopes:6"] = "competency:write",
-                ["SimulatedIdentity:Tokens:3:Scopes:7"] = "compliance:read",
-                ["SimulatedIdentity:Tokens:3:Scopes:8"] = "compliance:write",
-                ["SimulatedIdentity:Tokens:3:Scopes:9"] = "risk:read",
-                ["SimulatedIdentity:Tokens:3:Scopes:10"] = "risk:write",
-                ["SimulatedIdentity:Tokens:3:Scopes:11"] = "audit:read",
+
+                // Satisfies startup validation only. No request ever reaches this address,
+                // because the authentication scheme below replaces the bearer handler outright.
+                ["Gatekeeper:Authority"] = "https://identity.invalid",
+                ["Gatekeeper:Audience"] = "skillmatrix",
+                // Enabled to satisfy the startup guard, which refuses a fail-open audience
+                // outside development. It has no effect here: the scheme registered below
+                // replaces the bearer handler, so no audience is ever checked.
+                ["Gatekeeper:ValidateAudience"] = "true",
             });
         });
 
@@ -100,6 +74,12 @@ public sealed class TestWebApplicationFactory : WebApplicationFactory<Program>
             }
 
             services.AddDbContext<SkillMatrixDbContext>(options => options.UseInMemoryDatabase(databaseName));
+
+            services
+                .AddAuthentication(TestTokenAuthenticationHandler.SchemeName)
+                .AddScheme<AuthenticationSchemeOptions, TestTokenAuthenticationHandler>(
+                    TestTokenAuthenticationHandler.SchemeName,
+                    _ => { });
         });
     }
 }

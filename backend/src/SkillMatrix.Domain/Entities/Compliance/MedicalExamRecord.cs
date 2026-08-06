@@ -8,7 +8,7 @@ namespace SkillMatrix.Domain.Entities.Compliance;
 /// A medical examination performed on a worker in connection with psychosocial risk, which the
 /// official standard requires the work centre to keep a record of. Confidential to the subject.
 /// </summary>
-public sealed class MedicalExamRecord : Entity
+public sealed class MedicalExamRecord : TenantEntity
 {
     /// <summary>Identifier of the examined worker.</summary>
     public required Guid EmployeeId { get; set; }

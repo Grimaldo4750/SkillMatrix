@@ -23,7 +23,7 @@ public sealed class TrainingAgentsController : ApiControllerBase
 
     /// <summary>Lists training agents.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> ListAsync(
         [FromQuery] int pageIndex = 0,
         [FromQuery] int pageSize = 50,
@@ -41,7 +41,7 @@ public sealed class TrainingAgentsController : ApiControllerBase
 
     /// <summary>Reads one training agent.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetTrainingAgentByIdQuery(id), cancellationToken);
@@ -51,7 +51,7 @@ public sealed class TrainingAgentsController : ApiControllerBase
 
     /// <summary>Registers a training agent.</summary>
     [HttpPost]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> CreateAsync(
         [FromBody] CreateTrainingAgentRequest request,
         CancellationToken cancellationToken)
@@ -71,7 +71,7 @@ public sealed class TrainingAgentsController : ApiControllerBase
 
     /// <summary>Replaces the writable fields of a training agent.</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid id,
         [FromBody] UpdateTrainingAgentRequest request,
@@ -94,7 +94,7 @@ public sealed class TrainingAgentsController : ApiControllerBase
 
     /// <summary>Deactivates a training agent. The row is never removed.</summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -108,7 +108,7 @@ public sealed class TrainingAgentsController : ApiControllerBase
 
     /// <summary>Restores a deactivated training agent.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -122,7 +122,7 @@ public sealed class TrainingAgentsController : ApiControllerBase
 
     /// <summary>Removes a training agent that nothing references. The row version travels in <c>If-Match</c>.</summary>
     [HttpDelete("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {
         var rowVersion = IfMatchRowVersion.Require(Request);

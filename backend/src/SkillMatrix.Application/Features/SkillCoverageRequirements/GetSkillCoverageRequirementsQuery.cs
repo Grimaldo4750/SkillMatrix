@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 using SkillMatrix.Application.Common.Responses;
 
 namespace SkillMatrix.Application.Features.SkillCoverageRequirements;
@@ -18,4 +19,4 @@ public sealed record GetSkillCoverageRequirementsQuery(
     string? Search,
     bool? IsActive,
     string? SortBy,
-    bool SortDescending) : IQuery<PagedPayload<SkillCoverageRequirementResult>>;
+    bool SortDescending) : IQuery<PagedPayload<SkillCoverageRequirementResult>>, ITenantScopedRequest;

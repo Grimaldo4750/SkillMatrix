@@ -1,13 +1,16 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SkillMatrix.Domain.Entities.Risk;
-using SkillMatrix.Persistence.Seed;
 
 namespace SkillMatrix.Persistence.Configurations.Risk;
 
 /// <summary>
-/// Maps the impact scale, seeded via <c>HasData</c> and following the same fixed-size rule as
-/// probability.
+/// Maps the impact scale, following the same fixed-size rule as probability.
+///
+/// The scale belongs to one organization, so its five rows are created when an organization is
+/// provisioned rather than baked into a migration. Seeded rows carry fixed identifiers by
+/// necessity, and a fixed identifier can belong to only one organization — every organization
+/// after the first would have received an empty scale it has no use case to populate.
 /// </summary>
 public sealed class RiskImpactLevelConfiguration : EntityConfiguration<RiskImpactLevel>
 {
@@ -25,16 +28,7 @@ public sealed class RiskImpactLevelConfiguration : EntityConfiguration<RiskImpac
         builder.Property(level => level.Description).HasMaxLength(DescriptionLength);
         builder.Property(level => level.ColorToken).IsRequired().HasMaxLength(CodeLength);
 
-        builder.HasIndex(level => level.Value).IsUnique();
+        builder.HasIndex("TenantId", "Value").IsUnique();
 
-        builder.HasData(RiskScaleSeedData.ImpactLevels.Select(seed => new
-        {
-            seed.Id,
-            seed.Value,
-            seed.Name,
-            seed.ColorToken,
-            IsActive = true,
-            CreatedOn = RiskScaleSeedData.SeededOn,
-        }));
     }
 }

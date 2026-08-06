@@ -13,4 +13,4 @@ namespace SkillMatrix.Application.Features.Employees;
 /// <param name="Reason">Why the employee is being terminated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record TerminateEmployeeCommand(Guid Id, DateOnly TerminationDate, string Reason, byte[] RowVersion)
-    : ICommand<EmployeeResult>, IReasonedCommand;
+    : ICommand<EmployeeResult>, IReasonedCommand, ITenantScopedRequest;

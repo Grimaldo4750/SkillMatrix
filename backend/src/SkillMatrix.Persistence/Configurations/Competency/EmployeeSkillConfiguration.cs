@@ -39,6 +39,6 @@ public sealed class EmployeeSkillConfiguration : EntityConfiguration<EmployeeSki
             .HasForeignKey(employeeSkill => employeeSkill.LastEvaluatedByEmployeeId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(employeeSkill => new { employeeSkill.EmployeeId, employeeSkill.SkillId }).IsUnique();
+        builder.HasIndex("TenantId", "EmployeeId", "SkillId").IsUnique();
     }
 }

@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.JobPositionRequirements;
 
@@ -11,4 +12,4 @@ public sealed record CreateJobPositionRequirementCommand(
     Guid JobPositionLevelId,
     Guid SkillId,
     string MinimumProficiency,
-    bool IsMandatory) : ICommand<JobPositionRequirementResult>;
+    bool IsMandatory) : ICommand<JobPositionRequirementResult>, ITenantScopedRequest;

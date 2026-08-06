@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.ProductionLines;
 
@@ -8,4 +9,4 @@ namespace SkillMatrix.Application.Features.ProductionLines;
 /// <param name="Name">Common name of the line.</param>
 /// <param name="Description">Optional explanation of what the line produces.</param>
 public sealed record CreateProductionLineCommand(Guid DepartmentId, string Code, string Name, string? Description)
-    : ICommand<ProductionLineResult>;
+    : ICommand<ProductionLineResult>, ITenantScopedRequest;

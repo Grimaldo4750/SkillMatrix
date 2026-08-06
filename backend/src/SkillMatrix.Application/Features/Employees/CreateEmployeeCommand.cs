@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Employees;
 
@@ -29,4 +30,4 @@ public sealed record CreateEmployeeCommand(
     string? CorporateEmail,
     Guid JobPositionLevelId,
     Guid ProductionLineId,
-    Guid ShiftId) : ICommand<EmployeeResult>;
+    Guid ShiftId) : ICommand<EmployeeResult>, ITenantScopedRequest;

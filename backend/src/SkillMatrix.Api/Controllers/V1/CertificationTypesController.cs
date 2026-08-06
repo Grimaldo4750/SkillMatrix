@@ -23,7 +23,7 @@ public sealed class CertificationTypesController : ApiControllerBase
 
     /// <summary>Lists certification types.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> ListAsync(
         [FromQuery] int pageIndex = 0,
         [FromQuery] int pageSize = 50,
@@ -41,7 +41,7 @@ public sealed class CertificationTypesController : ApiControllerBase
 
     /// <summary>Reads one certification type.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetCertificationTypeByIdQuery(id), cancellationToken);
@@ -51,7 +51,7 @@ public sealed class CertificationTypesController : ApiControllerBase
 
     /// <summary>Creates a certification type.</summary>
     [HttpPost]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> CreateAsync(
         [FromBody] CreateCertificationTypeRequest request,
         CancellationToken cancellationToken)
@@ -66,7 +66,7 @@ public sealed class CertificationTypesController : ApiControllerBase
 
     /// <summary>Replaces the writable fields of a certification type.</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid id,
         [FromBody] UpdateCertificationTypeRequest request,
@@ -83,7 +83,7 @@ public sealed class CertificationTypesController : ApiControllerBase
 
     /// <summary>Deactivates a certification type. The row is never removed.</summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -97,7 +97,7 @@ public sealed class CertificationTypesController : ApiControllerBase
 
     /// <summary>Restores a deactivated certification type.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -111,7 +111,7 @@ public sealed class CertificationTypesController : ApiControllerBase
 
     /// <summary>Removes a certification type that nothing references. The row version travels in <c>If-Match</c>.</summary>
     [HttpDelete("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {
         var rowVersion = IfMatchRowVersion.Require(Request);

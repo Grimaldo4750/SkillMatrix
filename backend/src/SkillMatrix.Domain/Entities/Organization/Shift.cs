@@ -3,7 +3,7 @@ using SkillMatrix.Domain.Common;
 namespace SkillMatrix.Domain.Entities.Organization;
 
 /// <summary>A working schedule operated at a plant, against which coverage is measured.</summary>
-public sealed class Shift : Entity
+public sealed class Shift : TenantEntity
 {
     /// <summary>Identifier of the plant the shift is operated at.</summary>
     public required Guid PlantId { get; set; }

@@ -9,7 +9,7 @@ namespace SkillMatrix.Domain.Entities.Competency;
 /// production line and shift. The gap between this minimum and the qualified headcount is the
 /// coverage risk of a critical skill.
 /// </summary>
-public sealed class SkillCoverageRequirement : Entity
+public sealed class SkillCoverageRequirement : TenantEntity
 {
     /// <summary>Identifier of the skill the requirement constrains.</summary>
     public required Guid SkillId { get; set; }

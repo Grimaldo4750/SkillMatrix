@@ -2,6 +2,7 @@ using System.Reflection;
 using FluentValidation;
 using Mediator;
 using Microsoft.Extensions.DependencyInjection;
+using SkillMatrix.Application.Common.Abstractions;
 using SkillMatrix.Application.Common.Behaviors;
 using SkillMatrix.Application.Common.Mapping;
 
@@ -31,12 +32,16 @@ public static class ApplicationServiceCollectionExtensions
 
         MappingConfiguration.Build();
 
+        services.AddScoped<ISelfAccessNarrowing, SelfAccessNarrowing>();
+
         // Registered outermost first: Logging observes every operation regardless of outcome;
-        // Validation refuses a malformed request before anything is staged; Transaction commits
-        // once the handler and the audit trail have both staged their changes; Audit runs
-        // innermost, right after the handler, so its rows are captured before Transaction
-        // commits and are never written for a request Validation already refused.
+        // Tenant validation refuses an unpartitioned request before it can read or write across
+        // organizations; Validation refuses a malformed request before anything is staged;
+        // Transaction commits once the handler and the audit trail have both staged their
+        // changes; Audit runs innermost, right after the handler, so its rows are captured before
+        // Transaction commits and are never written for a request Validation already refused.
         services.AddScoped(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>));
+        services.AddScoped(typeof(IPipelineBehavior<,>), typeof(TenantValidationBehavior<,>));
         services.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
         services.AddScoped(typeof(IPipelineBehavior<,>), typeof(TransactionBehavior<,>));
         services.AddScoped(typeof(IPipelineBehavior<,>), typeof(AuditBehavior<,>));

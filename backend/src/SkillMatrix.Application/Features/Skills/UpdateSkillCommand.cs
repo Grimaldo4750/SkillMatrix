@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Skills;
 
@@ -23,4 +24,4 @@ public sealed record UpdateSkillCommand(
     bool Expires,
     int? ValidityMonths,
     bool RequiresCertification,
-    byte[] RowVersion) : ICommand<SkillResult>;
+    byte[] RowVersion) : ICommand<SkillResult>, ITenantScopedRequest;

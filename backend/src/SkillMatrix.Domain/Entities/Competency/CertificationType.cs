@@ -4,7 +4,7 @@ using SkillMatrix.Domain.Enums;
 namespace SkillMatrix.Domain.Entities.Competency;
 
 /// <summary>A kind of certification a worker can hold, and the rules its records follow.</summary>
-public sealed class CertificationType : Entity
+public sealed class CertificationType : TenantEntity
 {
     /// <summary>Short code that identifies the type, unique across all types.</summary>
     public required string Code { get; set; }

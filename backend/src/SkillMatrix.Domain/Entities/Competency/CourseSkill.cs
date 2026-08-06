@@ -4,7 +4,7 @@ using SkillMatrix.Domain.Enums;
 namespace SkillMatrix.Domain.Entities.Competency;
 
 /// <summary>The link between a course and a skill it grants, stating the proficiency granted.</summary>
-public sealed class CourseSkill : Entity
+public sealed class CourseSkill : TenantEntity
 {
     /// <summary>Identifier of the granting course.</summary>
     public required Guid CourseId { get; set; }

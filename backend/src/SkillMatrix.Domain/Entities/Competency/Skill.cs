@@ -7,7 +7,7 @@ namespace SkillMatrix.Domain.Entities.Competency;
 /// least one coverage requirement, because the coverage risk calculation has no input without
 /// one.
 /// </summary>
-public sealed class Skill : Entity
+public sealed class Skill : TenantEntity
 {
     /// <summary>Identifier of the category the skill belongs to.</summary>
     public required Guid SkillCategoryId { get; set; }

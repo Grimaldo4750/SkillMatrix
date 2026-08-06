@@ -4,7 +4,7 @@ using SkillMatrix.Domain.Entities.People;
 namespace SkillMatrix.Domain.Entities.Competency;
 
 /// <summary>The participation of one worker in one delivered session.</summary>
-public sealed class CourseSessionAttendee : Entity
+public sealed class CourseSessionAttendee : TenantEntity
 {
     /// <summary>Identifier of the session attended.</summary>
     public required Guid CourseSessionId { get; set; }

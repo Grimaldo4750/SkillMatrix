@@ -23,7 +23,7 @@ public sealed class DocumentTypesController : ApiControllerBase
 
     /// <summary>Lists document types.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.ComplianceRead)]
+    [Authorize(Policy = Capabilities.ComplianceRead)]
     public async Task<IActionResult> ListAsync(
         [FromQuery] int pageIndex = 0,
         [FromQuery] int pageSize = 50,
@@ -41,7 +41,7 @@ public sealed class DocumentTypesController : ApiControllerBase
 
     /// <summary>Reads one document type.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.ComplianceRead)]
+    [Authorize(Policy = Capabilities.ComplianceRead)]
     public async Task<IActionResult> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetDocumentTypeByIdQuery(id), cancellationToken);
@@ -51,7 +51,7 @@ public sealed class DocumentTypesController : ApiControllerBase
 
     /// <summary>Creates a document type.</summary>
     [HttpPost]
-    [Authorize(Policy = Scopes.ComplianceWrite)]
+    [Authorize(Policy = Capabilities.ComplianceWrite)]
     public async Task<IActionResult> CreateAsync(
         [FromBody] CreateDocumentTypeRequest request,
         CancellationToken cancellationToken)
@@ -64,7 +64,7 @@ public sealed class DocumentTypesController : ApiControllerBase
 
     /// <summary>Replaces the writable fields of a document type.</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.ComplianceWrite)]
+    [Authorize(Policy = Capabilities.ComplianceWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid id,
         [FromBody] UpdateDocumentTypeRequest request,
@@ -78,7 +78,7 @@ public sealed class DocumentTypesController : ApiControllerBase
 
     /// <summary>Deactivates a document type. The row is never removed.</summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.ComplianceWrite)]
+    [Authorize(Policy = Capabilities.ComplianceWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -92,7 +92,7 @@ public sealed class DocumentTypesController : ApiControllerBase
 
     /// <summary>Restores a deactivated document type.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.ComplianceWrite)]
+    [Authorize(Policy = Capabilities.ComplianceWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -106,7 +106,7 @@ public sealed class DocumentTypesController : ApiControllerBase
 
     /// <summary>Removes a document type that nothing references. The row version travels in <c>If-Match</c>.</summary>
     [HttpDelete("{id:guid}")]
-    [Authorize(Policy = Scopes.ComplianceWrite)]
+    [Authorize(Policy = Capabilities.ComplianceWrite)]
     public async Task<IActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {
         var rowVersion = IfMatchRowVersion.Require(Request);

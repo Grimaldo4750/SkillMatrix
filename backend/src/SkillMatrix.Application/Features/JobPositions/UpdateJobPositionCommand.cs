@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.JobPositions;
 
@@ -15,4 +16,4 @@ public sealed record UpdateJobPositionCommand(
     string Code,
     string Name,
     string? Description,
-    byte[] RowVersion) : ICommand<JobPositionResult>;
+    byte[] RowVersion) : ICommand<JobPositionResult>, ITenantScopedRequest;

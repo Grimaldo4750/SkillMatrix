@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Areas;
 
@@ -8,4 +9,4 @@ namespace SkillMatrix.Application.Features.Areas;
 /// <param name="Name">Common name of the area.</param>
 /// <param name="Description">Optional explanation of what the area covers.</param>
 public sealed record CreateAreaCommand(Guid PlantId, string Code, string Name, string? Description)
-    : ICommand<AreaResult>;
+    : ICommand<AreaResult>, ITenantScopedRequest;

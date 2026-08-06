@@ -9,7 +9,7 @@ namespace SkillMatrix.Domain.Entities.Compliance;
 /// commission is legally required is judged from headcount at the moment it is constituted and
 /// stored, because the obligation attaches at that moment and does not follow later headcount.
 /// </summary>
-public sealed class MixedCommission : Entity
+public sealed class MixedCommission : TenantEntity
 {
     /// <summary>Identifier of the work centre the commission serves.</summary>
     public required Guid PlantId { get; set; }

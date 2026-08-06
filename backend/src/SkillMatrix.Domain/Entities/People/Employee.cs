@@ -7,7 +7,7 @@ namespace SkillMatrix.Domain.Entities.People;
 /// A worker. The subject of every training record, certification, and legal report, which is
 /// why this is a regulated record that is never removed from the table.
 /// </summary>
-public sealed class Employee : Entity
+public sealed class Employee : TenantEntity
 {
     /// <summary>Payroll number, unique within the plant the employee is currently assigned to.</summary>
     public required string EmployeeNumber { get; set; }

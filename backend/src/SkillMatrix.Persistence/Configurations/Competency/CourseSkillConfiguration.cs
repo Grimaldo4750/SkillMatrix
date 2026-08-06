@@ -23,6 +23,6 @@ public sealed class CourseSkillConfiguration : EntityConfiguration<CourseSkill>
             .HasForeignKey(courseSkill => courseSkill.SkillId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(courseSkill => new { courseSkill.CourseId, courseSkill.SkillId }).IsUnique();
+        builder.HasIndex("TenantId", "CourseId", "SkillId").IsUnique();
     }
 }

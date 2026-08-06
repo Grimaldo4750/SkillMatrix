@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.TrainingAgents;
 
@@ -19,4 +20,4 @@ public sealed record CreateTrainingAgentCommand(
     string? LegalName,
     string? Rfc,
     string? StpsRegistrationNumber,
-    DateOnly? RegistrationValidUntil) : ICommand<TrainingAgentResult>;
+    DateOnly? RegistrationValidUntil) : ICommand<TrainingAgentResult>, ITenantScopedRequest;

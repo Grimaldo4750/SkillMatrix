@@ -24,7 +24,7 @@ public sealed class RiskImpactLevelsController : ApiControllerBase
 
     /// <summary>Lists the five impact levels.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.RiskRead)]
+    [Authorize(Policy = Capabilities.RiskRead)]
     public async Task<IActionResult> ListAsync(CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetRiskImpactLevelsQuery(), cancellationToken);
@@ -34,7 +34,7 @@ public sealed class RiskImpactLevelsController : ApiControllerBase
 
     /// <summary>Reads one impact level.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.RiskRead)]
+    [Authorize(Policy = Capabilities.RiskRead)]
     public async Task<IActionResult> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetRiskImpactLevelByIdQuery(id), cancellationToken);
@@ -44,7 +44,7 @@ public sealed class RiskImpactLevelsController : ApiControllerBase
 
     /// <summary>Replaces the wording and colour token of a impact level. <c>value</c> is immutable.</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.RiskWrite)]
+    [Authorize(Policy = Capabilities.RiskWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid id,
         [FromBody] UpdateRiskImpactLevelRequest request,

@@ -8,7 +8,7 @@ namespace SkillMatrix.Domain.Entities.Compliance;
 /// An exercise identifying and analysing psychosocial risk factors at a work centre, run under
 /// one of the official reference guides.
 /// </summary>
-public sealed class PsychosocialCampaign : Entity
+public sealed class PsychosocialCampaign : TenantEntity
 {
     /// <summary>Identifier of the work centre surveyed.</summary>
     public required Guid PlantId { get; set; }

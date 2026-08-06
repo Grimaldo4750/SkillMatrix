@@ -8,4 +8,4 @@ namespace SkillMatrix.Application.Features.CourseSkills;
 /// <param name="Reason">Why the link is being deactivated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record DeactivateCourseSkillCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<CourseSkillResult>, IReasonedCommand;
+    : ICommand<CourseSkillResult>, IReasonedCommand, ITenantScopedRequest;

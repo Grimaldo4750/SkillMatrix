@@ -8,4 +8,4 @@ namespace SkillMatrix.Application.Features.Departments;
 /// <param name="Reason">Why the department is being reactivated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record ActivateDepartmentCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<DepartmentResult>, IReasonedCommand;
+    : ICommand<DepartmentResult>, IReasonedCommand, ITenantScopedRequest;

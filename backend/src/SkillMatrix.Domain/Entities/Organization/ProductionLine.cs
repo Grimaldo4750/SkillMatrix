@@ -6,7 +6,7 @@ namespace SkillMatrix.Domain.Entities.Organization;
 /// A line or cell where work is performed. It is the unit at which critical-skill coverage is
 /// measured, so a coverage requirement always names a line and a shift.
 /// </summary>
-public sealed class ProductionLine : Entity
+public sealed class ProductionLine : TenantEntity
 {
     /// <summary>Identifier of the department the line belongs to.</summary>
     public required Guid DepartmentId { get; set; }

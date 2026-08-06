@@ -1,14 +1,17 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SkillMatrix.Domain.Entities.Risk;
-using SkillMatrix.Persistence.Seed;
 
 namespace SkillMatrix.Persistence.Configurations.Risk;
 
 /// <summary>
-/// Maps the probability scale. The set is seeded at exactly five rows via <c>HasData</c>, baked
-/// into the initial migration; that fixed size is then enforced by exposing no create or delete
-/// use case, not by a table constraint.
+/// Maps the probability scale. The set holds exactly five rows, created when an organization is
+/// provisioned; that fixed size is enforced by exposing no create or delete use case, not by a
+/// table constraint.
+///
+/// The rows are not baked into a migration: the scale belongs to one organization, and a seeded
+/// row's identifier must be fixed, so every organization after the first would have received an
+/// empty scale it has no use case to populate.
 /// </summary>
 public sealed class RiskProbabilityLevelConfiguration : EntityConfiguration<RiskProbabilityLevel>
 {
@@ -26,16 +29,7 @@ public sealed class RiskProbabilityLevelConfiguration : EntityConfiguration<Risk
         builder.Property(level => level.Description).HasMaxLength(DescriptionLength);
         builder.Property(level => level.ColorToken).IsRequired().HasMaxLength(CodeLength);
 
-        builder.HasIndex(level => level.Value).IsUnique();
+        builder.HasIndex("TenantId", "Value").IsUnique();
 
-        builder.HasData(RiskScaleSeedData.ProbabilityLevels.Select(seed => new
-        {
-            seed.Id,
-            seed.Value,
-            seed.Name,
-            seed.ColorToken,
-            IsActive = true,
-            CreatedOn = RiskScaleSeedData.SeededOn,
-        }));
     }
 }

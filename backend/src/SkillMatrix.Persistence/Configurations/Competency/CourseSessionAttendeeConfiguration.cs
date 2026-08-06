@@ -24,6 +24,6 @@ public sealed class CourseSessionAttendeeConfiguration : EntityConfiguration<Cou
             .HasForeignKey(attendee => attendee.EmployeeId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(attendee => new { attendee.CourseSessionId, attendee.EmployeeId }).IsUnique();
+        builder.HasIndex("TenantId", "CourseSessionId", "EmployeeId").IsUnique();
     }
 }

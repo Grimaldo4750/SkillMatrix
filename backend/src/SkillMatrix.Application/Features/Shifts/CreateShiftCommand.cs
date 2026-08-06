@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Shifts;
 
@@ -9,4 +10,4 @@ namespace SkillMatrix.Application.Features.Shifts;
 /// <param name="StartTime">Local clock time at which the shift starts.</param>
 /// <param name="EndTime">Local clock time at which the shift ends.</param>
 public sealed record CreateShiftCommand(Guid PlantId, string Code, string Name, TimeOnly StartTime, TimeOnly EndTime)
-    : ICommand<ShiftResult>;
+    : ICommand<ShiftResult>, ITenantScopedRequest;

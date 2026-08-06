@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 using SkillMatrix.Application.Common.Responses;
 
 namespace SkillMatrix.Application.Features.Skills;
@@ -18,4 +19,4 @@ public sealed record GetSkillsQuery(
     bool? IsActive,
     Guid? SkillCategoryId,
     string? SortBy,
-    bool SortDescending) : IQuery<PagedPayload<SkillResult>>;
+    bool SortDescending) : IQuery<PagedPayload<SkillResult>>, ITenantScopedRequest;

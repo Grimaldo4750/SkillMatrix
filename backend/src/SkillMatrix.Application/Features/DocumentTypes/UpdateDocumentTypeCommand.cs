@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.DocumentTypes;
 
@@ -13,4 +14,4 @@ public sealed record UpdateDocumentTypeCommand(
     string Code,
     string Name,
     bool IsLegallyRequired,
-    byte[] RowVersion) : ICommand<DocumentTypeResult>;
+    byte[] RowVersion) : ICommand<DocumentTypeResult>, ITenantScopedRequest;

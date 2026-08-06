@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.JobPositions;
 
@@ -8,4 +9,4 @@ namespace SkillMatrix.Application.Features.JobPositions;
 /// <param name="Name">Common name of the job position.</param>
 /// <param name="Description">Optional explanation of the responsibilities it carries.</param>
 public sealed record CreateJobPositionCommand(Guid DepartmentId, string Code, string Name, string? Description)
-    : ICommand<JobPositionResult>;
+    : ICommand<JobPositionResult>, ITenantScopedRequest;

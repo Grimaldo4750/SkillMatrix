@@ -7,7 +7,7 @@ namespace SkillMatrix.Domain.Entities.Risk;
 /// size: no operation adds or removes a level, so the matrix can never be left incomplete. Only
 /// the wording and the colour token are editable.
 /// </summary>
-public sealed class RiskProbabilityLevel : Entity
+public sealed class RiskProbabilityLevel : TenantEntity
 {
     /// <summary>Position on the scale, from one to five. Immutable once seeded.</summary>
     public required int Value { get; set; }

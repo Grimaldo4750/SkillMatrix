@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.SkillCategories;
 
@@ -13,4 +14,4 @@ public sealed record UpdateSkillCategoryCommand(
     string Code,
     string Name,
     string? Description,
-    byte[] RowVersion) : ICommand<SkillCategoryResult>;
+    byte[] RowVersion) : ICommand<SkillCategoryResult>, ITenantScopedRequest;

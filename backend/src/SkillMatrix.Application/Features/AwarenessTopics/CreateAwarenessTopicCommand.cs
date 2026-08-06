@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.AwarenessTopics;
 
@@ -13,4 +14,4 @@ public sealed record CreateAwarenessTopicCommand(
     string Name,
     string? Description,
     bool AppliesToAllEmployees,
-    IReadOnlyList<Guid> JobPositionIds) : ICommand<AwarenessTopicResult>;
+    IReadOnlyList<Guid> JobPositionIds) : ICommand<AwarenessTopicResult>, ITenantScopedRequest;

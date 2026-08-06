@@ -13,4 +13,4 @@ namespace SkillMatrix.Application.Features.MixedCommissions;
 /// <param name="Reason">Why the commission is being activated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record ActivateCommissionStatusCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<MixedCommissionResult>, IReasonedCommand;
+    : ICommand<MixedCommissionResult>, IReasonedCommand, ITenantScopedRequest;

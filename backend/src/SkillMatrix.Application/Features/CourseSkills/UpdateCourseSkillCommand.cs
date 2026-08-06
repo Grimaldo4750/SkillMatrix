@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.CourseSkills;
 
@@ -13,4 +14,4 @@ public sealed record UpdateCourseSkillCommand(
     Guid CourseId,
     Guid SkillId,
     string GrantedProficiency,
-    byte[] RowVersion) : ICommand<CourseSkillResult>;
+    byte[] RowVersion) : ICommand<CourseSkillResult>, ITenantScopedRequest;

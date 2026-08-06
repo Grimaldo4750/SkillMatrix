@@ -8,4 +8,4 @@ namespace SkillMatrix.Application.Features.Shifts;
 /// <param name="Reason">Why the shift is being reactivated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record ActivateShiftCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<ShiftResult>, IReasonedCommand;
+    : ICommand<ShiftResult>, IReasonedCommand, ITenantScopedRequest;

@@ -8,4 +8,4 @@ namespace SkillMatrix.Application.Features.Skills;
 /// <param name="Reason">Why the skill is being reactivated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record ActivateSkillCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<SkillResult>, IReasonedCommand;
+    : ICommand<SkillResult>, IReasonedCommand, ITenantScopedRequest;

@@ -1,4 +1,5 @@
 using Mediator;
+using SkillMatrix.Application.Common.Abstractions;
 
 namespace SkillMatrix.Application.Features.Areas;
 
@@ -15,4 +16,4 @@ public sealed record UpdateAreaCommand(
     string Code,
     string Name,
     string? Description,
-    byte[] RowVersion) : ICommand<AreaResult>;
+    byte[] RowVersion) : ICommand<AreaResult>, ITenantScopedRequest;

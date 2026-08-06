@@ -29,12 +29,8 @@ public sealed class SkillCoverageRequirementConfiguration : EntityConfiguration<
             .HasForeignKey(requirement => requirement.ShiftId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(requirement => new
-            {
-                requirement.SkillId,
-                requirement.ProductionLineId,
-                requirement.ShiftId,
-            })
+        builder
+            .HasIndex("TenantId", "SkillId", "ProductionLineId", "ShiftId")
             .IsUnique();
     }
 }

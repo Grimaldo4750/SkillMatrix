@@ -23,7 +23,7 @@ public sealed class SkillCoverageRequirementsController : ApiControllerBase
 
     /// <summary>Lists the coverage requirements of a skill.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> ListAsync(
         Guid skillId,
         [FromQuery] int pageIndex = 0,
@@ -44,7 +44,7 @@ public sealed class SkillCoverageRequirementsController : ApiControllerBase
 
     /// <summary>Reads one coverage requirement.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> GetByIdAsync(Guid skillId, Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetSkillCoverageRequirementByIdQuery(id), cancellationToken);
@@ -54,7 +54,7 @@ public sealed class SkillCoverageRequirementsController : ApiControllerBase
 
     /// <summary>Adds a coverage requirement to the skill.</summary>
     [HttpPost]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> CreateAsync(
         Guid skillId,
         [FromBody] CreateSkillCoverageRequirementRequest request,
@@ -70,7 +70,7 @@ public sealed class SkillCoverageRequirementsController : ApiControllerBase
 
     /// <summary>Replaces the writable fields of a coverage requirement.</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid skillId,
         Guid id,
@@ -96,7 +96,7 @@ public sealed class SkillCoverageRequirementsController : ApiControllerBase
     /// last active requirement of a critical skill.
     /// </summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid skillId,
         Guid id,
@@ -111,7 +111,7 @@ public sealed class SkillCoverageRequirementsController : ApiControllerBase
 
     /// <summary>Restores a deactivated coverage requirement.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid skillId,
         Guid id,
@@ -126,7 +126,7 @@ public sealed class SkillCoverageRequirementsController : ApiControllerBase
 
     /// <summary>Removes a coverage requirement. The row version travels in <c>If-Match</c>.</summary>
     [HttpDelete("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeleteAsync(Guid skillId, Guid id, CancellationToken cancellationToken)
     {
         var rowVersion = IfMatchRowVersion.Require(Request);

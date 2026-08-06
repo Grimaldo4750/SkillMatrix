@@ -35,8 +35,9 @@ public sealed class AuditEntryConfiguration : IEntityTypeConfiguration<AuditEntr
         builder.Property(entry => entry.ActingUserDisplayName).IsRequired().HasMaxLength(200);
         builder.Property(entry => entry.OccurredOn).IsRequired();
         builder.Property(entry => entry.Reason).HasMaxLength(500);
+        builder.Property(entry => entry.TenantId).IsRequired();
 
-        builder.HasIndex(entry => new { entry.EntityType, entry.EntityId, entry.OccurredOn });
-        builder.HasIndex(entry => entry.OccurredOn);
+        builder.HasIndex(entry => new { entry.TenantId, entry.EntityType, entry.EntityId, entry.OccurredOn });
+        builder.HasIndex(entry => new { entry.TenantId, entry.OccurredOn });
     }
 }

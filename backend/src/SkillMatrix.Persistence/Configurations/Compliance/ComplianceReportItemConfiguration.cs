@@ -21,6 +21,6 @@ public sealed class ComplianceReportItemConfiguration : EntityConfiguration<Comp
             .HasForeignKey(item => item.LaborSkillCertificateId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(item => item.LaborSkillCertificateId).IsUnique();
+        builder.HasIndex("TenantId", "LaborSkillCertificateId").IsUnique();
     }
 }

@@ -1,3 +1,4 @@
+using SkillMatrix.Domain.Common;
 using SkillMatrix.Domain.Enums;
 
 namespace SkillMatrix.Domain.Entities.Evidence;
@@ -12,7 +13,7 @@ namespace SkillMatrix.Domain.Entities.Evidence;
 /// meaningless on it. It is the only exemption, and the exemption is not extended to any other
 /// type.
 /// </summary>
-public sealed class AuditEntry
+public sealed class AuditEntry : ITenantScoped
 {
     /// <summary>Identifier of the entry, generated as a time-ordered value.</summary>
     public Guid Id { get; set; } = Guid.CreateVersion7();
@@ -43,4 +44,10 @@ public sealed class AuditEntry
 
     /// <summary>State of the record after the operation, absent on hard deletion.</summary>
     public string? AfterState { get; set; }
+
+    /// <inheritdoc />
+    public Guid TenantId { get; private set; }
+
+    /// <inheritdoc />
+    public void StampTenant(Guid tenantId) => TenantId = tenantId;
 }

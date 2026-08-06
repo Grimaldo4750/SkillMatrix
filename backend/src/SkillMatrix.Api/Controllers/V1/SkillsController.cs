@@ -23,7 +23,7 @@ public sealed class SkillsController : ApiControllerBase
 
     /// <summary>Lists skills, optionally restricted to one category.</summary>
     [HttpGet]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> ListAsync(
         [FromQuery] int pageIndex = 0,
         [FromQuery] int pageSize = 50,
@@ -42,7 +42,7 @@ public sealed class SkillsController : ApiControllerBase
 
     /// <summary>Reads one skill.</summary>
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyRead)]
+    [Authorize(Policy = Capabilities.CompetencyRead)]
     public async Task<IActionResult> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetSkillByIdQuery(id), cancellationToken);
@@ -55,7 +55,7 @@ public sealed class SkillsController : ApiControllerBase
     /// same request.
     /// </summary>
     [HttpPost]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> CreateAsync(
         [FromBody] CreateSkillRequest request,
         CancellationToken cancellationToken)
@@ -81,7 +81,7 @@ public sealed class SkillsController : ApiControllerBase
 
     /// <summary>Replaces the writable fields of a skill.</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> UpdateAsync(
         Guid id,
         [FromBody] UpdateSkillRequest request,
@@ -106,7 +106,7 @@ public sealed class SkillsController : ApiControllerBase
 
     /// <summary>Deactivates a skill. The row is never removed.</summary>
     [HttpPost("{id:guid}/deactivate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeactivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -120,7 +120,7 @@ public sealed class SkillsController : ApiControllerBase
 
     /// <summary>Restores a deactivated skill.</summary>
     [HttpPost("{id:guid}/activate")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> ActivateAsync(
         Guid id,
         [FromBody] ReasonedRequest request,
@@ -134,7 +134,7 @@ public sealed class SkillsController : ApiControllerBase
 
     /// <summary>Removes a skill that nothing references. The row version travels in <c>If-Match</c>.</summary>
     [HttpDelete("{id:guid}")]
-    [Authorize(Policy = Scopes.CompetencyWrite)]
+    [Authorize(Policy = Capabilities.CompetencyWrite)]
     public async Task<IActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {
         var rowVersion = IfMatchRowVersion.Require(Request);

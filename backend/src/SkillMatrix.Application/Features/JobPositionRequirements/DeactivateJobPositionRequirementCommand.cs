@@ -8,4 +8,4 @@ namespace SkillMatrix.Application.Features.JobPositionRequirements;
 /// <param name="Reason">Why the requirement is being deactivated.</param>
 /// <param name="RowVersion">Concurrency token the caller read before this request.</param>
 public sealed record DeactivateJobPositionRequirementCommand(Guid Id, string Reason, byte[] RowVersion)
-    : ICommand<JobPositionRequirementResult>, IReasonedCommand;
+    : ICommand<JobPositionRequirementResult>, IReasonedCommand, ITenantScopedRequest;

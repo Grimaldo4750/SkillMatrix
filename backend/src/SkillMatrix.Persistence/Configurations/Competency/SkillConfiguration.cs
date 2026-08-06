@@ -37,7 +37,7 @@ public sealed class SkillConfiguration : EntityConfiguration<Skill>
             .HasForeignKey(requirement => requirement.SkillId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(skill => skill.Code).IsUnique();
+        builder.HasIndex("TenantId", "Code").IsUnique();
         builder.HasIndex(skill => skill.SkillCategoryId);
     }
 }

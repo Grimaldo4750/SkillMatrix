@@ -8,7 +8,7 @@ namespace SkillMatrix.Domain.Entities.People;
 /// row is never edited: a change closes the open assignment and opens a new one, so the whole
 /// placement history survives for inspection.
 /// </summary>
-public sealed class EmployeeAssignment : Entity
+public sealed class EmployeeAssignment : TenantEntity
 {
     /// <summary>Identifier of the assigned employee.</summary>
     public required Guid EmployeeId { get; set; }
