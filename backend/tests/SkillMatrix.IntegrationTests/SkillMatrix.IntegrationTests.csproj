@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>SkillMatrix.IntegrationTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The end-to-end suite hosts the real API in-process and exercises it over HTTP, per
+         Constitution Principle XIV. It runs only against an isolated in-memory database double,
+         never the real configured SQL Server database. -->
+    <ProjectReference Include="..\..\src\SkillMatrix.Api\SkillMatrix.Api.csproj" />
+    <ProjectReference Include="..\..\src\SkillMatrix.Application\SkillMatrix.Application.csproj" />
+    <ProjectReference Include="..\..\src\SkillMatrix.Domain\SkillMatrix.Domain.csproj" />
+    <ProjectReference Include="..\..\src\SkillMatrix.Persistence\SkillMatrix.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.10" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.8.1" />
+    <PackageReference Include="Shouldly" Version="4.3.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+  </ItemGroup>
+
+</Project>

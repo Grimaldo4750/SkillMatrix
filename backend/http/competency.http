@@ -1,0 +1,234 @@
+@host = https://localhost:7290
+@trainingAdminToken = REPLACE_WITH_LOCAL_SECRET_TRAINING_ADMIN
+
+### Build the organizational chain a coverage requirement needs: plant, area, department, production line, shift.
+# @name createPlant
+POST {{host}}/api/v1/plants
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "code": "PLT-CMP",
+  "name": "Competency Test Plant",
+  "legalName": "Competencias de Prueba S.A. de C.V.",
+  "rfc": "CTP980521AB1",
+  "address": "Av. de las Competencias 100, Ciudad Juárez, Chihuahua",
+  "timeZoneId": "America/Mexico_City"
+}
+
+###
+# @name createArea
+POST {{host}}/api/v1/areas
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "plantId": "{{createPlant.response.body.data.id}}", "code": "A-01", "name": "Manufacturing" }
+
+###
+# @name createDepartment
+POST {{host}}/api/v1/departments
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "areaId": "{{createArea.response.body.data.id}}", "code": "D-01", "name": "Assembly" }
+
+###
+# @name createProductionLine
+POST {{host}}/api/v1/production-lines
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "departmentId": "{{createDepartment.response.body.data.id}}", "code": "PL-01", "name": "Line 1" }
+
+###
+# @name createShift
+POST {{host}}/api/v1/shifts
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "plantId": "{{createPlant.response.body.data.id}}",
+  "code": "S-A",
+  "name": "Day Shift",
+  "startTime": "06:00:00",
+  "endTime": "14:00:00"
+}
+
+###
+# @name createJobPosition
+POST {{host}}/api/v1/job-positions
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "departmentId": "{{createDepartment.response.body.data.id}}", "code": "JP-01", "name": "Assembly Operator" }
+
+###
+# @name createLevelB
+POST {{host}}/api/v1/job-positions/{{createJobPosition.response.body.data.id}}/levels
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "code": "B", "name": "Level B", "ordinal": 2 }
+
+### 1. Create a skill category — expect 201
+# @name createCategory
+POST {{host}}/api/v1/skill-categories
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "code": "SC-01", "name": "Welding", "description": "Welding-related skills" }
+
+### Create a critical skill with no coverage requirement — expect 400 ValidationFailed
+POST {{host}}/api/v1/skills
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "skillCategoryId": "{{createCategory.response.body.data.id}}",
+  "code": "SK-01",
+  "name": "MIG Welding",
+  "isCritical": true,
+  "expires": false,
+  "requiresCertification": false,
+  "coverageRequirements": []
+}
+
+### 2. Create the same critical skill with one coverage requirement — expect 201
+# @name createSkill
+POST {{host}}/api/v1/skills
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "skillCategoryId": "{{createCategory.response.body.data.id}}",
+  "code": "SK-01",
+  "name": "MIG Welding",
+  "isCritical": true,
+  "expires": false,
+  "requiresCertification": false,
+  "coverageRequirements": [
+    {
+      "productionLineId": "{{createProductionLine.response.body.data.id}}",
+      "shiftId": "{{createShift.response.body.data.id}}",
+      "minimumProficiency": "Unassisted",
+      "minimumQualifiedHeadcount": 2
+    }
+  ]
+}
+
+### 3. Create a skill with expires: true and validityMonths: 0 — expect 400 ValidationFailed
+POST {{host}}/api/v1/skills
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "skillCategoryId": "{{createCategory.response.body.data.id}}",
+  "code": "SK-02",
+  "name": "Torque Wrench Calibration",
+  "isCritical": false,
+  "expires": true,
+  "validityMonths": 0,
+  "requiresCertification": false,
+  "coverageRequirements": []
+}
+
+### 4. Create a course without a positive durationHours — expect 400 ValidationFailed on durationHours
+### NOTE: thematicAreaId and specificOccupationId below are placeholders. The official STPS
+### thematic-area and specific-occupation catalogs ship empty by design (see
+### Persistence/Seed/OfficialCatalogs/README.md) — the maintainer supplies real content before a
+### course can be created successfully. Until then every course create call fails validation on
+### these two fields as well, which is expected and is itself proof the rule is enforced.
+POST {{host}}/api/v1/courses
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "code": "C-01",
+  "name": "Arc Welding Basics",
+  "durationHours": 0,
+  "modality": "Classroom",
+  "thematicAreaId": "00000000-0000-0000-0000-000000000000",
+  "specificOccupationId": "00000000-0000-0000-0000-000000000000",
+  "isLegallyMandatory": false
+}
+
+### Repeat with a positive duration to isolate the thematicAreaId / specificOccupationId failures
+POST {{host}}/api/v1/courses
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "code": "C-01",
+  "name": "Arc Welding Basics",
+  "durationHours": 8,
+  "modality": "Classroom",
+  "thematicAreaId": "00000000-0000-0000-0000-000000000000",
+  "specificOccupationId": "00000000-0000-0000-0000-000000000000",
+  "isLegallyMandatory": false
+}
+
+### 5. Once the maintainer has seeded a real, active thematic area and specific occupation,
+### replace the two ids below, create the course, link it to the skill, then repeat the same
+### skill — expect 201 then 409 Conflict.
+# @name createCourse
+POST {{host}}/api/v1/courses
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "code": "C-01",
+  "name": "Arc Welding Basics",
+  "durationHours": 8,
+  "modality": "Classroom",
+  "thematicAreaId": "REPLACE_WITH_A_REAL_SEEDED_THEMATIC_AREA_ID",
+  "specificOccupationId": "REPLACE_WITH_A_REAL_SEEDED_SPECIFIC_OCCUPATION_ID",
+  "isLegallyMandatory": false
+}
+
+###
+POST {{host}}/api/v1/courses/{{createCourse.response.body.data.id}}/skills
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "skillId": "{{createSkill.response.body.data.id}}", "grantedProficiency": "Unassisted" }
+
+### Repeat the same skill on the same course — expect 409 Conflict
+POST {{host}}/api/v1/courses/{{createCourse.response.body.data.id}}/skills
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "skillId": "{{createSkill.response.body.data.id}}", "grantedProficiency": "Owner" }
+
+### 6. Create an external training agent without stpsRegistrationNumber — expect 400 ValidationFailed
+POST {{host}}/api/v1/training-agents
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "kind": "External",
+  "legalName": "Capacitación Externa S.A. de C.V.",
+  "rfc": "CES010101AB1",
+  "registrationValidUntil": "2027-01-01"
+}
+
+### Create an internal training agent without the external fields — expect 201
+### (Create an employee first via people.http and substitute a real employeeId below.)
+POST {{host}}/api/v1/training-agents
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "kind": "Internal", "employeeId": "REPLACE_WITH_A_REAL_EMPLOYEE_ID" }
+
+### 7. Add a requirement to job position level B — expect 201
+POST {{host}}/api/v1/job-position-levels/{{createLevelB.response.body.data.id}}/requirements
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "skillId": "{{createSkill.response.body.data.id}}", "minimumProficiency": "Unassisted", "isMandatory": true }
+
+### Add the same skill again to the same level — expect 409 Conflict
+POST {{host}}/api/v1/job-position-levels/{{createLevelB.response.body.data.id}}/requirements
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{ "skillId": "{{createSkill.response.body.data.id}}", "minimumProficiency": "Owner", "isMandatory": false }

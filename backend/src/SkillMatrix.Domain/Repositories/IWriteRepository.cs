@@ -21,4 +21,14 @@ public interface IWriteRepository<TEntity>
     /// <summary>Stages an existing record for removal from the table.</summary>
     /// <param name="entity">The record to remove.</param>
     void Remove(TEntity entity);
+
+    /// <summary>
+    /// Declares the concurrency token value the caller last read, so a write that targets a
+    /// record someone else has since changed resolves to a conflict instead of a silent
+    /// overwrite. Called before <see cref="Update" /> or <see cref="Remove" /> on any record a
+    /// caller supplied a row version for.
+    /// </summary>
+    /// <param name="entity">The record the caller intends to modify or remove.</param>
+    /// <param name="expectedRowVersion">The row version the caller read before this operation.</param>
+    void SetExpectedVersion(TEntity entity, byte[] expectedRowVersion);
 }

@@ -11,4 +11,13 @@ public interface ISpecificOccupationRepository : IReadRepository<SpecificOccupat
     /// <summary>Stages an existing record for modification of its English display label.</summary>
     /// <param name="entity">The record to modify.</param>
     void Update(SpecificOccupation entity);
+
+    /// <summary>
+    /// Declares the concurrency token value the caller last read, so a write that targets a
+    /// record someone else has since changed resolves to a conflict instead of a silent
+    /// overwrite. Called before <see cref="Update" />.
+    /// </summary>
+    /// <param name="entity">The record the caller intends to modify.</param>
+    /// <param name="expectedRowVersion">The row version the caller read before this operation.</param>
+    void SetExpectedVersion(SpecificOccupation entity, byte[] expectedRowVersion);
 }

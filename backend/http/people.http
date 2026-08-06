@@ -1,0 +1,199 @@
+@host = https://localhost:7290
+@systemAdminToken = REPLACE_WITH_LOCAL_SECRET_SYSTEM_ADMIN
+@trainingAdminToken = REPLACE_WITH_LOCAL_SECRET_TRAINING_ADMIN
+
+### Build the organizational chain an employee needs: plant, area, department, production line, shift, job position, level.
+# @name createPlant
+POST {{host}}/api/v1/plants
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "code": "PLT-PEO",
+  "name": "People Test Plant",
+  "legalName": "Personal de Prueba S.A. de C.V.",
+  "rfc": "PTP980521AB1",
+  "address": "Av. de las Personas 100, Ciudad Juárez, Chihuahua",
+  "timeZoneId": "America/Mexico_City"
+}
+
+###
+# @name createArea
+POST {{host}}/api/v1/areas
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "plantId": "{{createPlant.response.body.data.id}}", "code": "A-01", "name": "Manufacturing" }
+
+###
+# @name createDepartment
+POST {{host}}/api/v1/departments
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "areaId": "{{createArea.response.body.data.id}}", "code": "D-01", "name": "Assembly" }
+
+###
+# @name createProductionLine
+POST {{host}}/api/v1/production-lines
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "departmentId": "{{createDepartment.response.body.data.id}}", "code": "PL-01", "name": "Line 1" }
+
+###
+# @name createShift
+POST {{host}}/api/v1/shifts
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{
+  "plantId": "{{createPlant.response.body.data.id}}",
+  "code": "S-A",
+  "name": "Day Shift",
+  "startTime": "06:00:00",
+  "endTime": "14:00:00"
+}
+
+###
+# @name createJobPosition
+POST {{host}}/api/v1/job-positions
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "departmentId": "{{createDepartment.response.body.data.id}}", "code": "JP-01", "name": "Assembly Operator" }
+
+###
+# @name createLevelA
+POST {{host}}/api/v1/job-positions/{{createJobPosition.response.body.data.id}}/levels
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "code": "A", "name": "Level A", "ordinal": 1 }
+
+###
+# @name createLevelB
+POST {{host}}/api/v1/job-positions/{{createJobPosition.response.body.data.id}}/levels
+Authorization: Bearer {{systemAdminToken}}
+Content-Type: application/json
+
+{ "code": "B", "name": "Level B", "ordinal": 2 }
+
+### 1. Create an employee — expect 201, then GET .../assignments returns one open assignment
+# @name createEmployee
+POST {{host}}/api/v1/employees
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "employeeNumber": "EMP-001",
+  "firstName": "Ana",
+  "paternalSurname": "García",
+  "maternalSurname": "López",
+  "curp": "GALA900101MDFRPN01",
+  "rfc": "GALA900101LZ2",
+  "socialSecurityNumber": "12345678901",
+  "birthDate": "1990-01-01",
+  "hireDate": "2020-01-15",
+  "corporateEmail": "ana.garcia@example.com",
+  "jobPositionLevelId": "{{createLevelA.response.body.data.id}}",
+  "productionLineId": "{{createProductionLine.response.body.data.id}}",
+  "shiftId": "{{createShift.response.body.data.id}}"
+}
+
+###
+GET {{host}}/api/v1/employees/{{createEmployee.response.body.data.id}}/assignments
+Authorization: Bearer {{trainingAdminToken}}
+
+### 2. Second employee with the same employee number in the same plant — expect 409 Conflict
+POST {{host}}/api/v1/employees
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "employeeNumber": "EMP-001",
+  "firstName": "Beatriz",
+  "paternalSurname": "Martínez",
+  "curp": "MALB910202MDFRTT02",
+  "rfc": "MALB910202M39",
+  "socialSecurityNumber": "10987654321",
+  "birthDate": "1991-02-02",
+  "hireDate": "2021-03-01",
+  "jobPositionLevelId": "{{createLevelA.response.body.data.id}}",
+  "productionLineId": "{{createProductionLine.response.body.data.id}}",
+  "shiftId": "{{createShift.response.body.data.id}}"
+}
+
+### 3. Malformed CURP — expect 400 ValidationFailed naming curp
+POST {{host}}/api/v1/employees
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "employeeNumber": "EMP-002",
+  "firstName": "Carlos",
+  "paternalSurname": "Hernández",
+  "curp": "NOT-A-VALID-CURP",
+  "rfc": "HEHC920303H61",
+  "socialSecurityNumber": "11223344556",
+  "birthDate": "1992-03-03",
+  "hireDate": "2022-04-01",
+  "jobPositionLevelId": "{{createLevelA.response.body.data.id}}",
+  "productionLineId": "{{createProductionLine.response.body.data.id}}",
+  "shiftId": "{{createShift.response.body.data.id}}"
+}
+
+### 4. Update the employee's jobPositionLevelId — expect 200; assignment history gains a closed row and a new open one
+PUT {{host}}/api/v1/employees/{{createEmployee.response.body.data.id}}
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "employeeNumber": "EMP-001",
+  "firstName": "Ana",
+  "paternalSurname": "García",
+  "maternalSurname": "López",
+  "curp": "GALA900101MDFRPN01",
+  "rfc": "GALA900101LZ2",
+  "socialSecurityNumber": "12345678901",
+  "birthDate": "1990-01-01",
+  "hireDate": "2020-01-15",
+  "corporateEmail": "ana.garcia@example.com",
+  "jobPositionLevelId": "{{createLevelB.response.body.data.id}}",
+  "productionLineId": "{{createProductionLine.response.body.data.id}}",
+  "shiftId": "{{createShift.response.body.data.id}}",
+  "assignmentChangeReason": "Promoted to Level B.",
+  "rowVersion": "{{createEmployee.response.body.data.rowVersion}}"
+}
+
+###
+GET {{host}}/api/v1/employees/{{createEmployee.response.body.data.id}}/assignments
+Authorization: Bearer {{trainingAdminToken}}
+
+### 5. Plant obligations before crossing 50 active employees — expect Intermediate, mixedCommissionRequired false
+GET {{host}}/api/v1/plants/{{createPlant.response.body.data.id}}/obligations
+Authorization: Bearer {{trainingAdminToken}}
+
+### (Create 50+ employees at this plant, then repeat — expect Full, mixedCommissionRequired true.)
+GET {{host}}/api/v1/plants/{{createPlant.response.body.data.id}}/obligations
+Authorization: Bearer {{trainingAdminToken}}
+
+### 6. Terminate the employee — expect 200; the employee is inactive, the assignment is closed, and the record remains readable
+# @name getEmployee
+GET {{host}}/api/v1/employees/{{createEmployee.response.body.data.id}}
+Authorization: Bearer {{trainingAdminToken}}
+
+###
+POST {{host}}/api/v1/employees/{{createEmployee.response.body.data.id}}/terminate
+Authorization: Bearer {{trainingAdminToken}}
+Content-Type: application/json
+
+{
+  "terminationDate": "2026-07-30",
+  "reason": "Voluntary resignation.",
+  "rowVersion": "{{getEmployee.response.body.data.rowVersion}}"
+}
+
+###
+GET {{host}}/api/v1/employees/{{createEmployee.response.body.data.id}}
+Authorization: Bearer {{trainingAdminToken}}

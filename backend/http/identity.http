@@ -1,0 +1,45 @@
+@host = https://localhost:7290
+
+### The five tokens below must match the ones configured through user secrets, per
+### appsettings.SimulatedIdentity.sample.json. Replace each placeholder with the value you
+### actually configured locally before running these requests.
+@employeeToken = REPLACE_WITH_LOCAL_SECRET_EMPLOYEE
+@supervisorToken = REPLACE_WITH_LOCAL_SECRET_SUPERVISOR
+@evaluatorToken = REPLACE_WITH_LOCAL_SECRET_EVALUATOR
+@trainingAdminToken = REPLACE_WITH_LOCAL_SECRET_TRAINING_ADMIN
+@systemAdminToken = REPLACE_WITH_LOCAL_SECRET_SYSTEM_ADMIN
+
+### 1. No token — expect 401 Unauthenticated
+GET {{host}}/api/v1/me
+
+### 2. Unrecognized token — expect 401 Unauthenticated
+GET {{host}}/api/v1/me
+Authorization: Bearer not-a-configured-token
+
+### 3. Employee token — expect 200, scopes: [ "self:read" ]
+GET {{host}}/api/v1/me
+Authorization: Bearer {{employeeToken}}
+
+### 4. Supervisor token — expect 200, six read scopes
+GET {{host}}/api/v1/me
+Authorization: Bearer {{supervisorToken}}
+
+### 5. Evaluator token — expect 200, Supervisor's scopes plus evaluation:write
+GET {{host}}/api/v1/me
+Authorization: Bearer {{evaluatorToken}}
+
+### 6. TrainingAdmin token — expect 200, Supervisor's scopes plus the three write scopes
+GET {{host}}/api/v1/me
+Authorization: Bearer {{trainingAdminToken}}
+
+### 7. SystemAdmin token — expect 200, every scope
+GET {{host}}/api/v1/me
+Authorization: Bearer {{systemAdminToken}}
+
+### 8. Employee token attempting a SystemAdmin-only operation — expect 403 Forbidden
+### (Organization endpoints do not exist until Phase 4; re-run this once POST /plants ships.)
+# POST {{host}}/api/v1/plants
+# Authorization: Bearer {{employeeToken}}
+# Content-Type: application/json
+#
+# { "code": "PLT-001", "name": "Test Plant", "legalName": "Test S.A. de C.V.", "rfc": "ABC010101AB1", "address": "Test", "timeZoneId": "America/Mexico_City" }

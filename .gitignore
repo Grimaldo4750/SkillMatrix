@@ -433,3 +433,13 @@ FodyWeavers.xsd
 appsettings.SimulatedIdentity.json
 appsettings.*.SimulatedIdentity.json
 **/appsettings.Local.json
+
+# SkillMatrix frontend (Node/Vite) — the simulated-token env values are secrets and must never
+# be committed; only frontend/.env.local.example ships with empty placeholders.
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+frontend/coverage/
+frontend/*.tsbuildinfo

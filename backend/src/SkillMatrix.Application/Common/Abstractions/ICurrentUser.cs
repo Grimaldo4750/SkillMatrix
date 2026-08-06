@@ -16,6 +16,14 @@ public interface ICurrentUser
     /// <summary>Organizational unit reported for the caller.</summary>
     string Department { get; }
 
+    /// <summary>
+    /// Identifier of the employee record this caller represents, where the simulated identity
+    /// configuration links one. Present for a caller who should be able to read their own
+    /// employee record under <c>self:read</c>; absent for a caller with no such link, including
+    /// every role bundle above <c>Employee</c> unless it is deliberately configured.
+    /// </summary>
+    Guid? EmployeeId { get; }
+
     /// <summary>Scopes the caller presented.</summary>
     IReadOnlyCollection<string> Scopes { get; }
 
